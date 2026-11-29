@@ -385,11 +385,23 @@ a.btn.lime.gumroad-button,.reframe a.btn.gumroad-button{background:var(--lime)!i
 .talks img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
 .talks figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:760px){.talks{grid-template-columns:1fr 1fr}.talks figure:first-child{grid-column:span 2}}
-.idxband{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1.5px solid var(--navy);border-radius:20px;padding:26px 30px;background:var(--paper)}
+.idxband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-areas:"t c" "b c";gap:20px 40px;align-items:center;border:1.5px solid var(--navy);border-radius:20px;padding:26px 30px;background:var(--paper)}
 .idxband h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1}
+.idxband>div:first-child{grid-area:t}.idxcta{grid-area:b}
+.idxlive{grid-area:c;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:210px;border-radius:16px;padding:20px 22px;background:#0E1222 url(../img/index-map-thumb.svg) center 30%/120% auto no-repeat;color:#F6F3EC;text-decoration:none;overflow:hidden}
+.idxlive::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,34,.15),rgba(14,18,34,.85) 70%)}
+.idxlive>*{position:relative;margin:0}
+.idxm{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:8px}
+.idxdot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:idxp 1.6s infinite}
+@keyframes idxp{50%{opacity:.3}}
+.idxnum{margin-top:8px!important;display:flex;align-items:baseline;gap:6px}
+.idxnum b{font-size:60px;line-height:1;letter-spacing:-.04em;font-weight:800}
+.idxnum span{font-size:18px;color:#C9CDDD}
+.idxsub{font-size:14px;color:#C9CDDD;margin-top:4px!important}
 .idxcta .btn.big{font-size:20px;padding:18px 30px}
 .idxcta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-@media(max-width:760px){.idxband{grid-template-columns:1fr;padding:22px 20px}}
+@media(max-width:760px){.idxband{grid-template-columns:1fr;grid-template-areas:"t" "c" "b";padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){.idxdot{animation:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -433,6 +445,11 @@ a.btn.lime.gumroad-button,.reframe a.btn.gumroad-button{background:var(--lime)!i
       <h2 style="margin:6px 0 10px">The Irreplaceability Index</h2>
       <p style="margin:0;max-width:60ch;font-size:17px;line-height:1.5">How do people around the world learn in the age of AI? A live map of my open research on The Self-Learning Stack, built from anonymous answers. The data will feed the full report.</p>
     </div>
+    <a class="idxlive" href="/irreplaceability-index/" data-goatcounter-click="stack-index-card" aria-label="Open the live map">
+      <p class="idxm"><span class="idxdot"></span>Live now</p>
+      <p class="idxnum"><b id="idxN">–</b><span id="idxU"></span></p>
+      <p class="idxsub" id="idxS">Loading live data…</p>
+    </a>
     <div class="idxcta"><a class="btn lime big" href="/irreplaceability-index/" data-goatcounter-click="stack-index-map">See the live map <span class="arr">→</span></a></div>
   </div>
 </div></section>
@@ -582,5 +599,11 @@ a.btn.lime.gumroad-button,.reframe a.btn.gumroad-button{background:var(--lime)!i
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script>(function(){var U='https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec';
+function t(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
+fetch(U).then(function(r){return r.json()}).then(function(j){if(!j||!j.all)throw 0;var n=j.total||0;
+ if(n>=30){t('idxN',j.all.avg);t('idxU','/ 100');t('idxS','Global average · '+n.toLocaleString('en-US')+' people so far')}
+ else{t('idxN',n);t('idxU',n===1?'person':'people');t('idxS','have taken the index so far. The map opens at 30.')}
+}).catch(function(){t('idxS','See where people stand')})})();</script>
 </body>
 </html>

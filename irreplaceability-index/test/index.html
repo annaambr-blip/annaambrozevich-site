@@ -181,13 +181,38 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .again{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:30px}
 @media(max-width:860px){.rbars{grid-template-columns:1fr 1fr}.reads{grid-template-columns:1fr}.others{grid-template-columns:1fr}}
 @media(max-width:480px){.rhead{grid-template-columns:1fr;gap:8px}.submit .btn{width:100%}}
+.sh{position:sticky;top:0;z-index:30;background:#F6F3EC;border-bottom:1px solid transparent;padding-inline:max(5vw,16px)}
+.sh.scrolled{border-bottom-color:#D9D3C6}
+.shw{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px;position:relative}
+.sh .logo{font-weight:800;font-size:17px;line-height:.95;letter-spacing:-.03em;text-decoration:none;color:#0E1222}
+.smain{display:flex;gap:28px;font-size:15px;font-weight:500}
+.smain a,.ssoc a,.smenu a{color:#0E1222;text-decoration:none}
+.smain a{padding-bottom:4px;border-bottom:2px solid transparent;transition:border-color .2s}
+.smain a:hover{border-color:#6F86FF}.smain a.cur{border-color:#D4FF3A}
+.ssoc{display:flex;gap:20px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.sburg{display:none;width:44px;height:44px;border:1.5px solid #0E1222;border-radius:999px;background:transparent;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.sburg span{display:block;width:18px;height:2px;background:#0E1222;border-radius:2px;transition:transform .2s}
+.sburg[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.sburg[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.smenu{display:none}
+@media (max-width:1060px){.smain,.ssoc{display:none}.sburg{display:inline-flex}
+ .smenu{position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:100%;background:#F6F3EC;border-bottom:1px solid #D9D3C6;padding:8px max(5vw,16px) 24px}
+ .smenu.open{display:block}
+ .smenu>a{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #D9D3C6;font-size:20px;font-weight:700;letter-spacing:-.02em}
+ .smenu>a::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;background:#6F86FF}
+ .smenu>a:nth-of-type(2)::before,.smenu>a:nth-of-type(5)::before{background:#FF7A59}
+ .smenu>a:nth-of-type(3)::before,.smenu>a:nth-of-type(4)::before{background:#D4FF3A;box-shadow:inset 0 0 0 1.5px #0E1222}
+ .smenu .msoc{display:flex;gap:22px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}}
 </style>
 </head>
 <body>
-<div class="band" style="padding-bottom:0"><div class="wrap hdr">
-<a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
-<span class="note"><a href="/stack/" style="color:inherit">The Self-Learning Stack →</a></span>
-</div></div>
+<header class="sh" id="hdr"><div class="shw">
+  <a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
+  <nav class="smain" aria-label="Main"><a href="/#about">About</a><a href="/multipotentials/">Multipotentials</a><a href="/stack/">Self-Learning Stack</a><a href="/irreplaceability-index/" class="cur" aria-current="page">Irreplaceability Index</a><a href="/#impact">Impact</a><a href="/#contact">Contact</a></nav>
+  <div class="ssoc"><a href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
+  <button class="sburg" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="smenu"><span></span><span></span></button>
+  <nav class="smenu" id="smenu" aria-label="Mobile"><a href="/#about">About</a><a href="/multipotentials/">Multipotentials</a><a href="/stack/">Self-Learning Stack</a><a href="/irreplaceability-index/" class="cur" aria-current="page">Irreplaceability Index</a><a href="/#impact">Impact</a><a href="/#contact">Contact</a><div class="msoc"><a href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div></nav>
+</div></header>
 
 <div class="band" id="test"><div class="wrap">
 <p class="m" style="margin:0"><a href="../" style="color:inherit">← Back to the live map</a></p>
@@ -359,5 +384,6 @@ fetch('https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTb
 
 }
 </script>
+<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('smenu'),h=document.getElementById('hdr');function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}b.addEventListener('click',function(){set(!m.classList.contains('open'))});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>8)},{passive:true})})();</script>
 </body>
 </html>
