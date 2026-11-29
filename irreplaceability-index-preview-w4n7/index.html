@@ -50,6 +50,11 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
 .grid4 .panel{padding:22px 24px}
+details summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+.sum{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sum::after{content:" +";color:#3F51C4}
+details[open] .sum::after{content:" −"}
 .ps{margin:-4px 0 12px;font-size:14px;color:var(--mute)}
 .shares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .shares div{border-top:3px solid;padding-top:6px;font-size:13px;color:var(--mute)}
@@ -106,10 +111,10 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <div class="band"><div class="wrap">
 <div class="top">
 <div>
-<p class="m" style="margin:0 0 10px">An independent research project by Anna Ambrozevich<a href="#about" style="color:#3F51C4;text-decoration:none;margin-left:2px" aria-label="About this research">*</a></p>
+
 <h1>The Irreplaceability Index</h1>
-<p class="lead">How irreplaceable is the world right now? Answer 20 questions about how you learn, get your own index across the four layers of the stack, and add your anonymous answer to the live map.</p>
-<div class="cta"><a class="btn" href="test/">Take the index · 5 min →</a><a href="#how" style="font-weight:600">How the index works</a></div>
+<p class="lead">How irreplaceable are we in the age of AI? Answer 20 questions about how you learn and get your own index across the four layers of <a href="/stack/" style="color:var(--ink);font-weight:600">The Self-Learning Stack</a>, my framework for staying irreplaceable. Then see how you compare with people around the world.</p>
+<div class="cta"><a class="btn" href="test/">Take the index · 5 min →</a><a href="#how" onclick="document.getElementById('howd').open=true" style="font-weight:600">How the index works</a></div>
 <p style="font-size:13px;color:var(--mute);margin:12px 0 0">All answers are collected anonymously: no names, emails or IP addresses are stored.</p>
 </div>
 <div class="live">
@@ -133,15 +138,14 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <div class="panel"><p class="m" style="margin:0">1 · The four layers, 0–100</p><h3 id="lh">Self-strategy is the weakest layer</h3><p class="ps">Average score for each layer of The Self-Learning Stack.</p><div id="layers"></div></div>
 <div class="panel"><p class="m" style="margin:0">2 · How mature is the self-learning system</p><h3 id="dh">Most people are still building their system</h3><p class="ps">A self-learning system is how you learn across all four layers, on purpose and regularly, instead of following the news.</p><div class="hist" id="hist"></div><div class="axis"><span>0</span><span>40</span><span>70</span><span>100</span></div><div id="shares" class="shares"></div></div>
 <div class="panel"><p class="m" style="margin:0">3 · By generation</p><h3 id="gh">Gen Z leads on tools, trails on self-strategy</h3><p class="ps">Average index by generation, and the weakest layer of each.</p><div id="gens"></div></div>
-<div class="panel"><p class="m" style="margin:0"><span class="dot"></span>4 · Latest results</p><h3>New countries appear as answers come in</h3><p class="ps">Anonymous results, live. A country joins the map from 30 answers.</p><ul class="feed" id="feed"></ul></div>
+<div class="panel"><p class="m" style="margin:0"><span class="dot"></span>4 · Latest participants</p><h3>New countries appear as answers come in</h3><p class="ps">Anonymous results, live. A country joins the map from 30 answers.</p><ul class="feed" id="feed"></ul></div>
 </div>
+<div id="about" style="margin-top:18px;border:1.5px solid var(--ink);border-radius:16px;padding:18px 24px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;background:var(--card)"><p class="m" style="margin:2px 0 0;color:var(--ink)">About this research</p><p style="margin:0;font-size:15px">The Irreplaceability Index is my independent, personal research project, built on my framework The Self-Learning Stack. It is not affiliated with any institution and does not claim to be a scientific or representative study. It shows how the people who choose to take it describe their own learning. <b>Anna Ambrozevich</b></p></div>
 </div></div>
 
 
-<div class="band" id="about" style="padding-block:0 8px"><div class="wrap"><div style="border:1.5px solid var(--ink);border-radius:16px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;background:var(--card)"><p class="m" style="margin:2px 0 0;color:var(--ink)">About this research</p><p style="margin:0;font-size:15px">The Irreplaceability Index is my independent, personal research project, built on my framework The Self-Learning Stack. It is not affiliated with any institution and does not claim to be a scientific or representative study. It shows how the people who choose to take it describe their own learning. <b>Anna Ambrozevich</b></p></div></div></div>
 <div class="band" id="how" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-<p class="m" style="margin:0">How the index works</p>
-<h2 style="margin-top:10px">One scale, from 0 to 100</h2>
+<details id="howd"><summary><span class="m" style="margin:0">How the index works</span><span class="sum">One scale, from 0 to 100 · show the method</span></summary>
 <div class="how">
 <div class="step"><b class="n">01</b><h3>20 statements, 4 layers</h3><p>Five statements for each layer of the stack: Tools, Meta-skills, Self-strategy and the Brain health foundation. Think about the last three months.</p></div>
 <div class="step"><b class="n">02</b><h3>Every answer is worth points</h3><p>Not yet = 0 · Rarely = 25 · Sometimes = 50 · Mostly = 75 · Fully true = 100.</p></div>
@@ -154,7 +158,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 </div>
 <p class="foot">Your weakest layer matters more than your total: a high index with one weak layer is fragile. This is a self-assessment for reflection, not a scientific test.</p>
 <p class="foot"><b style="color:var(--ink)">How to read the map.</b> The map shows people who chose to take the index, not whole countries. A country is coloured from 100 responses; 30–99 are hatched and read with care; under 30 stay grey. Hover a country to see its margin of error. Results are weighted by age and gender to each country’s population where the sample allows, and the age and level thresholds will be calibrated on the first 1,000 responses.</p>
-</div></div>
+</details></div></div>
 
 <div class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between"><h2 style="font-size:clamp(28px,3vw,40px)">Where is your learning system today?</h2><a class="btn" href="test/">Take the index · 5 min →</a></div></div>
 
