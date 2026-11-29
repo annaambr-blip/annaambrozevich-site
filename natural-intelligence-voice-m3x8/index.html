@@ -41,6 +41,58 @@ a{color:#0E1222}a:hover{color:#3F51C4}
  @media (max-width:760px){ .teachgrid{grid-template-columns:1fr!important;gap:28px!important}
   html,body{overflow-x:hidden}
   #lines,canvas.threads{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important} }
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin-top:40px;border-top:1px solid #D9D3C6}
+.facts>div{padding-top:14px}
+.fl{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C606C}
+.fv{margin:6px 0 0;font-size:18px;font-weight:700}
+.pr{margin-top:36px;border-top:1.5px solid #0E1222}
+.prr{display:grid;grid-template-columns:1fr 40px 1.15fr;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid #D9D3C6}
+.prp{margin:0;font-size:18px;color:#5C606C;text-decoration:line-through;text-decoration-color:#C9C3B6}
+.pra{font-size:22px;color:#3F51C4;text-align:center}
+.prs{margin:0;font-size:19px;font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
+.nums>div{border-top:1.5px solid #0E1222;padding-top:16px}
+.nb{margin:0;font-size:44px;font-weight:800;letter-spacing:-.04em}
+.nt{margin:8px 0 0;font-size:15.5px;line-height:1.45}
+.ns{margin:8px 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#5C606C}
+.scale{display:flex;gap:6px;margin-top:36px;flex-wrap:wrap}
+.scale a{flex:1 1 0;min-width:96px;border-radius:12px;padding:12px 14px;text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.scale b{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.scale span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.wks{margin-top:24px;border-top:1.5px solid #0E1222}
+.wk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:32px;padding:26px 0;border-bottom:1px solid #D9D3C6;scroll-margin-top:20px}
+.wkh{position:relative;padding-left:22px}
+.sw{position:absolute;left:0;top:4px;width:10px;height:10px;border-radius:50%}
+.wkn{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C606C}
+.wkv{margin:8px 0 0;font-size:15px;font-weight:700;color:#3F51C4}
+.wkh h3{margin:2px 0 0;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.wkd{margin:0;font-size:17px;line-height:1.55;color:#2E313C}
+.wko{margin:14px 0 0;font-size:16px;font-weight:700;background:#F1F6D8;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:baseline}
+.wko span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:#5C606C;white-space:nowrap}
+.wg{margin:10px 0 0;font-size:15px;color:#4A4D58}
+.fit{margin-top:30px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;border-top:1.5px solid #0E1222}
+.fit p{margin:0;padding:16px 0;border-bottom:1px solid #D9D3C6;font-size:19px;line-height:1.45}
+.tcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;align-items:stretch}
+.tc{border-radius:20px;padding:30px;display:flex;flex-direction:column}
+.tc h3{margin:10px 0 0;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.tp{margin:6px 0 0;font-size:40px;font-weight:800;letter-spacing:-.04em}
+.tc ul{list-style:none;padding:0;margin:18px 0 0;font-size:16px;line-height:1.45}
+.tc li{padding:8px 0;border-top:1px solid rgba(14,18,34,.12)}
+.tn{margin:auto 0 0;padding-top:18px;font-size:14px;color:#5C606C}
+.faq{margin-top:30px;border-top:1.5px solid #0E1222;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.faq>div{padding:20px 0;border-bottom:1px solid #D9D3C6}
+.faq h3{margin:0;font-size:19px;font-weight:800}
+.faq p{margin:8px 0 0;font-size:16.5px;line-height:1.55;color:#3E414C}
+@media (max-width:760px){
+ .facts{grid-template-columns:1fr 1fr;gap:0 16px}.facts>div{padding:12px 0}
+ .prr{grid-template-columns:1fr;gap:4px}.pra{display:none}.prp{font-size:16px}
+ .nums{grid-template-columns:1fr 1fr;gap:20px}.nb{font-size:34px}
+ .scale a{min-width:calc(33% - 6px)}
+ .wk{grid-template-columns:1fr;gap:12px}.wkh h3{font-size:24px}
+ .wko{flex-direction:column;gap:4px}
+ .fit,.faq,.tcs{grid-template-columns:1fr}
+}
 </style>
 <script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -53,12 +105,11 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <p style="margin: 0; font-weight: 800; font-size: 18px; line-height: 0.95; letter-spacing: -0.02em;">САМО<br>СИСТЕМА</p>
 <button class="burger" aria-label="Меню" aria-expanded="false" onclick="var n=document.querySelector('.navlinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button>
 <div class="navlinks" onclick="if(event.target.tagName=='A'){this.classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded','false')}" style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px;">
-<a href="#origin" style="text-decoration: none;">Об авторе</a>
+<a href="#teacher" style="text-decoration: none;">Об авторе</a>
 <a href="#system" style="text-decoration: none;">Система</a>
 <a href="#program" style="text-decoration: none;">Программа</a>
 <a href="#format" style="text-decoration: none;">Тарифы</a>
-<a href="#teacher" style="text-decoration: none;">Кто ведёт</a>
-<a href="#join" style="text-decoration: none;">Участие</a>
+<a href="#faq" style="text-decoration: none;">Вопросы</a>
 </div>
 </div>
 
@@ -74,9 +125,9 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <a href="#join" style="display: inline-flex; align-items: center; gap: 8px; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 16px 28px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px; box-sizing: border-box;">Хочу в первый поток →</a>
 <a href="/samosistema/diagnostika/" style="font-weight: 600; font-size: 16px;">Узнать свой индекс незаменимости · 3 мин</a>
 <a href="#system" style="font-weight: 600; font-size: 16px;">Посмотреть, как это устроено</a>
-<p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">6 недель · онлайн · сами или с группой · на русском</p>
 </div>
 </div>
+<div class="facts"><div><p class="fl">Длительность</p><p class="fv">6 недель</p></div><div><p class="fl">Нагрузка</p><p class="fv">1–2 часа в неделю</p></div><div><p class="fl">Формат</p><p class="fv">видео, тетрадь, одно действие</p></div><div><p class="fl">Старт</p><p class="fv">весна 2027</p></div></div>
 </div>
 </div>
 
@@ -96,11 +147,33 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 </div>
 </div>
 
+<!-- CHANGE -->
+<div id="change" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Что изменится</p>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Было → станет</h2>
+<div class="pr"><div class="prr"><p class="prp">Гонитесь за каждым новым ИИ-инструментом</p><span class="pra">→</span><p class="prs">Осваиваете 2–3 глубоко и знаете, что можно пропустить</p></div><div class="prr"><p class="prp">Курсы копятся в папке «посмотрю потом»</p><span class="pra">→</span><p class="prs">Одно действие в неделю — сделанное, а не просмотренное</p></div><div class="prr"><p class="prp">Много читаете и слушаете, но мало меняется</p><span class="pra">→</span><p class="prs">Знания превращаются в идеи, которыми вы делитесь</p></div><div class="prr"><p class="prp">Учитесь быстро, но не всегда туда</p><span class="pra">→</span><p class="prs">Стратегия на одной странице: куда вы идёте и зачем</p></div><div class="prr"><p class="prp">Учитесь на уставшей голове</p><span class="pra">→</span><p class="prs">Две привычки фундамента, на которых держится всё остальное</p></div></div>
+</div>
+
+<!-- DATA -->
+<div id="why" style="background: #FBFAF6;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Почему сейчас</p>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Что говорят данные</h2>
+<div class="nums">
+<div><p class="nb">39%</p><p class="nt">ключевых навыков работников изменится к 2030 году</p><p class="ns">WEF, Future of Jobs 2025</p></div>
+<div><p class="nb">59 → 11</p><p class="nt">из 100 работников 59 понадобится переобучение, и 11 из них его, скорее всего, не получат</p><p class="ns">WEF, Future of Jobs 2025</p></div>
+<div><p class="nb">22%</p><p class="nt">рабочих мест затронет появление и исчезновение профессий в 2025–2030 годах</p><p class="ns">WEF, Future of Jobs 2025</p></div>
+<div><p class="nb">37%</p><p class="nt">студентов сомневаются, что их программа актуальна для эры ИИ</p><p class="ns">Digital Education Council, 2026</p></div>
+</div>
+<p style="margin: 36px 0 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; max-width: 34ch;">Если курсы и нейросети доступны всем, разница между людьми — в том, кто ведёт их обучение.</p>
+</div>
+</div>
+
 <!-- SYSTEM -->
 <div id="system" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Система</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Четыре части, и у каждой своя скорость</h2>
-<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 62ch;">Мы учим нейросети, мышление и собственную стратегию одинаково, хотя первые устаревают за месяцы, а стратегия служит всю жизнь. Поэтому в системе это разные слои: у каждого свой вопрос, свой способ учиться и своя типичная ошибка. А держится всё на фундаменте — здоровье мозга.</p>
+<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 56ch;">Инструменты устаревают за месяцы, а стратегия служит всю жизнь. Поэтому учить их нужно по-разному.</p>
 <div id="stackviz" style="width: 100%; margin-top: 44px; display: flex; flex-direction: column; gap: 10px; align-items: center;">
 <div class="layer" style="width: 60%; background: #A9B6FF; border-radius: 12px; padding: 14px 20px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;">Слой 1 · меняется за месяцы</p><p style="margin: 4px 0 0; font-size: 22px; font-weight: 800;">Инструменты</p><p style="margin: 2px 0 0; font-size: 14px;">Чем я пользуюсь? Ошибка — гнаться за каждым</p></div>
 <div class="layer" style="width: 77%; background: #FFB877; border-radius: 12px; padding: 14px 20px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;">Слой 2 · служит годами</p><p style="margin: 4px 0 0; font-size: 22px; font-weight: 800;">Метанавыки</p><p style="margin: 2px 0 0; font-size: 14px;">Как я учусь и думаю? Ошибка — только потреблять</p></div>
@@ -108,11 +181,7 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <div class="layer" style="width: 94%; background: #0E1222; color: #F6F3EC; border-radius: 12px; padding: 14px 20px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #D4FF3A;">Фундамент</p><p style="margin: 4px 0 0; font-size: 22px; font-weight: 800;">Здоровье мозга</p><p style="margin: 2px 0 0; font-size: 14px; color: #C9CDDD;">Сон · движение · стресс · фокус</p></div>
 <div class="layer" style="width: 94%; border: 2px solid #0E1222; border-radius: 12px; padding: 14px 20px; box-sizing: border-box;"><p style="margin: 0; font-size: 22px; font-weight: 800;">= Капитал мозга</p><p style="margin: 2px 0 0; font-size: 14px;">Актив, который ИИ усиливает, но не заменяет</p></div>
 </div>
-<div style="margin-top: 32px; display: flex; justify-content: center;"><a href="/samosistema/diagnostika/" style="display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #0E1222; border-radius: 999px; padding: 14px 24px; font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px;">Узнать свой индекс незаменимости · 3 минуты →</a></div>
-<div style="margin-top: 56px; background: #0E1222; color: #F6F3EC; border-radius: 20px; padding: clamp(28px, 4vw, 52px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center;">
-<p style="flex: 1 1 420px; margin: 0; font-size: clamp(30px, 3.6vw, 48px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05;">Вопрос не в том, чему учиться. <span style="color: #D4FF3A;">А в том, как.</span></p>
-<p style="flex: 1 1 320px; margin: 0; font-size: 18px; line-height: 1.6; color: #C9CDDD;">В понедельник я ставлю новый ИИ-инструмент, а к пятнице выходит лучше. Гнаться за каждым бессмысленно: инструменты — самый верхний и самый заменимый слой. Система отвечает на то, на что не ответит ни один список курсов: что заслуживает глубины, что беглого взгляда, а что можно спокойно пропустить.</p>
-</div>
+<div style="margin-top: 32px; display: flex; justify-content: center;"><a href="/samosistema/diagnostika/" style="display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #0E1222; border-radius: 999px; padding: 14px 24px; font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px;">Узнать, какой слой слабее у вас · 3 минуты →</a></div>
 </div>
 
 <!-- INSIDE -->
@@ -130,93 +199,57 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <div id="program" style="background: #FBFAF6;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Программа</p>
-<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Шесть недель, один слой за раз</h2>
-<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 62ch;">Когнитивная нагрузка — реальное ограничение, поэтому не всё сразу. Каждую неделю — один слой, одно короткое видео, один рабочий лист и одно действие. И главное правило: к концу недели у вас должно появиться что-то сделанное, а не просмотренное.</p>
-<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 44px;">
-
-<div style="display: flex; flex-wrap: wrap; border-radius: 18px; overflow: hidden; background: #E3E7FB;">
-<div style="flex: 1 1 260px; background: #A9B6FF; padding: 28px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Неделя 1 · Слой 1</p><h3 style="margin: 10px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">Инструменты</h3><p style="margin: 8px 0 0; font-size: 15px;">Глубина, фильтр, сигнал</p></div>
-<div style="flex: 2 1 420px; padding: 28px; box-sizing: border-box;"><p style="margin: 0; font-size: 17px; line-height: 1.6;">Как осваивать ИИ-инструменты и не выгорать. <b>Учебные спринты</b>: «командировка для мозга» — неделя в месяц на одну экосистему, с результатом в конце. <b>Обучение через людей</b>: новые университеты — это люди, поэтому собираем свой круг из 5–10 практиков и безжалостно отписываемся от шума. <b>Социальное обучение</b>: если про инструмент заговорили трижды в вашем окружении, значит, пора. Это и есть фильтр против хайпа.</p><p style="margin: 14px 0 0; font-size: 15px; font-weight: 700;">Результат: план спринтов и карта своего круга обучения</p></div>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Шесть недель, одна сделанная вещь в каждой</h2>
+<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 56ch;">Каждую неделю — короткое видео, страница тетради и одно действие. Не всё сразу: один слой за раз.</p>
+<div class="scale"><a href="#w0" style="background:#EDEBE5;color:#0E1222;"><b>0</b><span>Старт</span></a><a href="#w1" style="background:#0E1222;color:#F6F3EC;"><b>1</b><span>Фундамент</span></a><a href="#w2" style="background:#A9B6FF;color:#0E1222;"><b>2</b><span>Слой 1</span></a><a href="#w3" style="background:#FFB877;color:#0E1222;"><b>3</b><span>Слой 2</span></a><a href="#w45" style="background:#D4FF3A;color:#0E1222;"><b>4–5</b><span>Слой 3</span></a><a href="#w6" style="background:#F6F3EC;color:#0E1222;box-shadow:inset 0 0 0 1.5px #0E1222;"><b>6</b><span>Сборка</span></a></div>
+<div class="wks">
+<div class="wk" id="w0">
+<div class="wkh"><span class="sw" style="background:#EDEBE5;"></span><p class="wkn">Неделя 0 · Старт</p><p class="wkv">Посмотреть</p><h3>Где я сейчас</h3></div>
+<div class="wkb"><p class="wkd">Почему «учиться больше» не работает и как устроено ваше обучение сегодня.</p><p class="wko"><span>На выходе</span>индекс незаменимости и самый слабый слой</p><p class="wg"><b>С группой:</b> стартовая встреча и мой разбор вашей карты системы</p></div>
 </div>
-
-<div style="display: flex; flex-wrap: wrap; border-radius: 18px; overflow: hidden; background: #FFEEDC;">
-<div style="flex: 1 1 260px; background: #FFB877; padding: 28px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Недели 2–3 · Слой 2</p><h3 style="margin: 10px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">Метанавыки</h3><p style="margin: 8px 0 0; font-size: 15px;">Глубина, а не объём</p></div>
-<div style="flex: 2 1 420px; padding: 28px; box-sizing: border-box;"><p style="margin: 0; font-size: 17px; line-height: 1.6;">Простой тест: если задачу можно подробно описать, ИИ скоро научится её делать. Метанавыки — то, что описать нельзя: как вы думаете, учитесь и собираете смысл. Не случайно они держатся в топе списков WEF до 2030 года. Метод <b>Получить → Осмыслить → Создать</b> и двенадцать привычек к нему. Большинство из нас застревает на первом шаге: подкасты, статьи, сохранёнки, а к пятнице ничего не изменилось. Поэтому вы проходите все три шага на одном большом отчёте и пишете собственные выводы.</p><p style="margin: 14px 0 0; font-size: 15px; font-weight: 700;">Результат: свой подход к развитию метанавыков и баланс обучения, где потребление занимает меньше 80%</p></div>
+<div class="wk" id="w1">
+<div class="wkh"><span class="sw" style="background:#0E1222;"></span><p class="wkn">Неделя 1 · Фундамент</p><p class="wkv">Восстановить</p><h3>Здоровье мозга</h3></div>
+<div class="wkb"><p class="wkd">Сон, движение, восстановление и фокус — минимум, на котором держится всё остальное.</p><p class="wko"><span>На выходе</span>две привычки фундамента на 30 дней</p></div>
 </div>
-
-<div style="display: flex; flex-wrap: wrap; border-radius: 18px; overflow: hidden; background: #F1F6D8;">
-<div style="flex: 1 1 260px; background: #D4FF3A; padding: 28px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Недели 4–5 · Слой 3</p><h3 style="margin: 10px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">Личная стратегия</h3><p style="margin: 8px 0 0; font-size: 15px;">Сила, направление, рычаг</p></div>
-<div style="flex: 2 1 420px; padding: 28px; box-sizing: border-box;"><p style="margin: 0; font-size: 17px; line-height: 1.6;">Самый глубокий и самый пропускаемый слой: можно учиться быстро и эффективно, но в неправильную сторону. Три опоры: <b>экспертиза в своей области</b>, которую ИИ усиливает, а не заменяет; <b>самопознание</b>, сильные стороны и ценности; <b>ИИ-грамотность</b>: что делегировать, а что всегда проверять самому. Шесть шагов построения стратегии и пять вопросов, чтобы найти рабочую цель. Стратегию не придумывают в голове, её собирают делом и рефлексией.</p><p style="margin: 14px 0 0; font-size: 15px; font-weight: 700;">Результат: холст личной стратегии и цель в одной строке «Я помогаю [кому] [делать что], чтобы [что изменилось]»</p></div>
+<div class="wk" id="w2">
+<div class="wkh"><span class="sw" style="background:#A9B6FF;"></span><p class="wkn">Неделя 2 · Слой 1</p><p class="wkv">Отфильтровать</p><h3>Инструменты</h3></div>
+<div class="wkb"><p class="wkd">Как осваивать ИИ-инструменты быстро и не гнаться за каждым.</p><p class="wko"><span>На выходе</span>учебный спринт и свой круг из 5–10 практиков</p></div>
 </div>
-
-<div style="display: flex; flex-wrap: wrap; border-radius: 18px; overflow: hidden; background: #1E2440; color: #F6F3EC;">
-<div style="flex: 1 1 260px; background: #0E1222; padding: 28px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #D4FF3A;">Неделя 6 · Фундамент</p><h3 style="margin: 10px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">Мой капитал мозга</h3><p style="margin: 8px 0 0; font-size: 15px; color: #C9CDDD;">Навыки + здоровье мозга</p></div>
-<div style="flex: 2 1 420px; padding: 28px; box-sizing: border-box;"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E6E8F0;">Стратегией не переиграешь уставший мозг. Концепция капитала мозга и экономики мозга по данным WEF и McKinsey Health Institute. Четыре привычки фундамента: сон, движение, восстановление, фокус. Фундаментальные науки и ремесло как тренировка мозга и что о них говорит десятилетнее исследование 10 318 взрослых. В конце соединяем все слои в план на 90 дней.</p><p style="margin: 14px 0 0; font-size: 15px; font-weight: 700;">Результат: аудит своей системы и план на 90 дней: фундамент, построение, накопление</p></div>
+<div class="wk" id="w3">
+<div class="wkh"><span class="sw" style="background:#FFB877;"></span><p class="wkn">Неделя 3 · Слой 2</p><p class="wkv">Создать</p><h3>Метанавыки</h3></div>
+<div class="wkb"><p class="wkd">Метод «Получить → Осмыслить → Создать»: чтобы знания становились делом, а не сохранёнками.</p><p class="wko"><span>На выходе</span>одна ваша идея, которой вы поделились</p><p class="wg"><b>С группой:</b> встреча в середине пути</p></div>
 </div>
-
+<div class="wk" id="w45">
+<div class="wkh"><span class="sw" style="background:#D4FF3A;"></span><p class="wkn">Неделя 4–5 · Слой 3</p><p class="wkv">Выбрать</p><h3>Личная стратегия</h3></div>
+<div class="wkb"><p class="wkd">Три опоры — экспертиза, понимание себя и ИИ-грамотность — и шесть шагов к своей стратегии.</p><p class="wko"><span>На выходе</span>холст личной стратегии на одной странице</p><p class="wg"><b>С группой:</b> мой разбор вашего холста</p></div>
+</div>
+<div class="wk" id="w6">
+<div class="wkh"><span class="sw" style="background:#F6F3EC;box-shadow:inset 0 0 0 1.5px #0E1222;"></span><p class="wkn">Неделя 6 · Сборка</p><p class="wkv">Собрать</p><h3>План и ритм</h3></div>
+<div class="wkb"><p class="wkd">Слои складываются в одну систему. Вы проходите индекс снова и видите разницу.</p><p class="wko"><span>На выходе</span>план на 90 дней и ритм на год</p><p class="wg"><b>С группой:</b> финальная встреча</p></div>
 </div>
 </div>
-</div>
-<!-- DATA -->
-<div id="why" style="background: #F6F3EC;">
-<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Почему сейчас</p>
-<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; max-width: 22ch;">Что говорят данные</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 44px;">
-<div style="border-top: 2px solid #0E1222; padding-top: 18px;"><p style="margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -0.04em;">39%</p><p style="margin: 8px 0 0; font-size: 16.5px; line-height: 1.5;">ключевых навыков работников изменится к 2030 году</p><p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C606C;">WEF, Future of Jobs 2025</p></div>
-<div style="border-top: 2px solid #0E1222; padding-top: 18px;"><p style="margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -0.04em;">59 → 11</p><p style="margin: 8px 0 0; font-size: 16.5px; line-height: 1.5;">из 100 работников 59 понадобится переобучение к 2030 году, и 11 из них его, скорее всего, не получат</p><p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C606C;">WEF, Future of Jobs 2025</p></div>
-<div style="border-top: 2px solid #0E1222; padding-top: 18px;"><p style="margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -0.04em;">22%</p><p style="margin: 8px 0 0; font-size: 16.5px; line-height: 1.5;">сегодняшних рабочих мест затронет создание и исчезновение профессий в 2025–2030 годах</p><p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C606C;">WEF, Future of Jobs 2025</p></div>
-<div style="border-top: 2px solid #0E1222; padding-top: 18px;"><p style="margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -0.04em;">37%</p><p style="margin: 8px 0 0; font-size: 16.5px; line-height: 1.5;">студентов сомневаются, что их программа актуальна для эпохи ИИ (27 000 студентов, 35 стран)</p><p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C606C;">Digital Education Council, 2026</p></div>
-</div>
-
-<div style="margin-top: 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
-<div style="flex: 1 1 340px; min-width: 0;">
-<h3 style="margin: 0; font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1;">А вот мои мысли</h3>
-<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3E414C;">Что «учиться нужно всю жизнь», мы слышим лет двадцать. Но если курсы, нейросети и ответы доступны всем одинаково, то в чём тогда разница между людьми? Мне кажется, уже не в том, сколько вы знаете, а в том, кто ведёт ваше обучение: программа, работодатель или вы сами. И что будет с теми, кто так и не начнёт учиться сам?</p>
 </div>
 </div>
 
-<p style="margin: 40px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; color: #5C606C;">Источники: WEF, Future of Jobs 2025 · Digital Education Council, 2026 · WEF и McKinsey Health Institute, The Human Advantage, 2026. Система подробно описана в отчёте Staying Irreplaceable.</p>
+<!-- FIT -->
+<div id="fit" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Для кого</p>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Подойдёт, если вы хотите</h2>
+<div class="fit"><p><b>перестать</b> гнаться за каждым новым инструментом</p><p><b>понять,</b> что учить глубоко, а что спокойно пропустить</p><p><b>собрать</b> свою стратегию на годы вперёд</p><p><b>учиться</b> в своём темпе, но с ритмом и результатом</p></div>
+<p style="margin: 28px 0 0; font-size: 17px; line-height: 1.55; color: #5C606C; max-width: 60ch;"><b style="color:#0E1222">Не подойдёт,</b> если вы ищете обзор свежих нейросетей, мотивацию или ещё один курс в папку «посмотрю потом».</p>
 </div>
-</div>
+
 <!-- FORMAT -->
 <div id="format" style="background: #FBFAF6;">
-<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Тарифы</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Три формата участия</h2>
-<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.5; color: #3E414C; max-width: 58ch;">Можно пройти всё самостоятельно, можно — вместе с группой и моей обратной связью. Живое есть в обоих форматах.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 40px; align-items: stretch;">
-<div style="background: #EDEBE5; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; ">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Начать</p>
-<h3 style="margin: 10px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em;">Самодиагностика и исследование</h3>
-<p style="margin: 8px 0 0; font-size: 40px; font-weight: 800; letter-spacing: -0.04em;">0 ₽</p>
-<ul style="list-style: none; padding: 0; margin: 18px 0 0; font-size: 16px; line-height: 1.45;"><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Тест «Индекс незаменимости»</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Исследование «Оставаться незаменимым»</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Анонсы в канале Human OS</li></ul>
-<p style="margin: auto 0 0; padding-top: 18px; font-size: 14px; color: #5C606C;"><a href="/samosistema/diagnostika/" style="font-weight: 700; color: #0E1222;">Пройти тест →</a></p>
-</div><div style="background: #E3E7FB; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; box-shadow: inset 0 0 0 1.5px #0E1222;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Основной</p>
-<h3 style="margin: 10px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em;">Самостоятельно</h3>
-<p style="margin: 8px 0 0; font-size: 40px; font-weight: 800; letter-spacing: -0.04em;">17 000 ₽</p>
-<ul style="list-style: none; padding: 0; margin: 18px 0 0; font-size: 16px; line-height: 1.45;"><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">18 видеоуроков по 7–10 минут</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Тетрадь и шаблоны</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Личный кабинет, доступ навсегда</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Индекс до и после курса</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Одна общая живая встреча потока: вопросы и ответы</li></ul>
-<p style="margin: auto 0 0; padding-top: 18px; font-size: 14px; color: #5C606C;">Свой темп, одно действие в неделю</p>
-</div><div style="background: #FFEEDC; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; ">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Расширенный</p>
-<h3 style="margin: 10px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em;">С группой</h3>
-<p style="margin: 8px 0 0; font-size: 40px; font-weight: 800; letter-spacing: -0.04em;">30 000 ₽</p>
-<ul style="list-style: none; padding: 0; margin: 18px 0 0; font-size: 16px; line-height: 1.45;"><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Всё из «Самостоятельно»</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Группа до 20 человек на 6 недель</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Три живые встречи: старт, середина, финал</li><li style="padding: 7px 0; border-top: 1px solid rgba(14,18,34,.12);">Мой личный разбор двух ваших работ: карты системы и холста стратегии</li></ul>
-<p style="margin: auto 0 0; padding-top: 18px; font-size: 14px; color: #5C606C;">Мест в группе — до 20</p>
+<div class="tcs">
+<div class="tc" style="background: #EDEBE5; "><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Начать</p><h3>Индекс и исследование</h3><p class="tp">0 ₽</p><ul><li>Тест «Индекс незаменимости»</li><li>Исследование «Оставаться незаменимым»</li><li>Анонсы в канале Human OS</li></ul><p class="tn"><a href="/samosistema/diagnostika/" style="font-weight:700">Пройти тест →</a></p></div>
+<div class="tc" style="background: #E3E7FB; box-shadow: inset 0 0 0 1.5px #0E1222;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Основной</p><h3>Самостоятельно</h3><p class="tp">17 000 ₽</p><ul><li>18 видео по 7–10 минут</li><li>Тетрадь и шаблоны</li><li>Личный кабинет, доступ навсегда</li><li>Индекс до и после курса</li><li>Одна общая живая встреча потока</li></ul><p class="tn">В своём темпе</p></div>
+<div class="tc" style="background: #FFEEDC; "><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Расширенный</p><h3>С группой</h3><p class="tp">30 000 ₽</p><ul><li><b>Всё из «Самостоятельно»</b></li><li>Группа до 20 человек</li><li>Три живые встречи: старт, середина, финал</li><li>Мой личный разбор двух ваших работ</li></ul><p class="tn">Мест в группе — до 20</p></div>
 </div>
-</div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #5C606C;">Оплата картой российского или зарубежного банка, СБП, есть рассрочка. Для первого потока — пилотные условия.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px;">
-<div style="flex: 1 1 380px; min-width: 0; background: #F6F3EC; border: 1.5px solid #0E1222; border-radius: 18px; padding: 28px; box-sizing: border-box;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Подойдёт, если</p>
-<p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.6;">вы готовы закоммититься на шесть недель: каждую неделю смотреть урок, заполнять страницу тетради и приносить сделанное, а не просмотренное.</p>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; border: 1px solid #D9D3C6; border-radius: 18px; padding: 28px; box-sizing: border-box;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C606C;">Не подойдёт, если</p>
-<p style="margin: 12px 0 0; font-size: 16.5px; line-height: 1.6; color: #3E414C;">вы ищете обзор свежих нейросетей, мотивацию или ещё один курс в папку «посмотрю потом». Здесь не будет списка из ста инструментов. Будет одна система, которую вы соберёте сами.</p>
-</div>
-</div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #5C606C;">Оплата картой российского или зарубежного банка, СБП, есть рассрочка.</p>
 </div>
 </div>
 
@@ -238,6 +271,13 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 </div>
 </div>
 </div>
+<!-- FAQ -->
+<div id="faq" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Вопросы</p>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Коротко о главном</h2>
+<div class="faq"><div><h3>Сколько времени нужно в неделю?</h3><p>Около 1–2 часов: видео на 7–10 минут, страница тетради и одно действие.</p></div><div><h3>Нужен ли опыт работы с ИИ?</h3><p>Нет. Курс не про конкретные нейросети, а про то, как учиться и что выбирать.</p></div><div><h3>Что если я отстану?</h3><p>Доступ остаётся навсегда, модули можно пройти в своём темпе. Встречи группы записываются.</p></div><div><h3>Чем отличаются форматы?</h3><p>«Самостоятельно» — в своём темпе и с одной общей встречей. «С группой» — ещё три встречи и мой личный разбор двух ваших работ.</p></div><div><h3>Когда старт?</h3><p>Первый поток — весной 2027. Он пилотный: с особыми условиями для первых участников.</p></div></div>
+</div>
+
 <!-- JOIN -->
 <div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 0;"><canvas class="threads" data-mode="final" aria-hidden="true" style="width: 100%; height: clamp(90px, 14vw, 140px); display: block;"></canvas></div>
 
