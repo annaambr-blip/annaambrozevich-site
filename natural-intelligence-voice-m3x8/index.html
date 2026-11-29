@@ -104,6 +104,23 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 .pco{margin:auto 0 0;padding-top:16px;font-size:15.5px;font-weight:700}
 @media (max-width:900px){.pg{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.pg{grid-template-columns:1fr}.pc{min-height:0}}
+
+.pcs{margin:2px 0 0;font-size:15.5px;font-weight:700;color:#3F51C4}
+.pcm{margin-top:14px;border-top:1px solid rgba(14,18,34,.15);padding-top:10px}
+.pcm summary{cursor:pointer;font-size:14.5px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+.pcm summary::-webkit-details-marker{display:none}
+.pcm summary::before{content:"+";display:inline-flex;width:20px;height:20px;border-radius:50%;border:1.5px solid #0E1222;align-items:center;justify-content:center;font-size:14px;line-height:1}
+.pcm[open] summary::before{content:"–"}
+.pcm ul{margin:10px 0 0;padding-left:18px;font-size:15px;line-height:1.5;color:#2E313C}
+.pcm li{margin:4px 0}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.tm{display:flex;gap:22px;align-items:flex-start;background:#FBFAF6;border-radius:20px;padding:26px}
+.tph{width:96px;height:96px;flex:0 0 96px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.tini{background:#E3E7FB;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#3F51C4}
+.tm h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.tr{margin:4px 0 10px;font-size:16px;font-weight:700;color:#3F51C4}
+.tf{margin:0;padding:8px 0;border-top:1px solid #D9D3C6;font-size:15.5px;line-height:1.45}
+@media (max-width:760px){.team{grid-template-columns:1fr}.tm{padding:20px}.tph{width:72px;height:72px;flex-basis:72px}}
 </style>
 <script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -116,7 +133,7 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <p style="margin: 0; font-weight: 800; font-size: 18px; line-height: 0.95; letter-spacing: -0.02em;">САМО<br>СИСТЕМА</p>
 <button class="burger" aria-label="Меню" aria-expanded="false" onclick="var n=document.querySelector('.navlinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button>
 <div class="navlinks" onclick="if(event.target.tagName=='A'){this.classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded','false')}" style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px;">
-<a href="#teacher" style="text-decoration: none;">Об авторе</a>
+<a href="#teacher" style="text-decoration: none;">О нас</a>
 <a href="#system" style="text-decoration: none;">Система</a>
 <a href="#program" style="text-decoration: none;">Программа</a>
 <a href="#format" style="text-decoration: none;">Участие</a>
@@ -196,7 +213,7 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 36px;">
 <a href="/samosistema/diagnostika/" style="display: block; text-decoration: none; background: #EDEBE5; border-radius: 18px; padding: 28px; color: #0E1222;"><p style="margin: 0; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #3F51C4;">01</p><h3 style="margin: 10px 0 0; font-size: 22px; font-weight: 800;">Самодиагностика</h3><p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C606C;">Индекс незаменимости · бесплатно</p><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: #3E414C;">12 вопросов и 3 минуты. Ваш индекс от 0 до 100 и слой, с которого стоит начать.</p><p style="margin: 14px 0 0; font-weight: 700; font-size: 15px;">Пройти тест →</p></a>
 <div style="background: #E3E7FB; border-radius: 18px; padding: 28px;"><p style="margin: 0; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #3F51C4;">02</p><h3 style="margin: 10px 0 0; font-size: 22px; font-weight: 800;">Исследование</h3><p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C606C;">«Оставаться незаменимым» · бесплатно</p><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: #3E414C;">56 страниц: фреймворк, данные WEF и McKinsey Health Institute, рабочие листы. Скоро на русском.</p></div>
-<div style="background: #F1F6D8; border-radius: 18px; padding: 28px; box-shadow: inset 0 0 0 1.5px #0E1222;"><p style="margin: 0; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #3F51C4;">03</p><h3 style="margin: 10px 0 0; font-size: 22px; font-weight: 800;">Программа</h3><p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C606C;">6 недель · сами или с группой</p><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: #3E414C;">18 коротких видео и одно действие в неделю. На выходе — своя система и план на 90 дней.</p></div>
+<div style="background: #F1F6D8; border-radius: 18px; padding: 28px; box-shadow: inset 0 0 0 1.5px #0E1222;"><p style="margin: 0; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; color: #3F51C4;">03</p><h3 style="margin: 10px 0 0; font-size: 22px; font-weight: 800;">Программа</h3><p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C606C;">6 недель · сами или с группой</p><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: #3E414C;">Одна тема в неделю: видео и практика. На выходе — своя система и план на 90 дней.</p></div>
 </div>
 </div>
 
@@ -205,8 +222,8 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Программа</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Программа на 6 недель</h2>
-<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 56ch;">Основана на моей системе самообучения. Каждую неделю — одна тема, короткое видео и одно действие.</p>
-<div class="pg"><div class="pc" id="w1" style="background:#EDEBE5;"><p class="pcn"><b>1</b><span>Старт</span></p><h3>Где я сейчас</h3><p class="pcd">Почему «учиться больше» не работает и как устроено ваше обучение сегодня.</p><p class="pco">→ индекс и самый слабый слой</p></div><div class="pc" id="w2" style="background:#E4E5EC;"><p class="pcn"><b>2</b><span>Фундамент</span></p><h3>Здоровье мозга</h3><p class="pcd">Сон, движение, восстановление и фокус — то, на чём держится всё остальное.</p><p class="pco">→ две привычки на 30 дней</p></div><div class="pc" id="w3" style="background:#E3E7FB;"><p class="pcn"><b>3</b><span>Инструменты</span></p><h3>Учиться быстро</h3><p class="pcd">Как осваивать ИИ-инструменты и не гнаться за каждым.</p><p class="pco">→ учебный спринт и свой круг практиков</p></div><div class="pc" id="w4" style="background:#FFEEDC;"><p class="pcn"><b>4</b><span>Метанавыки</span></p><h3>Создавать, а не потреблять</h3><p class="pcd">Метод «Получить → Осмыслить → Создать».</p><p class="pco">→ одна ваша идея, которой вы поделились</p></div><div class="pc" id="w5" style="background:#F1F6D8;"><p class="pcn"><b>5</b><span>Стратегия</span></p><h3>Куда я иду</h3><p class="pcd">Экспертиза, понимание себя и ИИ-грамотность — три опоры вашей стратегии.</p><p class="pco">→ стратегия на одной странице</p></div><div class="pc" id="w6" style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #0E1222;"><p class="pcn"><b>6</b><span>Сборка</span></p><h3>План и ритм</h3><p class="pcd">Всё складывается в одну систему. Вы проходите индекс снова и видите разницу.</p><p class="pco">→ план на 90 дней</p></div></div>
+<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 56ch;">Основана на моей системе самообучения. Каждую неделю — одна тема, видео и практика.</p>
+<div class="pg"><div class="pc" id="w1" style="background:#EDEBE5;"><p class="pcn"><b>1</b><span>неделя</span></p><h3>Диагностика</h3><p class="pcs">Где я сейчас</p><p class="pcd">Почему «учиться больше» не работает и как устроено ваше обучение сегодня.</p><p class="pco">→ ваш индекс незаменимости и слой, с которого стоит начать</p><details class="pcm"><summary>Подробнее</summary><ul><li>Учебный FOMO: почему курсы копятся, а навыки нет</li><li>Карта вашей системы: инструменты, метанавыки, стратегия, фундамент</li><li>Тест «Индекс незаменимости» и разбор результата</li></ul></details></div><div class="pc" id="w2" style="background:#E4E5EC;"><p class="pcn"><b>2</b><span>неделя</span></p><h3>Фундамент</h3><p class="pcs">Здоровье мозга</p><p class="pcd">Сон, движение, восстановление и фокус — то, на чём держится всё остальное.</p><p class="pco">→ две привычки фундамента на 30 дней</p><details class="pcm"><summary>Подробнее</summary><ul><li>Капитал мозга и экономика мозга: что говорят WEF и McKinsey Health Institute</li><li>Четыре привычки: сон, движение, восстановление, фокус</li><li>Блоки глубокой работы без уведомлений</li></ul></details></div><div class="pc" id="w3" style="background:#E3E7FB;"><p class="pcn"><b>3</b><span>неделя</span></p><h3>Инструменты</h3><p class="pcs">Учебные спринты</p><p class="pcd">Как осваивать ИИ-инструменты быстро и не гнаться за каждым.</p><p class="pco">→ проведённый спринт и свой круг из 5–10 практиков</p><details class="pcm"><summary>Подробнее</summary><ul><li>Учебный спринт: неделя на одну экосистему и результат в конце</li><li>Обучение через людей: свой круг практиков</li><li>Правило трёх упоминаний — фильтр против хайпа</li><li>Профиль «расчёска»: широко знать, глубоко владеть 2–3 инструментами</li></ul></details></div><div class="pc" id="w4" style="background:#FFEEDC;"><p class="pcn"><b>4</b><span>неделя</span></p><h3>Метанавыки</h3><p class="pcs">Получить → Осмыслить → Создать</p><p class="pcd">Навыки, которые переживут любой инструмент: как вы учитесь, думаете и создаёте.</p><p class="pco">→ свой цикл обучения — от потребления к созданию</p><details class="pcm"><summary>Подробнее</summary><ul><li>Hard, soft и мета: что говорят данные WEF</li><li>Метод «Получить → Осмыслить → Создать»</li><li>12 привычек — начиная с одной</li><li>Баланс, где потребление занимает меньше 80%</li></ul></details></div><div class="pc" id="w5" style="background:#F1F6D8;"><p class="pcn"><b>5</b><span>неделя</span></p><h3>Личная стратегия</h3><p class="pcs">Куда я иду</p><p class="pcd">Экспертиза, понимание себя и ИИ-грамотность — три опоры вашей стратегии.</p><p class="pco">→ холст личной стратегии и цель в одной строке</p><details class="pcm"><summary>Подробнее</summary><ul><li>Три опоры: экспертиза, самопознание, ИИ-грамотность</li><li>Шесть шагов к личной стратегии</li><li>Цель в одной строке: «Я помогаю [кому] [делать что], чтобы [что изменилось]»</li><li>Что делегировать ИИ, а что всегда проверять лично</li></ul></details></div><div class="pc" id="w6" style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #0E1222;"><p class="pcn"><b>6</b><span>неделя</span></p><h3>Сборка</h3><p class="pcs">План и ритм</p><p class="pcd">Все слои складываются в одну систему. Вы проходите индекс снова и видите разницу.</p><p class="pco">→ план на 90 дней</p><details class="pcm"><summary>Подробнее</summary><ul><li>План на 90 дней: фундамент, построение, накопление</li><li>Ритм на год: что повторять и когда пересматривать</li><li>Повторный индекс: что изменилось за 6 недель</li></ul></details></div></div>
 </div>
 </div>
 
@@ -233,20 +250,18 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 
 <!-- TEACHER -->
 <div id="teacher" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 24px;">
-<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start;" class="teachgrid">
-<img src="/img/portrait-studio.jpg" alt="Анна" style="width: 100%; max-width: 200px; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 25%; border-radius: 22px;">
-<div>
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Кто ведёт</p>
-<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Анна</h2>
-<p style="margin: 10px 0 0; font-size: 20px; font-weight: 700; color: #3F51C4;">Автор системы и ведущая курса</p>
-<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #2E313C; max-width: 54ch;">Все уроки записала я сама. В группе я веду живые встречи и лично разбираю вашу карту системы и холст стратегии. На общей встрече потока отвечаю на вопросы всех участников.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 28px; margin-top: 26px;">
-<p style="margin: 0; border-top: 1px solid #D9D3C6; padding: 14px 0; font-size: 16px; line-height: 1.5;"><b>15+ лет</b> в цифровой трансформации; биотехнолог по образованию</p>
-<p style="margin: 0; border-top: 1px solid #D9D3C6; padding: 14px 0; font-size: 16px; line-height: 1.5;">Основательница компании <b>в IT-консалтинге</b></p>
-<p style="margin: 0; border-top: 1px solid #D9D3C6; padding: 14px 0; font-size: 16px; line-height: 1.5;">Выпускница <b>Кембриджского университета</b> (CISL) и Европейского бизнес-университета</p>
-<p style="margin: 0; border-top: 1px solid #D9D3C6; padding: 14px 0; font-size: 16px; line-height: 1.5;">Автор исследования <b>«Оставаться незаменимым»</b> и проекта Multipotentials</p>
-</div>
-</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Анна и Марина</h2>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 58ch;">Мы вместе делаем проект по Customer Success, а теперь и Самосистему. Анна отвечает за содержание, Марина — за то, чтобы всё работало.</p>
+<div class="team">
+<div class="tm"><img src="/img/portrait-studio.jpg" alt="Анна" class="tph"><div><h3>Анна</h3><p class="tr">Автор системы и программы</p>
+<p class="tf"><b>15+ лет</b> в цифровой трансформации, биотехнолог по образованию</p>
+<p class="tf">Основательница компании <b>в IT-консалтинге</b></p>
+<p class="tf">Выпускница <b>Кембриджского университета</b> (CISL) и Европейского бизнес-университета</p>
+<p class="tf">Автор исследования <b>«Оставаться незаменимым»</b></p></div></div>
+<div class="tm"><div class="tph tini">М</div><div><h3>Марина</h3><p class="tr">Организация потока и поддержка участников</p>
+<p class="tf">Партнёр Анны в проекте <b>по Customer Success</b></p>
+<p class="tf">Отвечает за запуск, группу и связь с участниками</p></div></div>
 </div>
 </div>
 <!-- FAQ -->
