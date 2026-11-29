@@ -33,6 +33,16 @@ h2{margin:12px 0 0;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing
 .mini span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;padding-top:3px}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
 .facts b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.intro{padding:40px 0 96px}
+.intro h1{font-size:clamp(36px,5.2vw,68px)}
+.introgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;margin-top:34px}
+.introgrid .lead{margin:0;max-width:36ch}
+.preview{background:#fff;border-radius:22px;padding:28px;box-shadow:0 0 0 1px var(--line),0 18px 40px -24px rgba(14,18,34,.25)}
+.pb{position:relative;margin-top:10px;border-radius:10px;overflow:hidden;background:#F3F1EC;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-size:14px;font-weight:700}
+.pb .pf{position:absolute;inset:0 auto 0 0}
+.pb span,.pb b{position:relative}
+.pb.weakp{box-shadow:0 0 0 2px var(--ink)}
+.pb:first-of-type{margin-top:22px}
 /* quiz */
 #quiz,#result{display:none}
 .qbox{padding:24px 0 96px;max-width:760px}
@@ -74,7 +84,9 @@ h2{margin:12px 0 0;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing
 footer{border-top:1px solid var(--line);padding:26px 0 40px}
 @media (max-width:760px){
  .wrap{padding:0 16px}
- .hero{grid-template-columns:1fr;gap:36px;padding:16px 0 56px}
+ .intro{padding:16px 0 56px}
+ .introgrid{grid-template-columns:1fr;gap:40px;margin-top:22px}
+ .preview{padding:22px}
  .sc{gap:7px}.sc button{height:58px;font-size:20px}
  .others,.cta{grid-template-columns:1fr}
  .bar .nm{font-size:18px}
@@ -91,25 +103,23 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}
 </header>
 
 <!-- INTRO -->
-<section id="intro" class="hero">
-<div>
+<section id="intro" class="intro">
 <p class="mono">Индекс незаменимости · 3 минуты · бесплатно</p>
-<h1>Насколько вы незаменимы в эпоху ИИ?</h1>
-<p class="lead">Самодиагностика по фреймворку самообучения из моего исследования «Оставаться незаменимым». 12 утверждений — и вы узнаете свой индекс от 0 до 100 и какой слой сейчас делает вас заменимее всего: инструменты, метанавыки, личная стратегия или здоровье мозга.</p>
-<div style="margin-top:32px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-<button class="btn" id="start">Узнать свой индекс →</button>
+<h1>Насколько вы незаменимы<br>в эпоху ИИ?</h1>
+<div class="introgrid">
+<div>
+<p class="lead">Самодиагностика по фреймворку самообучения из исследования «Оставаться незаменимым». Ответьте на 12 утверждений — и узнаете свой индекс от 0 до 100 и слой, который сейчас делает вас заменимее всего.</p>
+<button class="btn" id="start" style="margin-top:30px">Узнать свой индекс →</button>
+<p class="mono" style="margin-top:22px">12 утверждений · без регистрации</p>
 </div>
-<div class="facts">
-<div><b>12</b><p class="mono">утверждений</p></div>
-<div><b>3 мин</b><p class="mono">на всё</p></div>
-<div><b>0 ₽</b><p class="mono">без регистрации</p></div>
+<div class="preview" aria-hidden="true">
+<p class="mono" style="font-size:11px">Пример результата</p>
+<div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--lime);padding:0 8px;border-radius:10px">58</span><span style="font-size:22px;font-weight:700;color:var(--grey)">из 100</span></div>
+<div class="pb"><div class="pf" style="width:73%;background:var(--lav)"></div><span>Инструменты</span><b>11</b></div>
+<div class="pb weakp"><div class="pf" style="width:40%;background:var(--org)"></div><span>Метанавыки · начать отсюда</span><b>6</b></div>
+<div class="pb"><div class="pf" style="width:93%;background:var(--lime)"></div><span>Личная стратегия</span><b>14</b></div>
+<div class="pb"><div class="pf" style="width:60%;background:#A4AAC0"></div><span>Фундамент: здоровье мозга</span><b>9</b></div>
 </div>
-</div>
-<div class="mini" aria-hidden="true">
-<div style="width:62%;background:var(--lav)">Инструменты<span>месяцы</span></div>
-<div style="width:78%;background:var(--org)">Метанавыки<span>годы</span></div>
-<div style="width:94%;background:var(--lime)">Стратегия<span>всю жизнь</span></div>
-<div style="width:94%;background:var(--ink);color:#F6F3EC">Фундамент<span style="color:var(--lime)">мозг</span></div>
 </div>
 </section>
 
@@ -199,7 +209,7 @@ var Q=[
 var ORDER=['tools','meta','strat','base'];
 var ans=new Array(Q.length).fill(0),i=0;
 var $=function(id){return document.getElementById(id)};
-var DISP={intro:'grid',quiz:'block',result:'block'};
+var DISP={intro:'block',quiz:'block',result:'block'};
 function show(id){['intro','quiz','result'].forEach(function(s){$(s).style.display=s===id?DISP[s]:'none'});window.scrollTo(0,0)}
 function render(){
  var k=Q[i][0],l=L[k];
