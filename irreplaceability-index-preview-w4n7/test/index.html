@@ -79,6 +79,18 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .sc button{width:34px;height:34px;border-radius:50%;border:1.3px solid #9CA0B3;background:#fff;font:700 13px "Inter Tight",system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .sc button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .scale{font-size:13px;color:var(--mute);margin:0 0 12px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.facts li{border:1.3px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:14px}
+.key{margin-top:18px;border:1.5px solid var(--ink);border-radius:14px;padding:14px 18px;background:var(--card);max-width:820px}
+.key .kt{margin:0 0 10px;font-weight:700;font-size:15px}
+.key ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.key li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.2}
+.key li b{flex:none;width:28px;height:28px;border-radius:50%;border:1.3px solid #9CA0B3;background:#fff;display:grid;place-items:center;font-size:13px}
+.ld{margin:-4px 0 6px;font-size:13.5px;color:#33364A}
+.scw{width:max-content;max-width:100%;display:flex;flex-direction:column;gap:3px}
+.cap{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.q select{font:15px "Inter Tight",system-ui,sans-serif;padding:7px 10px;border-radius:10px;border:1.3px solid #9CA0B3;background:#fff;max-width:100%}
+@media(max-width:700px){.key ol{grid-template-columns:1fr 1fr}}
 .res{position:sticky;top:16px;background:#0E1222;color:#F6F3EC;border-radius:18px;padding:20px 22px}
 .res .m{color:var(--li);margin:0}
 .res .row{color:#F6F3EC}
@@ -88,9 +100,20 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 @media(max-width:860px){.top,.grid3,.how,.levels,.test{grid-template-columns:1fr}.res{position:static}}
 @media(max-width:480px){.q{grid-template-columns:1fr}.row{grid-template-columns:96px minmax(0,1fr) 36px}}
 @media(prefers-reduced-motion:reduce){.dot,.feed li{animation:none}}
+.acc{border-top:1.5px solid var(--ink)}
+.acc:last-child{border-bottom:1.5px solid var(--ink)}
+.acc summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 28px;gap:8px 18px;align-items:center;padding:20px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:focus{outline:none}
+.acc summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.acc summary .m{margin:0;color:var(--ink)}
+.sum{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.chev{width:22px;height:22px;justify-self:end;transition:transform .2s}
+.acc[open] .chev{transform:rotate(180deg)}
+.acc .body{padding:0 0 26px}
+@media(max-width:600px){.acc summary{grid-template-columns:minmax(0,1fr) 28px}.acc summary .m{grid-column:1/-1}.acc summary .sum{font-size:18px}}
 </style>
 </head>
-<body>
 <body>
 <div class="band" style="padding-bottom:0"><div class="wrap hdr">
 <a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
@@ -100,8 +123,9 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <div class="band" id="test"><div class="wrap">
 <p class="m" style="margin:0"><a href="../" style="color:inherit">← Back to the live map</a></p>
 <h2 style="margin-top:10px">Your Irreplaceability Index</h2>
-<p class="lead">In this preview nothing is saved or sent. Your result is calculated in your browser.</p>
-<p style="font-size:13px;color:var(--mute);margin:8px 0 0">All answers are collected anonymously: no names, emails or IP addresses are stored.</p>
+<p class="lead">20 short statements about how you have learned over the last three months. It takes about 5 minutes. There are no right or wrong answers: the more honest you are, the more useful your result.</p>
+<ul class="facts"><li><b>20</b> statements, 4 layers</li><li><b>5</b> minutes</li><li><b>Anonymous:</b> no names, emails or IP addresses</li></ul>
+<div class="key" aria-label="Answer scale"><p class="kt">For each statement, choose how true it is for you</p><ol><li><b>1</b>Not true at all</li><li><b>2</b>Rarely true</li><li><b>3</b>Sometimes true</li><li><b>4</b>Mostly true</li><li><b>5</b>Completely true</li></ol></div>
 <div class="test">
 <div id="qs"></div>
 <div class="res">
@@ -114,20 +138,20 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <p style="margin:14px 0 0"><a href="../" style="color:var(--li);font-weight:700">See how you compare on the live map →</a></p>
 </div>
 </div>
-<p class="foot">In the live version answers are anonymous: no names, emails or IP addresses, only optional role and country. A country appears on the map after 30 responses.</p>
 </div></div>
 
-<div class="band" style="padding-block:0 40px"><div class="wrap"><div style="border:1.5px solid var(--ink);border-radius:16px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;background:var(--card)"><p class="m" style="margin:2px 0 0;color:var(--ink)">About this research</p><p style="margin:0;font-size:15px">The Irreplaceability Index is my independent, personal research project, built on my framework The Self-Learning Stack. It is not affiliated with any institution and does not claim to be a scientific or representative study. It shows how the people who choose to take it describe their own learning. <b>Anna Ambrozevich</b></p></div></div></div>
+<div class="band" style="padding-block:0 48px"><div class="wrap"><details class="acc"><summary><span class="m">About this research</span><span class="sum">A personal research project, not a scientific study</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body"><p style="margin:0;font-size:16px;max-width:760px">The Irreplaceability Index is my independent, personal research project, built on my framework <a href="/stack/" style="color:var(--ink);font-weight:600">The Self-Learning Stack</a>. It is not affiliated with any institution and does not claim to be a scientific or representative study. It shows how the people who choose to take it describe their own learning.</p><p style="margin:12px 0 0;font-weight:700">Anna Ambrozevich</p></div></details></div></div>
 
 <script>
 {
 const LAYERS=[
- {k:'Tools',bg:'#E3E7FB',bar:'#A9B6FF',q:['I went deep on one or two tools in a focused sprint, instead of skimming many','I follow a few trusted people who test new tools and explain them','I learn about new tools in a community or at events, not only from my feed','I built or shipped something real with a new tool','I can name the two or three tools that matter most for my work']},
- {k:'Meta-skills',bg:'#FFEEDC',bar:'#FFB877',q:['I finished a book or a full course, not only posts and summaries','I wrote down what I learned in my own words','I connected a new idea with something I already knew','I taught, published or applied something I learned','I read or learned something outside my own field']},
- {k:'Self-strategy',bg:'#F1F6D8',bar:'#D4FF3A',q:['I can describe my domain in one sentence','I know my strengths and the kind of work that gives me energy','I know where I want to be in three years','I know what I delegate to AI and what I always check myself','I have written down my learning goals or plan']},
- {k:'Brain health',bg:'#EEECE6',bar:'#9AA0B4',q:['I get enough sleep most nights','I move a little every day','I take real breaks and recover from stress','I protect blocks of focused time without switching','I do something offline that trains my brain: a craft, music, puzzles or a game']}];
-const ABOUT=[['Your age','18–29 (Gen Z)','30–45 (Millennials)','46–61 (Gen X)','62+ (Boomers)'],['Right now I am','Studying','Working','Studying and working','Looking for work','Running my own business','On a career break or caring for family','Retired'],['I use AI','Every day','Every week','Rarely','Never'],['How worried are you that AI will make your skills less needed?','Not at all','A little','Somewhat','Very']];
-const LBL=['Not yet','Rarely','Sometimes','Mostly','Fully true'];
+ {k:'Tools',d:'AI and digital tools you use for work or study, for example ChatGPT, Claude, Notion or Canva.',bg:'#E3E7FB',bar:'#A9B6FF',q:['I learned at least one new tool in depth, not just tried it once','I hear about new tools from a few people I trust who have tested them in practice','I talk about new tools with other people: colleagues, a community or at events','I used a new tool to complete a real task or project','I know which two or three tools matter most for my work or study']},
+ {k:'Meta-skills',d:'How you learn: reading, taking notes, connecting ideas and putting them into practice.',bg:'#FFEEDC',bar:'#FFB877',q:['I finished at least one book or full course, not only posts, videos or summaries','After learning something, I write it down in my own words','When I learn something new, I look for how it connects to what I already know','I put something I learned into practice, at work, in a project or by teaching it to someone','I learned something outside my main field or profession']},
+ {k:'Self-strategy',d:'How clearly you know where you are going and what you want to be known for.',bg:'#F1F6D8',bar:'#D4FF3A',q:['I can explain in one sentence what I am an expert in','I know which kind of work gives me energy','I have a clear picture of where I want to be in three years','I have decided which tasks I give to AI and which I always do or check myself','My learning goals for this year are written down']},
+ {k:'Brain health',d:'The foundation of the stack: sleep, movement, recovery and focus.',bg:'#EEECE6',bar:'#9AA0B4',q:['On most days I wake up feeling rested','I am physically active on most days, even if it is just a walk','I have regular time to rest and recover from stress','On most days I have at least one block of focused work without interruptions','I regularly do something offline that challenges my brain, such as music, a craft, a language or puzzles']}];
+const ABOUT=[['Your age (you must be 18 or older)','18–29 (Gen Z)','30–45 (Millennials)','46–61 (Gen X)','62+ (Boomers)'],['Right now I am mainly','Studying','Working for an employer','Working for myself or running a business','Studying and working','Looking for work','On a career break or caring for family','Retired'],['How often do you use AI tools?','Every day','At least once a week','Less than once a week','Never'],['Thinking about the growing use of AI in daily life, do you feel…','More excited than concerned','More concerned than excited','Equally excited and concerned','Not sure']];
+const LBL=['Not true at all','Rarely true','Sometimes true','Mostly true','Completely true'];
 const level=(v,lv)=>v<40?'No system yet':(v>=70&&(!lv||Math.min(...lv)>=50))?'Working system':'System in progress';
 const D={"Uzbekistan":[57,214],"Kazakhstan":[54,88],"Kyrgyzstan":[52,41],"Tajikistan":[49,33],"Russia":[50,176],"India":[59,190],"China":[56,72],"Indonesia":[58,64],"Brazil":[55,95],"Mexico":[53,52],"United States of America":[48,240],"Canada":[47,61],"United Kingdom":[46,118],"Germany":[51,97],"France":[45,66],"Spain":[52,48],"Italy":[47,44],"Poland":[50,39],"Netherlands":[53,35],"Sweden":[55,31],"Kenya":[58,78],"Nigeria":[56,69],"South Africa":[51,47],"Egypt":[49,36],"Turkey":[50,58],"Saudi Arabia":[54,40],"United Arab Emirates":[57,55],"Pakistan":[52,46],"Bangladesh":[50,32],"Vietnam":[55,38],"Philippines":[57,51],"Thailand":[56,34],"Japan":[43,42],"South Korea":[51,37],"Australia":[49,57],"Argentina":[52,33],"Colombia":[54,36],"Chile":[51,31],"Moldova":[55,44],"Ukraine":[53,49],"Georgia":[52,34],"Azerbaijan":[51,38],"Mongolia":[53,30],"Malaysia":[56,40],"Peru":[52,30],"Ghana":[57,35],"Morocco":[51,31],"Portugal":[51,30]};
 const ROLE={all:[0,[63,55,38,52]],z:[-2,[71,47,29,56]],y:[0,[65,56,41,48]],x:[1,[55,61,50,47]],b:[3,[44,63,59,57]]};
@@ -164,8 +188,8 @@ $('map').addEventListener('mouseleave',()=>tip.hidden=true);
 $('cn').textContent=CS.length;
 /* test */
 const ans={};
-const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>About you</h3><p class="scale" style="margin:0 0 6px">Not scored. Used only for the anonymous map and comparisons.</p>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map(o=>`<button type="button" class="chip" data-a="${i}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
-$('qs').innerHTML='<p class="scale">Think about the last three months. Not yet · Rarely · Sometimes · Mostly · Fully true</p>'+LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${L.k}</h3>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div></div>`).join('')}</div>`).join('')+about;
+const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>About you</h3><p class="ld">Not scored. Used only for the anonymous map and comparisons.</p>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map(o=>`<button type="button" class="chip" data-a="${i}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'<div class="q" style="grid-template-columns:1fr"><label for="country">Country where you live</label><select id="country"><option value="">Choose a country</option></select></div></div>';
+$('qs').innerHTML=LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${li+1} · ${L.k}</h3><p class="ld">${L.d}</p>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="scw"><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${s+1} · ${l}" aria-label="${s+1}, ${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div><div class="cap" aria-hidden="true"><span>Not true</span><span>Completely</span></div></div></div>`).join('')}</div>`).join('')+about;
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function score(){
  const lv=LAYERS.map((L,li)=>{const a=L.q.map((_,qi)=>ans[li+'-'+qi]);return a.every(x=>x!=null)?Math.round(a.reduce((s,x)=>s+x*25,0)/a.length):null});
@@ -179,7 +203,7 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');
  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));score()});
 $('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];document.querySelectorAll('#qs button').forEach(x=>x.setAttribute('aria-pressed','false'));score()});
 panels();score();for(let i=0;i<6;i++)addFeed(true);
-fetch('../map.json').then(r=>r.json()).then(m=>{map=m;drawMap()}).catch(()=>{});
+fetch('../map.json').then(r=>r.json()).then(m=>{map=m;drawMap();const sel=document.getElementById('country');if(sel)m.map(x=>nm(x[0])).sort().forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}).catch(()=>{});
 setInterval(()=>addFeed(),3500);
 }
 </script>
