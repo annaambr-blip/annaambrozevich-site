@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}
 </div>
 <div class="preview" aria-hidden="true">
 <p class="mono" style="font-size:11px">Пример результата</p>
-<div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--lime);padding:0 8px;border-radius:10px">58</span><span style="font-size:22px;font-weight:700;color:var(--grey)">из 100</span></div>
+<div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--lime);padding:0 8px;border-radius:10px">67</span><span style="font-size:22px;font-weight:700;color:var(--grey)">из 100</span></div>
 <div class="pb"><div class="pf" style="width:73%;background:var(--lav)"></div><span>Инструменты</span><b>11</b></div>
 <div class="pb weakp"><div class="pf" style="width:40%;background:var(--org)"></div><span>Метанавыки · начать отсюда</span><b>6</b></div>
 <div class="pb"><div class="pf" style="width:93%;background:var(--lime)"></div><span>Личная стратегия</span><b>14</b></div>
@@ -202,7 +202,7 @@ var Q=[
  ['meta','Я превращаю изученное в заметки своими словами'],
  ['strat','Я знаю свои сильные стороны и куда иду'],
  ['tools','С каждым новым инструментом я делаю что-то реальное для своей работы'],
- ['base','У меня есть блоки времени без уведомлений и переключений'],
+ ['base','Я делаю настоящие перерывы и восстанавливаюсь после стресса'],
  ['meta','Я учу других, публикую или применяю то, что узнаю'],
  ['strat','Я знаю, что делегировать ИИ, а что всегда проверять лично']
 ];
@@ -229,9 +229,9 @@ function result(){
  var pri=['base','strat','meta','tools'],weak=pri[0];
  pri.forEach(function(k){if(sum[k]<sum[weak])weak=k});
  var total=ORDER.reduce(function(a,k){return a+sum[k]},0);
- var idx=Math.round((total-12)/48*100);
+ var idx=Math.round(total/60*100);var band=idx<40?'под угрозой':idx<70?'строите систему':'остаётесь незаменимыми';
  $('rtitle').innerHTML='Ваш индекс незаменимости — <span style="background:#D4FF3A;padding:0 .15em;border-radius:.12em">'+idx+'</span> из 100';
- $('rlead').textContent='Слабее всего у вас — '+L[weak].n.toLowerCase()+'. Именно этот слой сейчас делает вас заменимее. С него и стоит начать: ближайшие 90 дней — на него, остальное подождёт.';
+ $('rlead').textContent='Ваш уровень: '+band+'. Слабее всего у вас — '+L[weak].n.toLowerCase()+'. Именно этот слой сейчас делает вас заменимее. С него и стоит начать: ближайшие 90 дней — на него, остальное подождёт.';
  var bars=$('bars');bars.innerHTML='';
  ORDER.forEach(function(k){
   var d=document.createElement('div');d.className='bar'+(k===weak?' weak':'');
