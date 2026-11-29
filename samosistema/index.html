@@ -38,7 +38,9 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 .layer{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .layer.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.layer{opacity:1;transform:none;transition:none}}
- @media (max-width:760px){ .teachgrid{grid-template-columns:1fr!important;gap:28px!important} }
+ @media (max-width:760px){ .teachgrid{grid-template-columns:1fr!important;gap:28px!important}
+  html,body{overflow-x:hidden}
+  #lines,canvas.threads{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important} }
 </style>
 <script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -48,7 +50,7 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 
 <!-- HEADER -->
 <div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; position: relative;">
-<p style="margin: 0; font-weight: 800; font-size: 18px; line-height: 0.95; letter-spacing: -0.02em;">АННА<br>АМБРОЗЕВИЧ</p>
+<p style="margin: 0; font-weight: 800; font-size: 18px; line-height: 0.95; letter-spacing: -0.02em;">САМО<br>СИСТЕМА</p>
 <button class="burger" aria-label="Меню" aria-expanded="false" onclick="var n=document.querySelector('.navlinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span></button>
 <div class="navlinks" onclick="if(event.target.tagName=='A'){this.classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded','false')}" style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px;">
 <a href="#origin" style="text-decoration: none;">Об авторе</a>
@@ -85,11 +87,11 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Как появилась система</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Я собрала её для себя</h2>
 <div style="margin-top: 22px; overflow: hidden;">
-<img src="/img/portrait-studio.jpg" alt="Анна Амброзевич" style="float: left; width: 104px; height: 128px; object-fit: cover; object-position: 50% 25%; border-radius: 12px; margin: 6px 18px 8px 0;">
+<img src="/img/portrait-studio.jpg" alt="Анна" style="float: left; width: 104px; height: 128px; object-fit: cover; object-position: 50% 25%; border-radius: 12px; margin: 6px 18px 8px 0;">
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2E313C;">По образованию я биотехнолог. Потом 15 лет работала в IT и цифровой трансформации — в корпорациях и консалтинге: PepsiCo, Alibaba Group, Philip Morris International, Otto Group. Затем открыла свою компанию в IT-консалтинге. В IT нельзя выучиться один раз: чтобы оставаться на волне, знания приходится обновлять постоянно, и каждый раз я заново изобретала, как это делать.</p>
 <p style="margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: #2E313C;">В какой-то момент я поняла, что изобретаю одно и то же, и записала это как систему. Проверила её на дипломатах и руководителях, студентах и школьниках, на международных аудиториях из разных стран. После выступлений меня всегда просят об одном: «Помоги это внедрить, нужна практика вместе». Эта программа — мой ответ.</p>
 </div>
-<p style="margin: 18px 0 0; font-size: 16px; font-weight: 700;">— Анна Амброзевич</p>
+<p style="margin: 18px 0 0; font-size: 16px; font-weight: 700;">— Анна</p>
 </div>
 </div>
 </div>
@@ -221,10 +223,10 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 <!-- TEACHER -->
 <div id="teacher" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 24px;">
 <div style="display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 56px; align-items: center;" class="teachgrid">
-<img src="/img/portrait-studio.jpg" alt="Анна Амброзевич" style="width: 100%; max-width: 420px; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 25%; border-radius: 22px;">
+<img src="/img/portrait-studio.jpg" alt="Анна" style="width: 100%; max-width: 420px; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 25%; border-radius: 22px;">
 <div>
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Кто ведёт</p>
-<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Анна Амброзевич</h2>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Анна</h2>
 <p style="margin: 10px 0 0; font-size: 20px; font-weight: 700; color: #3F51C4;">Автор системы и ведущая курса</p>
 <p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #2E313C; max-width: 54ch;">Все уроки записала я сама. В группе я веду живые встречи и лично разбираю вашу карту системы и холст стратегии. На общей встрече потока отвечаю на вопросы всех участников.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 28px; margin-top: 26px;">
@@ -249,7 +251,7 @@ a{color:#0E1222}a:hover{color:#3F51C4}
 </div>
 <a id="signup" data-goatcounter-click="natint-voice-signup" href="[ССЫЛКА ДЛЯ ЗАПИСИ]" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; height: 60px; padding: 0 40px; border-radius: 999px; background: #0E1222; color: #D4FF3A; font-size: 19px; font-weight: 700; text-decoration: none; box-sizing: border-box;">Хочу в первый поток →</a>
 </div>
-<p style="margin: 40px 0 0; font-size: 14px; color: #5C606C;">© 2026 Анна Амброзевич · annaambrozevich.com</p>
+<p style="margin: 40px 0 0; font-size: 14px; color: #5C606C;">© 2026 Самосистема</p>
 </div>
 
 </div>
@@ -281,7 +283,7 @@ function frame(now){
   var band=top+span*(l.b+.5)/4,y1=band+(l.k-(per-1)/2)*5; // packed into 4 layers
   var base=y0+(y1-y0)*calm,amp=(1-calm)*(H*.14)+calm*1.0;
   ctx.beginPath();
-  for(var x=0;x<=W;x+=8){
+  for(var x0=0;x0<W+8;x0+=8){var x=Math.min(x0,W);
    var u=x/W,y=base+amp*(Math.sin(u*6.2*l.f+s*.55+l.p)*.6+Math.sin(u*13*l.f-s*.35+l.p*1.7)*.4);
    x?ctx.lineTo(x,y):ctx.moveTo(x,y);
   }
@@ -311,7 +313,7 @@ var slow=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
   if(vis&&!cv._st)cv._st=now;var g=cv._st?Math.min(1,(now-cv._st)/3200):0;g=g<.5?4*g*g*g:1-Math.pow(-2*g+2,3)/2;
   L.forEach(function(l,i){
    ctx.beginPath();
-   for(var x=0;x<=W;x+=6){
+   for(var x0=0;x0<W+6;x0+=6){var x=Math.min(x0,W);
     var u=x/W,y;
     if(mode==='braid'){ // four colour bundles weaving around the centre line
      var lane=(l.b-1.5)*H*.12;
