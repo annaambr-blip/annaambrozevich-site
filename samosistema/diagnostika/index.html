@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Самодиагностика · Самосистема</title>
+<meta name="description" content="12 утверждений и 3 минуты: какой слой вашей системы самообучения самый слабый и с чего начать.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,800;1,500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1222;--bg:#F6F3EC;--bg2:#FBFAF6;--blue:#3F51C4;--lav:#A9B6FF;--org:#FFB877;--lime:#D4FF3A;--grey:#5C606C;--line:#D9D3C6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif}
+a{color:var(--ink)}a:hover{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 0;gap:16px}
+.logo{margin:0;font-weight:800;font-size:18px;line-height:.95;letter-spacing:-.02em;text-decoration:none}
+.back{font-size:15px;text-decoration:none}
+h1{margin:14px 0 0;font-size:clamp(40px,6.4vw,84px);font-weight:800;letter-spacing:-.05em;line-height:.98}
+h2{margin:12px 0 0;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1.04}
+.lead{margin:20px 0 0;font-size:clamp(19px,2vw,23px);font-weight:500;line-height:1.42;color:#3E414C;max-width:42ch}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--ink);border:0;border-radius:999px;padding:16px 28px;font:700 17px 'Inter Tight',sans-serif;text-decoration:none;cursor:pointer;min-height:48px}
+.btn.dark{background:var(--ink);color:#F6F3EC}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink)}
+.btn:focus-visible,.sc button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{padding:40px 0 88px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.mini{display:flex;flex-direction:column;gap:8px;align-items:center}
+.mini div{border-radius:10px;padding:12px 16px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;width:100%}
+.mini span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;padding-top:3px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.facts b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+/* quiz */
+#quiz,#result{display:none}
+.qbox{padding:24px 0 96px;max-width:760px}
+.prog{height:6px;background:#E6E1D6;border-radius:99px;overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .35s ease}
+.card{margin-top:28px;border-radius:22px;padding:clamp(26px,4vw,44px);transition:background .3s}
+.card .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.card .st{margin:14px 0 0;font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.12;min-height:2.3em}
+.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
+.sc button{height:64px;border-radius:14px;border:1.5px solid var(--ink);background:rgba(255,255,255,.75);font:800 22px 'Inter Tight',sans-serif;color:var(--ink);cursor:pointer;transition:transform .12s,background .15s}
+.sc button:hover{transform:translateY(-2px);background:#fff}
+.sc button.on{background:var(--ink);color:#F6F3EC}
+.scl{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:#3E414C}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.linkbtn{background:none;border:0;font:600 16px 'Inter Tight',sans-serif;color:var(--ink);cursor:pointer;padding:8px 0;text-decoration:underline}
+.linkbtn[disabled]{opacity:.3;cursor:default}
+/* result */
+.res{padding:24px 0 40px}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:36px}
+.bar{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.bar .fill{position:absolute;inset:0 auto 0 0;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar .in{position:relative;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;gap:12px}
+.bar .nm{font-weight:800;font-size:20px}
+.bar .lv{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.bar .pt{font-weight:800;font-size:22px;white-space:nowrap}
+.bar.weak{box-shadow:0 0 0 2.5px var(--ink)}
+.weakbox{margin-top:44px;background:var(--ink);color:#F6F3EC;border-radius:22px;padding:clamp(28px,4vw,48px)}
+.weakbox h3{margin:12px 0 0;font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.weakbox p.t{margin:14px 0 0;font-size:19px;line-height:1.55;color:#C9CDDD;max-width:56ch}
+.acts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;counter-reset:a}
+.acts li{counter-increment:a;display:flex;gap:14px;align-items:flex-start;background:#1E2440;border-radius:14px;padding:16px 18px;font-size:17px;line-height:1.5}
+.acts li::before{content:counter(a);flex:0 0 30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.others div{border-radius:16px;padding:20px}
+.others b{display:block;font-size:17px}
+.others p{margin:6px 0 0;font-size:15px;line-height:1.5}
+.cta{margin:56px 0 96px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;border-top:2px solid var(--ink);padding-top:36px}
+.prev{margin-top:14px;font-size:15px;color:var(--grey)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px}
+@media (max-width:760px){
+ .wrap{padding:0 16px}
+ .hero{grid-template-columns:1fr;gap:36px;padding:16px 0 56px}
+ .sc{gap:7px}.sc button{height:58px;font-size:20px}
+ .others,.cta{grid-template-columns:1fr}
+ .bar .nm{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="/samosistema/">АННА<br>АМБРОЗЕВИЧ</a>
+<a class="back" href="/samosistema/">Самосистема →</a>
+</header>
+
+<!-- INTRO -->
+<section id="intro" class="hero">
+<div>
+<p class="mono">Самосистема · самодиагностика</p>
+<h1>Где сейчас ваша система самообучения?</h1>
+<p class="lead">12 утверждений и три минуты. Вы увидите, какой слой у вас самый слабый, и получите три действия, с которых стоит начать.</p>
+<div style="margin-top:32px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+<button class="btn" id="start">Пройти диагностику →</button>
+</div>
+<div class="facts">
+<div><b>12</b><p class="mono">утверждений</p></div>
+<div><b>3 мин</b><p class="mono">на всё</p></div>
+<div><b>0 ₽</b><p class="mono">без регистрации</p></div>
+</div>
+</div>
+<div class="mini" aria-hidden="true">
+<div style="width:62%;background:var(--lav)">Инструменты<span>месяцы</span></div>
+<div style="width:78%;background:var(--org)">Метанавыки<span>годы</span></div>
+<div style="width:94%;background:var(--lime)">Стратегия<span>всю жизнь</span></div>
+<div style="width:94%;background:var(--ink);color:#F6F3EC">Фундамент<span style="color:var(--lime)">мозг</span></div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="qbox" aria-live="polite">
+<p class="mono" id="count">1 из 12</p>
+<div class="prog"><i id="bar"></i></div>
+<div class="card" id="card">
+<p class="tag" id="tag"></p>
+<p class="st" id="st"></p>
+<div class="sc" id="sc" role="group" aria-label="Оценка от 1 до 5">
+<button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button>
+</div>
+<div class="scl"><span>Пока нет</span><span>Полностью так</span></div>
+</div>
+<div class="nav"><button class="linkbtn" id="prevq">← Назад</button><span class="mono" style="font-size:11px">Отвечайте честно, а не как «надо»</span></div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="res">
+<p class="mono">Ваш результат</p>
+<h2 id="rtitle"></h2>
+<p class="lead" id="rlead" style="max-width:52ch"></p>
+<p class="prev" id="prevres"></p>
+<div class="bars" id="bars"></div>
+
+<div class="weakbox">
+<p class="mono" style="color:var(--lime)">С чего начать</p>
+<h3 id="wtitle"></h3>
+<p class="t" id="wtext"></p>
+<ol class="acts" id="wacts"></ol>
+</div>
+
+<p class="mono" style="margin-top:44px">Остальные слои</p>
+<div class="others" id="others"></div>
+
+<div class="cta">
+<div>
+<h2 style="font-size:clamp(28px,3.4vw,40px)">Шесть недель, чтобы собрать все слои в систему</h2>
+<p style="margin:14px 0 0;font-size:18px;line-height:1.55;color:#3E414C">В «Самосистеме» каждый слой — это неделя: короткое видео, страница тетради и одно действие. Через шесть недель пройдите эту диагностику снова и сравните.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<a class="btn" href="/samosistema/#program">Посмотреть программу →</a>
+<button class="btn ghost" id="again">Пройти заново</button>
+</div>
+</div>
+</section>
+
+<footer>
+<p class="mono" style="font-size:11px">Самосистема · Анна Амброзевич · по исследованию «Оставаться незаменимым»</p>
+</footer>
+</div>
+
+<script>
+var L={
+ tools:{n:'Инструменты',c:'#A9B6FF',bg:'#E3E7FB',
+  w:'Вы либо не успеваете за новинками, либо тонете в них. Инструменты — самый быстрый и самый заменимый слой, и гнаться за каждым бессмысленно. Нужен фильтр и ритм.',
+  a:['Выберите одну экосистему и проведите учебный спринт: неделя, один инструмент, один реальный результат для работы.','Составьте список из 5–10 практиков, которым доверяете фильтровать новинки. Отпишитесь от трёх источников шума.','Правило трёх упоминаний: беритесь за инструмент, когда о нём заговорили трижды в вашем окружении.'],
+  s:'Фильтр новинок и учебные спринты'},
+ meta:{n:'Метанавыки',c:'#FFB877',bg:'#FFEEDC',
+  w:'Вы много потребляете, но мало создаёте. Подкасты, статьи, сохранёнки — а к пятнице ничего не изменилось. Знание становится вашим, когда вы его отдали.',
+  a:['После каждой книги, курса или длинной статьи — заметка своими словами в пять предложений.','Раз в неделю отдайте одну идею наружу: пост, разбор для коллег, короткое выступление.','Одну вещь в месяц изучайте целиком, а не по конспектам и пересказам.'],
+  s:'Получить → Осмыслить → Создать'},
+ strat:{n:'Личная стратегия',c:'#D4FF3A',bg:'#F1F6D8',
+  w:'Вы учитесь быстро, но не всегда в свою сторону. Это самый глубокий и самый пропускаемый слой: без него любое обучение — бег на месте.',
+  a:['Сформулируйте цель одной строкой: «Я помогаю [кому] [делать что], чтобы [что изменилось]».','Выпишите три свои сильные стороны и спросите двух людей, согласны ли они.','Разделите задачи на две колонки: что вы делегируете ИИ и что всегда проверяете лично.'],
+  s:'Экспертиза, самопознание, ИИ-грамотность'},
+ base:{n:'Фундамент',c:'#0E1222',bg:'#E4E5EC',
+  w:'Начните с него. Остальные слои на уставшем мозге всё равно не заработают: сон, движение, восстановление и фокус — это и есть капитал мозга.',
+  a:['Выберите одну привычку фундамента — сон, движение, восстановление или фокус — и держите её 30 дней.','Поставьте в календарь два блока по 90 минут в неделю без уведомлений и переключений.','Каждый день — хотя бы 20 минут движения. Прогулка тоже считается.'],
+  s:'Сон, движение, восстановление, фокус'}
+};
+var Q=[
+ ['tools','Я глубоко владею 2–3 инструментами, а не пробую всё подряд'],
+ ['base','Я высыпаюсь большинство ночей в неделю'],
+ ['meta','Я читаю книги и прохожу курсы целиком, а не только посты и конспекты'],
+ ['strat','Я могу одним предложением назвать свою экспертизу'],
+ ['tools','У меня есть 5–10 человек, которым я доверяю фильтровать новинки'],
+ ['base','Я двигаюсь хотя бы немного каждый день'],
+ ['meta','Я превращаю изученное в заметки своими словами'],
+ ['strat','Я знаю свои сильные стороны и куда иду'],
+ ['tools','С каждым новым инструментом я делаю что-то реальное для своей работы'],
+ ['base','У меня есть блоки времени без уведомлений и переключений'],
+ ['meta','Я учу других, публикую или применяю то, что узнаю'],
+ ['strat','Я знаю, что делегировать ИИ, а что всегда проверять лично']
+];
+var ORDER=['tools','meta','strat','base'];
+var ans=new Array(Q.length).fill(0),i=0;
+var $=function(id){return document.getElementById(id)};
+var DISP={intro:'grid',quiz:'block',result:'block'};
+function show(id){['intro','quiz','result'].forEach(function(s){$(s).style.display=s===id?DISP[s]:'none'});window.scrollTo(0,0)}
+function render(){
+ var k=Q[i][0],l=L[k];
+ $('count').textContent=(i+1)+' из '+Q.length;
+ $('bar').style.width=(i/Q.length*100)+'%';
+ $('card').style.background=l.bg;
+ $('tag').textContent=l.n;$('tag').style.color=k==='base'?'#3F51C4':'#0E1222';
+ $('st').textContent=Q[i][1];
+ [].forEach.call($('sc').children,function(b){b.classList.toggle('on',+b.dataset.v===ans[i])});
+ $('prevq').disabled=i===0;
+}
+function level(s){return s<=7?'проседает':s<=11?'в процессе':'опора'}
+function result(){
+ var sum={tools:0,meta:0,strat:0,base:0};
+ Q.forEach(function(q,j){sum[q[0]]+=ans[j]});
+ // weakest; ties resolved foundation-first, then strategy, meta, tools
+ var pri=['base','strat','meta','tools'],weak=pri[0];
+ pri.forEach(function(k){if(sum[k]<sum[weak])weak=k});
+ var total=ORDER.reduce(function(a,k){return a+sum[k]},0);
+ $('rtitle').textContent='Ваш самый слабый слой — '+L[weak].n.toLowerCase();
+ $('rlead').textContent='Сумма по всем слоям: '+total+' из 60. Слой с самой низкой суммой — точка старта на ближайшие 90 дней. Остальное подождёт.';
+ var bars=$('bars');bars.innerHTML='';
+ ORDER.forEach(function(k){
+  var d=document.createElement('div');d.className='bar'+(k===weak?' weak':'');
+  var dark=k==='base';
+  d.innerHTML='<div class="fill" style="background:'+(dark?'#A4AAC0':L[k].c)+'"></div><div class="in"><div><div class="nm">'+L[k].n+'</div><div class="lv">'+level(sum[k])+(k===weak?' · начать отсюда':'')+'</div></div><div class="pt">'+sum[k]+' / 15</div></div>';
+  bars.appendChild(d);
+  setTimeout(function(){d.querySelector('.fill').style.width=(sum[k]/15*100)+'%'},120);
+ });
+ $('wtitle').textContent=L[weak].n;
+ $('wtext').textContent=L[weak].w;
+ $('wacts').innerHTML=L[weak].a.map(function(x){return '<li>'+x+'</li>'}).join('');
+ $('others').innerHTML=ORDER.filter(function(k){return k!==weak}).map(function(k){
+  return '<div style="background:'+L[k].bg+'"><b>'+L[k].n+' · '+sum[k]+'/15</b><p>'+L[k].s+'. Уровень: '+level(sum[k])+'.</p></div>'}).join('');
+ // compare with previous attempt (per-browser, best effort)
+ $('prevres').textContent='';
+ try{
+  var p=JSON.parse(localStorage.getItem('samosistema-diag')||'null');
+  if(p&&p.sum){$('prevres').textContent='В прошлый раз ('+p.date+'): '+ORDER.map(function(k){return L[k].n+' '+p.sum[k]}).join(' · ')}
+  localStorage.setItem('samosistema-diag',JSON.stringify({sum:sum,date:new Date().toLocaleDateString('ru-RU')}));
+ }catch(e){}
+ try{window.goatcounter&&window.goatcounter.count({path:'diagnostika-done-'+weak,title:'Диагностика: '+L[weak].n,event:true})}catch(e){}
+ show('result');
+}
+$('start').onclick=function(){i=0;ans.fill(0);render();show('quiz')};
+$('again').onclick=$('start').onclick;
+$('sc').addEventListener('click',function(e){
+ var v=+e.target.dataset.v;if(!v)return;
+ ans[i]=v;render();
+ setTimeout(function(){if(i<Q.length-1){i++;render()}else{$('bar').style.width='100%';result()}},220);
+});
+$('prevq').onclick=function(){if(i>0){i--;render()}};
+document.addEventListener('keydown',function(e){if($('quiz').style.display==='block'&&e.key>='1'&&e.key<='5'){$('sc').children[+e.key-1].click()}});
+</script>
+</body>
+</html>
