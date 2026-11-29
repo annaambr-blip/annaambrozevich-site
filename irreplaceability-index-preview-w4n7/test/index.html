@@ -123,6 +123,30 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .rhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}
 #result .big{color:var(--ink)}
 #result .of{color:var(--mute)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:24px}
+.rcard{border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:var(--card)}
+.rcard h3{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+.rose{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:center}
+.rose svg{width:100%;height:auto}
+.rleg{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rleg li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px}
+.rleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.rleg b{font-size:18px}
+.rleg small{display:block;color:var(--mute);font-size:12.5px}
+.up{color:#3A7D1E}.dn{color:#B4471C}
+.cmp{display:grid;gap:14px;margin-top:14px}
+.cr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:14px}
+.track{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#FFDDBE 0 40%,#DCE1FB 40% 70%,#E9F6B5 70%)}
+.track i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:#9AA0B4;border:2px solid #fff}
+.cr.me .track i{width:22px;height:22px;background:var(--ink)}
+.cr.me span,.cr.me b{font-weight:800}
+.cr b{text-align:right;font-variant-numeric:tabular-nums}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-size:12px}
+.zones span{border-radius:99px;padding:3px 10px}
+.reads a.main{background:var(--ink);color:#F6F3EC;border-color:var(--ink)}
+.reads a.main span{color:#C9CDDD}
+@media(max-width:980px){.rgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.rose{grid-template-columns:1fr}.rose svg{max-width:260px;margin:auto}.cr{grid-template-columns:minmax(0,96px) minmax(0,1fr) 32px}}
 .rbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
 .rb{border-radius:14px;padding:14px 16px}
 .rb b{display:block;font-size:30px;letter-spacing:-.02em}
@@ -136,7 +160,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .others div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
 .others h4{margin:0 0 4px;font-size:16px}
 .others p{margin:0;font-size:14px;color:#33364A}
-.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.reads{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:10px}
 .reads a{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;background:var(--card)}
 .reads a:hover{background:#fff}
 .reads span{font-size:14px;color:#33364A}
@@ -156,7 +180,6 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <h2 style="margin-top:10px">Your Irreplaceability Index</h2>
 <p class="lead">How irreplaceable are you in the age of AI? Check your self-learning system and get your Irreplaceability Index, based on my framework <a href="/stack/" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap">The Self-Learning Stack</a>. Think about the last three months: there are no right or wrong answers.</p>
 <ul class="facts"><li><b>20</b> statements, 4 layers</li><li><b>5</b> minutes</li><li><b>Anonymous:</b> no names, emails or IP addresses</li></ul>
-<div class="key" aria-label="Answer scale"><p class="kt">For each statement, choose how true it is for you</p><ol><li><b>1</b>Not true at all</li><li><b>2</b>Rarely true</li><li><b>3</b>Sometimes true</li><li><b>4</b>Mostly true</li><li><b>5</b>Completely true</li></ol></div>
 <div class="test">
 <div><div id="qs"></div>
 <div class="submit"><div><p style="margin:0;font-weight:700" id="prog">0 of 25 answered</p><p style="margin:4px 0 0;font-size:14px;color:var(--mute)" id="subnote">You can change any answer until you submit. After that your answers are final.</p></div><button class="btn" id="go" disabled>Submit and see my result →</button></div></div>
@@ -173,16 +196,22 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <section id="result" hidden>
 <p class="m" style="margin:0">Your result</p>
 <div class="rhead"><div class="numrow"><span class="big" id="rnum"></span><span class="of">/ 100</span></div><div><span class="lvl" id="rlvl"></span><p class="lead" id="rlead" style="margin-top:10px"></p></div></div>
-<div id="rbars" class="rbars"></div>
+<div class="rgrid">
+<div class="rcard"><h3>Your four layers</h3><p class="ps">Each slice is one layer: the bigger the slice, the stronger the layer. The dashed line is the average for your generation.</p>
+<div class="rose"><svg id="rose" viewBox="0 0 320 320" role="img" aria-label="Your scores by layer"></svg><ul id="rleg" class="rleg"></ul></div></div>
+<div class="rcard"><h3>How you compare</h3><p class="ps" id="cmpv"></p>
+<div id="cmp" class="cmp"></div>
+<div class="zones"><span style="background:#FFDDBE">0–39 No system yet</span><span style="background:#DCE1FB">40–69 System in progress</span><span style="background:#E9F6B5">70–100 Working system</span></div>
+<p style="margin:12px 0 0;font-size:13px;color:var(--mute)">Averages in this preview are sample data.</p></div>
+</div>
 <div class="weakbox"><p class="m" style="color:var(--li);margin:0">Where to start</p><h3 id="wt"></h3><p id="ww"></p><ol id="wa"></ol></div>
 <p class="m" style="margin:34px 0 0">Your other layers</p>
 <div class="others" id="others"></div>
-<p class="m" style="margin:34px 0 0">Read more</p>
+<p class="m" style="margin:34px 0 0">What next</p>
 <div class="reads">
-<a href="/stack/"><b>The Self-Learning Stack</b><span>The framework behind your index: four layers and how they work together</span></a>
-<a href="/staying-irreplaceable/"><b>Staying Irreplaceable</b><span>The insight report: why fear of AI grows and what to do about it</span></a>
-<a href="https://multipotentials.substack.com/p/23-staying-irreplaceable-a-self-learning"><b>Multipotentials #23</b><span>The essay on the stack, for a slower read</span></a>
-<a href="../"><b>The live map</b><span>See how people in your generation and country answer</span></a>
+<a href="../" class="main"><b>See yourself on the live map →</b><span>Compare your index with people of your generation and in your country, and watch new answers come in</span></a>
+<a href="/stack/"><b>The Self-Learning Stack</b><span>What each layer means and how the four work together</span></a>
+<a href="/staying-irreplaceable/"><b>Staying Irreplaceable</b><span>The insight report behind the index</span></a>
 </div>
 <div class="again"><p style="margin:0;max-width:56ch">Put the next 90 days into your weakest layer, then take the index again and compare.</p><button class="btn ghost" id="again">Start again</button></div>
 </section>
@@ -236,10 +265,10 @@ $('map').addEventListener('mouseleave',()=>tip.hidden=true);
 $('cn').textContent=CS.length;
 /* test */
 const ans={};
-const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>First, about you</h3><p class="ld">Not scored. Used only for the anonymous map and comparisons.</p><div class="q" style="grid-template-columns:1fr"><label for="country">Country where you live</label><select id="country"><option value="">Choose a country</option></select></div>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map(o=>`<button type="button" class="chip" data-a="${i}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
+const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>First, about you</h3><p class="ld">Not scored. Used only for the anonymous map and comparisons.</p><div class="q" style="grid-template-columns:1fr"><label for="country">Country where you live</label><select id="country"><option value="">Choose a country</option></select></div>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map((o,oi)=>`<button type="button" class="chip" data-a="${i}" data-o="${oi}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
 $('qs').innerHTML=about+LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${li+1} · ${L.k}${L.n?` <span style="font-weight:500">· ${L.n}</span>`:''}</h3><p class="ld">${L.d}</p>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="scw"><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${s+1} · ${l}" aria-label="${s+1}, ${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div><div class="cap" aria-hidden="true"><span>Not true</span><span>Completely</span></div></div></div>`).join('')}</div>`).join('');
 const ab={};let locked=false;
-$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||locked)return;ab[b.dataset.a]=b.textContent;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));prog()});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||locked)return;ab[b.dataset.a]=+b.dataset.o;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));prog()});
 document.getElementById('country').addEventListener('change',prog);
 function prog(){const n=Object.keys(ans).length+Object.keys(ab).length+(document.getElementById('country').value?1:0);$('prog').textContent=n+' of 25 answered';$('go').disabled=n<25||locked}
 const ADV=[
@@ -250,8 +279,22 @@ const ADV=[
 const LEAD={'No system yet':'Your learning follows the news more than a plan. That is common, and it is the easiest place to start from.','System in progress':'You have parts of a system. The fastest gain now is your weakest layer, not more of what already works.','Working system':'Your learning works as a system. Keep it running and check in every quarter.'};
 function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)=>s+ans[li+'-'+qi]*25,0)/5)),idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.lastIndexOf(Math.min(...lv)),L=level(idx,lv);
  $('rnum').textContent=idx;$('rlvl').textContent=L;$('rlvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('rlvl').style.color='#0E1222';$('rlead').textContent=LEAD[L];
- $('rbars').innerHTML=lv.map((v,i)=>`<div class="rb${i===w?' weak':''}" style="background:${LAYERS[i].bg}"><span>${LAYERS[i].k}${i===w?' · weakest':''}</span><b>${v}</b></div>`).join('');
- $('wt').textContent=LAYERS[w].k+(w===3?': the foundation':'');$('ww').textContent=ADV[w].w;$('wa').innerHTML=ADV[w].a.map(x=>`<li>${esc(x)}</li>`).join('');
+ const gk=['z','y','x','b'][ab[0]],gn=['Gen Z','Millennials','Gen X','Boomers'][ab[0]],gl=ROLE[gk][1],gi=Math.round(gl.reduce((a,b)=>a+b,0)/4);
+ const cn=document.getElementById('country').value,ck=cn==='United States'?'United States of America':cn,cv=D[ck]?D[ck][0]:null,all=Math.round(ROLE.all[1].reduce((a,b)=>a+b,0)/4);
+ const RC=['#7F8FF0','#FFA04D','#B5DC12','#6E7489'],R=v=>22+118*Math.sqrt(v/100),C=160;
+ const arc=(r,a0,a1)=>{const p=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${C},${C} L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} Z`};
+ let g=[25,50,75,100].map(t=>`<circle cx="${C}" cy="${C}" r="${R(t)}" fill="none" stroke="#DDD8CC" stroke-width="1"/>`).join('');
+ lv.forEach((v,i)=>{const a0=-Math.PI/2+i*Math.PI/2+.03,a1=a0+Math.PI/2-.06;g+=`<path d="${arc(R(v),a0,a1)}" fill="${RC[i]}" opacity=".9"/>`;
+  const r=R(gl[i]),q=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=q(a0),[x1,y1]=q(a1);g+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke="#0E1222" stroke-width="2" stroke-dasharray="4 4"/>`});
+ g+=`<circle cx="${C}" cy="${C}" r="20" fill="#0E1222"/><text x="${C}" y="${C+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#F6F3EC" font-family="Inter Tight,system-ui,sans-serif">${idx}</text>`;
+ $('rose').innerHTML=g;
+ const df=(a,b)=>{const d=a-b;return d===0?'<span>same as</span>':d>0?`<span class="up">+${d} vs</span>`:`<span class="dn">${d} vs</span>`};
+ $('rleg').innerHTML=lv.map((v,i)=>`<li><i style="background:${RC[i]}"></i><span>${LAYERS[i].k}${i===w?' · <b style="font-size:13px">start here</b>':''}<small>${df(v,gl[i])} ${gn} (${gl[i]})</small></span><b>${v}</b></li>`).join('');
+ const rows=[['You',idx,1],[gn+' average',gi],[cv!=null?esc(cn)+' average':esc(cn||'Your country')+': not enough answers yet',cv],['Everyone',all]];
+ $('cmp').innerHTML=rows.map(r=>`<div class="cr${r[2]?' me':''}"><span>${r[0]}</span><div class="track">${r[1]!=null?`<i style="left:${r[1]}%"></i>`:''}</div><b>${r[1]??'–'}</b></div>`).join('');
+ const vs=(a,b,who)=>a>b?`${a-b} points above the average for ${who}`:a<b?`${b-a} points below the average for ${who}`:`exactly at the average for ${who}`;
+ $('cmpv').innerHTML=`Your index is <b>${vs(idx,gi,gn)}</b>`+(cv!=null?` and <b>${vs(idx,cv,esc(cn))}</b>.`:'.');
+ $('wt').textContent=LAYERS[w].k+(w===3?': the foundation':'')+' · '+lv[w]+(lv[w]<gl[w]?` (${gl[w]-lv[w]} below ${gn})`:'');$('ww').textContent=ADV[w].w;$('wa').innerHTML=ADV[w].a.map(x=>`<li>${esc(x)}</li>`).join('');
  $('others').innerHTML=lv.map((v,i)=>i===w?'':`<div><h4>${LAYERS[i].k} · ${v}</h4><p>${ADV[i].o}</p></div>`).join('');
  const r=$('result');r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'})}
 $('go').addEventListener('click',()=>{locked=true;$('qs').classList.add('locked');document.querySelectorAll('#qs button,#qs select').forEach(x=>x.disabled=true);$('go').disabled=true;$('go').textContent='Submitted';$('subnote').textContent='Thank you. In this preview nothing is sent; in the live version your anonymous answers join the map.';$('restag').textContent='Your index';showResult()});
