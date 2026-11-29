@@ -152,9 +152,10 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .rb b{display:block;font-size:30px;letter-spacing:-.02em}
 .rb span{font-size:14px}
 .rb.weak{outline:2px solid var(--ink)}
-.weakbox{background:#0E1222;color:#F6F3EC;border-radius:18px;padding:22px 26px;margin-top:22px}
+.weakbox{background:#fff;color:var(--ink);border:2px solid var(--ink);border-left-width:10px;border-radius:18px;padding:22px 26px;margin-top:22px}
 .weakbox h3{margin:6px 0 8px;font-size:26px;letter-spacing:-.02em}
-.weakbox p{color:#D5D8E4;max-width:70ch}
+.weakbox p{color:#33364A;max-width:70ch;font-size:16px}
+.weakbox li{font-size:16px}
 .weakbox ol{margin:12px 0 0;padding-left:22px;display:grid;gap:8px;max-width:75ch}
 .others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
 .others div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
@@ -197,21 +198,19 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <p class="m" style="margin:0">Your result</p>
 <div class="rhead"><div class="numrow"><span class="big" id="rnum"></span><span class="of">/ 100</span></div><div><span class="lvl" id="rlvl"></span><p class="lead" id="rlead" style="margin-top:10px"></p></div></div>
 <div class="rgrid">
-<div class="rcard"><h3>Your four layers</h3><p class="ps">Each slice is one layer: the bigger the slice, the stronger the layer. The dashed line is the average for your generation.</p>
+<div class="rcard"><h3>Your irreplaceability layers</h3><p class="ps">Each slice is one layer of your self-learning system: the bigger the slice, the stronger the layer. The dashed line is the average for your generation.</p>
 <div class="rose"><svg id="rose" viewBox="0 0 320 320" role="img" aria-label="Your scores by layer"></svg><ul id="rleg" class="rleg"></ul></div></div>
 <div class="rcard"><h3>How you compare</h3><p class="ps" id="cmpv"></p>
 <div id="cmp" class="cmp"></div>
 <div class="zones"><span style="background:#FFDDBE">0–39 No system yet</span><span style="background:#DCE1FB">40–69 System in progress</span><span style="background:#E9F6B5">70–100 Working system</span></div>
 <p style="margin:12px 0 0;font-size:13px;color:var(--mute)">Averages in this preview are sample data.</p></div>
 </div>
-<div class="weakbox"><p class="m" style="color:var(--li);margin:0">Where to start</p><h3 id="wt"></h3><p id="ww"></p><ol id="wa"></ol></div>
-<p class="m" style="margin:34px 0 0">Your other layers</p>
-<div class="others" id="others"></div>
-<p class="m" style="margin:34px 0 0">What next</p>
+<div class="weakbox" id="wbox"><p class="m" style="margin:0">Where to start</p><h3 id="wt"></h3><p id="ww"></p><ol id="wa"></ol></div>
+<p class="m" style="margin:34px 0 0">Explore further</p>
 <div class="reads">
 <a href="../" class="main"><b>See yourself on the live map →</b><span>Compare your index with people of your generation and in your country, and watch new answers come in</span></a>
-<a href="/stack/"><b>The Self-Learning Stack</b><span>What each layer means and how the four work together</span></a>
-<a href="/staying-irreplaceable/"><b>Staying Irreplaceable</b><span>The insight report behind the index</span></a>
+<a href="/stack/"><b>How to strengthen each layer</b><span>The Self-Learning Stack: what each layer means and how to work on it</span></a>
+<a href="/staying-irreplaceable/"><b>Why it matters</b><span>The Staying Irreplaceable report: how AI changes work and what keeps people irreplaceable</span></a>
 </div>
 <div class="again"><p style="margin:0;max-width:56ch">Put the next 90 days into your weakest layer, then take the index again and compare.</p><button class="btn ghost" id="again">Start again</button></div>
 </section>
@@ -276,7 +275,7 @@ const ADV=[
  {w:'You take in a lot but create little. Podcasts, articles, saved posts, and by Friday nothing has changed. Knowledge becomes yours when you give it back out.',a:['After every book, course or long article, write five sentences about it in your own words.','Once a week, share one idea: a post, a note for colleagues or a short talk.','Once a month, study one thing in full, not through summaries.'],o:'Take in, make sense, create'},
  {w:'You learn fast, but not always in your own direction. This is the deepest and the most skipped layer: without it, any learning is running on the spot.',a:['Write your goal in one line: I help [whom] to [do what], so that [what changes].','List three of your strengths and ask two people whether they agree.','Split your tasks into two columns: what you give to AI and what you always check yourself.'],o:'Expertise, self-knowledge and AI literacy'},
  {w:'Start here. The other layers will not work on a tired brain: sleep, movement, recovery and focus are your brain capital.',a:['Choose one foundation habit, sleep, movement, recovery or focus, and keep it for 30 days.','Put two long blocks of focused time a week into your calendar, with notifications off.','Move every day. A walk counts.'],o:'Sleep, movement, recovery and focus'}];
-const LEAD={'No system yet':'Your learning follows the news more than a plan. That is common, and it is the easiest place to start from.','System in progress':'You have parts of a system. The fastest gain now is your weakest layer, not more of what already works.','Working system':'Your learning works as a system. Keep it running and check in every quarter.'};
+const LEAD={'No system yet':'You do not have a self-learning system yet: your learning follows the news more than a plan. That is common, and it is the easiest place to start from.','System in progress':'You have parts of a self-learning system. The fastest gain now is your weakest layer, not more of what already works.','Working system':'Your self-learning system works. Keep it running and retake the index every quarter.'};
 function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)=>s+ans[li+'-'+qi]*25,0)/5)),idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.lastIndexOf(Math.min(...lv)),L=level(idx,lv);
  $('rnum').textContent=idx;$('rlvl').textContent=L;$('rlvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('rlvl').style.color='#0E1222';$('rlead').textContent=LEAD[L];
  const gk=['z','y','x','b'][ab[0]],gn=['Gen Z','Millennials','Gen X','Boomers'][ab[0]],gl=ROLE[gk][1],gi=Math.round(gl.reduce((a,b)=>a+b,0)/4);
@@ -284,7 +283,7 @@ function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)
  const RC=['#7F8FF0','#FFA04D','#B5DC12','#6E7489'],R=v=>22+118*Math.sqrt(v/100),C=160;
  const arc=(r,a0,a1)=>{const p=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${C},${C} L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} Z`};
  let g=[25,50,75,100].map(t=>`<circle cx="${C}" cy="${C}" r="${R(t)}" fill="none" stroke="#DDD8CC" stroke-width="1"/>`).join('');
- lv.forEach((v,i)=>{const a0=-Math.PI/2+i*Math.PI/2+.03,a1=a0+Math.PI/2-.06;g+=`<path d="${arc(R(v),a0,a1)}" fill="${RC[i]}" opacity=".9"/>`;
+ lv.forEach((v,i)=>{const a0=-Math.PI/2+i*Math.PI/2,a1=a0+Math.PI/2;g+=`<path d="${arc(R(v),a0,a1)}" fill="${RC[i]}" stroke="#FBFAF6" stroke-width="1.5" stroke-linejoin="round"/>`;
   const r=R(gl[i]),q=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=q(a0),[x1,y1]=q(a1);g+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke="#0E1222" stroke-width="2" stroke-dasharray="4 4"/>`});
  g+=`<circle cx="${C}" cy="${C}" r="20" fill="#0E1222"/><text x="${C}" y="${C+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#F6F3EC" font-family="Inter Tight,system-ui,sans-serif">${idx}</text>`;
  $('rose').innerHTML=g;
@@ -294,8 +293,7 @@ function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)
  $('cmp').innerHTML=rows.map(r=>`<div class="cr${r[2]?' me':''}"><span>${r[0]}</span><div class="track">${r[1]!=null?`<i style="left:${r[1]}%"></i>`:''}</div><b>${r[1]??'–'}</b></div>`).join('');
  const vs=(a,b,who)=>a>b?`${a-b} points above the average for ${who}`:a<b?`${b-a} points below the average for ${who}`:`exactly at the average for ${who}`;
  $('cmpv').innerHTML=`Your index is <b>${vs(idx,gi,gn)}</b>`+(cv!=null?` and <b>${vs(idx,cv,esc(cn))}</b>.`:'.');
- $('wt').textContent=LAYERS[w].k+(w===3?': the foundation':'')+' · '+lv[w]+(lv[w]<gl[w]?` (${gl[w]-lv[w]} below ${gn})`:'');$('ww').textContent=ADV[w].w;$('wa').innerHTML=ADV[w].a.map(x=>`<li>${esc(x)}</li>`).join('');
- $('others').innerHTML=lv.map((v,i)=>i===w?'':`<div><h4>${LAYERS[i].k} · ${v}</h4><p>${ADV[i].o}</p></div>`).join('');
+ $('wbox').style.borderLeftColor=RC[w];$('wt').textContent=LAYERS[w].k+(w===3?': the foundation':'')+' · '+lv[w]+(lv[w]<gl[w]?` (${gl[w]-lv[w]} below ${gn})`:'');$('ww').textContent=ADV[w].w;$('wa').innerHTML=ADV[w].a.map(x=>`<li>${esc(x)}</li>`).join('');
  const r=$('result');r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'})}
 $('go').addEventListener('click',()=>{locked=true;$('qs').classList.add('locked');document.querySelectorAll('#qs button,#qs select').forEach(x=>x.disabled=true);$('go').disabled=true;$('go').textContent='Submitted';$('subnote').textContent='Thank you. In this preview nothing is sent; in the live version your anonymous answers join the map.';$('restag').textContent='Your index';showResult()});
 $('again').addEventListener('click',()=>$('reset').click());
