@@ -113,6 +113,36 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .acc[open] .chev{transform:rotate(180deg)}
 .acc .body{padding:0 0 26px}
 @media(max-width:600px){.acc summary{grid-template-columns:minmax(0,1fr) 28px}.acc summary .m{grid-column:1/-1}.acc summary .sum{font-size:18px}}
+.submit{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px;background:var(--card);margin-top:4px}
+.btn:disabled{background:#D9D6CC;color:#7A7D8C;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+#qs.locked button,#qs.locked select{cursor:default;opacity:1;color:inherit}
+#qs.locked .sc button[aria-pressed=true],#qs.locked .chip[aria-pressed=true]{color:#fff}
+#qs.locked .q{opacity:.75}
+#result{margin-top:48px;border-top:2px solid var(--ink);padding-top:28px}
+.rhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}
+#result .big{color:var(--ink)}
+#result .of{color:var(--mute)}
+.rbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.rb{border-radius:14px;padding:14px 16px}
+.rb b{display:block;font-size:30px;letter-spacing:-.02em}
+.rb span{font-size:14px}
+.rb.weak{outline:2px solid var(--ink)}
+.weakbox{background:#0E1222;color:#F6F3EC;border-radius:18px;padding:22px 26px;margin-top:22px}
+.weakbox h3{margin:6px 0 8px;font-size:26px;letter-spacing:-.02em}
+.weakbox p{color:#D5D8E4;max-width:70ch}
+.weakbox ol{margin:12px 0 0;padding-left:22px;display:grid;gap:8px;max-width:75ch}
+.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.others div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.others h4{margin:0 0 4px;font-size:16px}
+.others p{margin:0;font-size:14px;color:#33364A}
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.reads a{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;background:var(--card)}
+.reads a:hover{background:#fff}
+.reads span{font-size:14px;color:#33364A}
+.again{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:30px}
+@media(max-width:860px){.rbars{grid-template-columns:1fr 1fr}.reads{grid-template-columns:1fr}.others{grid-template-columns:1fr}}
+@media(max-width:480px){.rhead{grid-template-columns:1fr;gap:8px}.submit .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -128,9 +158,10 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <ul class="facts"><li><b>20</b> statements, 4 layers</li><li><b>5</b> minutes</li><li><b>Anonymous:</b> no names, emails or IP addresses</li></ul>
 <div class="key" aria-label="Answer scale"><p class="kt">For each statement, choose how true it is for you</p><ol><li><b>1</b>Not true at all</li><li><b>2</b>Rarely true</li><li><b>3</b>Sometimes true</li><li><b>4</b>Mostly true</li><li><b>5</b>Completely true</li></ol></div>
 <div class="test">
-<div id="qs"></div>
+<div><div id="qs"></div>
+<div class="submit"><div><p style="margin:0;font-weight:700" id="prog">0 of 25 answered</p><p style="margin:4px 0 0;font-size:14px;color:var(--mute)" id="subnote">You can change any answer until you submit. After that your answers are final.</p></div><button class="btn" id="go" disabled>Submit and see my result →</button></div></div>
 <div class="res">
-<p class="m">Your index</p>
+<p class="m" id="restag">Your index so far</p>
 <div class="numrow"><span class="big" id="my">–</span><span class="of">/ 100</span></div>
 <span class="lvl" id="mylvl" style="background:#2A3048;color:#F6F3EC">Answer all 20 statements</span>
 <div id="mylayers" style="margin-top:14px"></div>
@@ -139,6 +170,22 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <p style="margin:14px 0 0"><a href="../" style="color:var(--li);font-weight:700">See how you compare on the live map →</a></p>
 </div>
 </div>
+<section id="result" hidden>
+<p class="m" style="margin:0">Your result</p>
+<div class="rhead"><div class="numrow"><span class="big" id="rnum"></span><span class="of">/ 100</span></div><div><span class="lvl" id="rlvl"></span><p class="lead" id="rlead" style="margin-top:10px"></p></div></div>
+<div id="rbars" class="rbars"></div>
+<div class="weakbox"><p class="m" style="color:var(--li);margin:0">Where to start</p><h3 id="wt"></h3><p id="ww"></p><ol id="wa"></ol></div>
+<p class="m" style="margin:34px 0 0">Your other layers</p>
+<div class="others" id="others"></div>
+<p class="m" style="margin:34px 0 0">Read more</p>
+<div class="reads">
+<a href="/stack/"><b>The Self-Learning Stack</b><span>The framework behind your index: four layers and how they work together</span></a>
+<a href="/staying-irreplaceable/"><b>Staying Irreplaceable</b><span>The insight report: why fear of AI grows and what to do about it</span></a>
+<a href="https://multipotentials.substack.com/p/23-staying-irreplaceable-a-self-learning"><b>Multipotentials #23</b><span>The essay on the stack, for a slower read</span></a>
+<a href="../"><b>The live map</b><span>See how people in your generation and country answer</span></a>
+</div>
+<div class="again"><p style="margin:0;max-width:56ch">Put the next 90 days into your weakest layer, then take the index again and compare.</p><button class="btn ghost" id="again">Start again</button></div>
+</section>
 </div></div>
 
 <div class="band" style="padding-block:0 48px"><div class="wrap"><details class="acc"><summary><span class="m">About this research</span><span class="sum">A personal research project, not a scientific study</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -189,20 +236,37 @@ $('map').addEventListener('mouseleave',()=>tip.hidden=true);
 $('cn').textContent=CS.length;
 /* test */
 const ans={};
-const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>About you</h3><p class="ld">Not scored. Used only for the anonymous map and comparisons.</p>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map(o=>`<button type="button" class="chip" data-a="${i}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'<div class="q" style="grid-template-columns:1fr"><label for="country">Country where you live</label><select id="country"><option value="">Choose a country</option></select></div></div>';
-$('qs').innerHTML=LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${li+1} · ${L.k}${L.n?` <span style="font-weight:500">· ${L.n}</span>`:''}</h3><p class="ld">${L.d}</p>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="scw"><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${s+1} · ${l}" aria-label="${s+1}, ${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div><div class="cap" aria-hidden="true"><span>Not true</span><span>Completely</span></div></div></div>`).join('')}</div>`).join('')+about;
-$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>First, about you</h3><p class="ld">Not scored. Used only for the anonymous map and comparisons.</p><div class="q" style="grid-template-columns:1fr"><label for="country">Country where you live</label><select id="country"><option value="">Choose a country</option></select></div>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map(o=>`<button type="button" class="chip" data-a="${i}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
+$('qs').innerHTML=about+LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${li+1} · ${L.k}${L.n?` <span style="font-weight:500">· ${L.n}</span>`:''}</h3><p class="ld">${L.d}</p>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="scw"><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${s+1} · ${l}" aria-label="${s+1}, ${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div><div class="cap" aria-hidden="true"><span>Not true</span><span>Completely</span></div></div></div>`).join('')}</div>`).join('');
+const ab={};let locked=false;
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||locked)return;ab[b.dataset.a]=b.textContent;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));prog()});
+document.getElementById('country').addEventListener('change',prog);
+function prog(){const n=Object.keys(ans).length+Object.keys(ab).length+(document.getElementById('country').value?1:0);$('prog').textContent=n+' of 25 answered';$('go').disabled=n<25||locked}
+const ADV=[
+ {w:'You either cannot keep up with new tools or you are drowning in them. Tools are the fastest-changing and most replaceable layer, so chasing every launch makes no sense. You need a filter and a rhythm.',a:['Run one learning sprint: one week, one tool, one real result for your work.','Pick a few practitioners you trust to filter new tools for you, and unfollow three sources of noise.','Try the rule of three mentions: start on a tool when it comes up three times among people you trust.'],o:'A filter for new tools and short learning sprints'},
+ {w:'You take in a lot but create little. Podcasts, articles, saved posts, and by Friday nothing has changed. Knowledge becomes yours when you give it back out.',a:['After every book, course or long article, write five sentences about it in your own words.','Once a week, share one idea: a post, a note for colleagues or a short talk.','Once a month, study one thing in full, not through summaries.'],o:'Take in, make sense, create'},
+ {w:'You learn fast, but not always in your own direction. This is the deepest and the most skipped layer: without it, any learning is running on the spot.',a:['Write your goal in one line: I help [whom] to [do what], so that [what changes].','List three of your strengths and ask two people whether they agree.','Split your tasks into two columns: what you give to AI and what you always check yourself.'],o:'Expertise, self-knowledge and AI literacy'},
+ {w:'Start here. The other layers will not work on a tired brain: sleep, movement, recovery and focus are your brain capital.',a:['Choose one foundation habit, sleep, movement, recovery or focus, and keep it for 30 days.','Put two long blocks of focused time a week into your calendar, with notifications off.','Move every day. A walk counts.'],o:'Sleep, movement, recovery and focus'}];
+const LEAD={'No system yet':'Your learning follows the news more than a plan. That is common, and it is the easiest place to start from.','System in progress':'You have parts of a system. The fastest gain now is your weakest layer, not more of what already works.','Working system':'Your learning works as a system. Keep it running and check in every quarter.'};
+function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)=>s+ans[li+'-'+qi]*25,0)/5)),idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.lastIndexOf(Math.min(...lv)),L=level(idx,lv);
+ $('rnum').textContent=idx;$('rlvl').textContent=L;$('rlvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('rlvl').style.color='#0E1222';$('rlead').textContent=LEAD[L];
+ $('rbars').innerHTML=lv.map((v,i)=>`<div class="rb${i===w?' weak':''}" style="background:${LAYERS[i].bg}"><span>${LAYERS[i].k}${i===w?' · weakest':''}</span><b>${v}</b></div>`).join('');
+ $('wt').textContent=LAYERS[w].k+(w===3?': the foundation':'');$('ww').textContent=ADV[w].w;$('wa').innerHTML=ADV[w].a.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('others').innerHTML=lv.map((v,i)=>i===w?'':`<div><h4>${LAYERS[i].k} · ${v}</h4><p>${ADV[i].o}</p></div>`).join('');
+ const r=$('result');r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'})}
+$('go').addEventListener('click',()=>{locked=true;$('qs').classList.add('locked');document.querySelectorAll('#qs button,#qs select').forEach(x=>x.disabled=true);$('go').disabled=true;$('go').textContent='Submitted';$('subnote').textContent='Thank you. In this preview nothing is sent; in the live version your anonymous answers join the map.';$('restag').textContent='Your index';showResult()});
+$('again').addEventListener('click',()=>$('reset').click());
 function score(){
  const lv=LAYERS.map((L,li)=>{const a=L.q.map((_,qi)=>ans[li+'-'+qi]);return a.every(x=>x!=null)?Math.round(a.reduce((s,x)=>s+x*25,0)/a.length):null});
  $('mylayers').innerHTML=lv.map((v,i)=>`<div class="row"><span>${LAYERS[i].k}</span><div class="bar"><i style="width:${v??0}%;background:${LAYERS[i].bar}"></i></div><span class="v">${v??'–'}</span></div>`).join('');
- if(lv.every(v=>v!=null)){const idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.indexOf(Math.min(...lv));
+ if(lv.every(v=>v!=null)){const idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.lastIndexOf(Math.min(...lv));
   const L=level(idx,lv);$('my').textContent=idx;$('mylvl').textContent=L;$('mylvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('mylvl').style.color='#0E1222';
   $('myadvice').textContent='Start your next 90 days with '+LAYERS[w].k+': it is your weakest layer.';}
  else{$('my').textContent='–';$('mylvl').textContent='Answer all 20 statements';$('mylvl').style.background='#2A3048';$('mylvl').style.color='#F6F3EC';$('myadvice').textContent='';}
 }
-$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;ans[b.dataset.q]=+b.dataset.s;
- b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));score()});
-$('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];document.querySelectorAll('#qs button').forEach(x=>x.setAttribute('aria-pressed','false'));score()});
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||locked)return;ans[b.dataset.q]=+b.dataset.s;
+ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));score();prog()});
+$('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];for(const k in ab)delete ab[k];locked=false;$('qs').classList.remove('locked');document.querySelectorAll('#qs button,#qs select').forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false')});document.getElementById('country').value='';$('go').textContent='Submit and see my result →';$('subnote').textContent='You can change any answer until you submit. After that your answers are final.';$('restag').textContent='Your index so far';$('result').hidden=true;score();prog();document.getElementById('test').scrollIntoView({behavior:'smooth'})});
 panels();score();for(let i=0;i<6;i++)addFeed(true);
 fetch('../map.json').then(r=>r.json()).then(m=>{map=m;drawMap();const sel=document.getElementById('country');if(sel)m.map(x=>nm(x[0])).sort().forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}).catch(()=>{});
 setInterval(()=>addFeed(),3500);
