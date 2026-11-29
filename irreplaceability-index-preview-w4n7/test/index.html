@@ -173,7 +173,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <body>
 <div class="band" style="padding-bottom:0"><div class="wrap hdr">
 <a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
-<span class="note">Private preview · nothing you enter is saved</span>
+<span class="note">Private preview</span>
 </div></div>
 
 <div class="band" id="test"><div class="wrap">
@@ -204,7 +204,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <div class="rcard"><h3>How you compare</h3><p class="ps" id="cmpv"></p>
 <div id="cmp" class="cmp"></div>
 <div class="zones"><span style="background:#FFDDBE">0–39 No system yet</span><span style="background:#DCE1FB">40–69 System in progress</span><span style="background:#E9F6B5">70–100 Working system</span></div>
-<p style="margin:12px 0 0;font-size:13px;color:var(--mute)">Averages in this preview are sample data.</p></div>
+<p style="margin:12px 0 0;font-size:13px;color:var(--mute)">Averages are sample data until 100 people have taken the index.</p></div>
 </div>
 <div class="weakbox" id="wbox"><p class="m" style="margin:0" id="wlab">Where to start</p><h3 id="wt"></h3><p id="ww"></p><ol id="wa"></ol></div>
 <p class="m" style="margin:34px 0 0">Explore further</p>
@@ -268,7 +268,7 @@ const ans={};
 const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>First, about you</h3><p class="ld">Not scored. Used only for the anonymous map and comparisons.</p><div class="q" style="grid-template-columns:1fr"><label for="country">Country where you live</label><select id="country"><option value="">Choose a country</option></select></div>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map((o,oi)=>`<button type="button" class="chip" data-a="${i}" data-o="${oi}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
 $('qs').innerHTML=about+LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${li+1} · ${L.k}${L.n?` <span style="font-weight:500">· ${L.n}</span>`:''}</h3><p class="ld">${L.d}</p>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="scw"><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${s+1} · ${l}" aria-label="${s+1}, ${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div><div class="cap" aria-hidden="true"><span>Not true</span><span>Completely</span></div></div></div>`).join('')}</div>`).join('');
 /* Paste the web app URL from Google Apps Script here. Empty = preview, nothing is sent. */
-const API='';
+const API='https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec';
 const T0=Date.now();
 const ab={};let locked=false;
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||locked)return;ab[b.dataset.a]=+b.dataset.o;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));prog()});
@@ -332,7 +332,25 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');
 $('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];for(const k in ab)delete ab[k];locked=false;$('qs').classList.remove('locked');document.querySelectorAll('#qs button,#qs select').forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false')});document.getElementById('country').value='';$('go').textContent='Submit and see my result →';$('subnote').textContent='You can change any answer until you submit. After that your answers are final.';$('restag').textContent='Your index so far';$('result').hidden=true;score();prog();document.getElementById('test').scrollIntoView({behavior:'smooth'})});
 panels();score();for(let i=0;i<6;i++)addFeed(true);
 fetch('../map.json').then(r=>r.json()).then(m=>{map=m;drawMap();const sel=document.getElementById('country');if(sel)m.map(x=>x[0]).sort((a,b)=>nm(a).localeCompare(nm(b))).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=nm(n);sel.appendChild(o)})}).catch(()=>{});
-setInterval(()=>addFeed(),3500);
+
+/* Live data: real averages replace the sample once there are enough answers */
+const LIVE_URL='https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec',LIVE_MIN=100;
+let feedTimer=setInterval(()=>addFeed(),3500);
+fetch(LIVE_URL).then(r=>r.json()).then(j=>{
+ const note=document.querySelector('.note');
+ if(!j||!(j.total>=LIVE_MIN)){if(note)note.textContent='Private preview · sample data until '+LIVE_MIN+' answers · '+(j&&j.total||0)+' so far';return}
+ clearInterval(feedTimer);
+ Object.keys(D).forEach(k=>delete D[k]);Object.entries(j.D).forEach(([c,v])=>{if(v[1]>=1)D[c]=v});
+ const allAvg=a=>Math.round(a.reduce((s,x)=>s+x,0)/4),A=j.G.all.layers,AA=allAvg(A);
+ ['all','z','y','x','b'].forEach(k=>{const g=j.G[k];if(g&&g.n>=10&&g.layers.every(v=>v!=null))ROLE[k]=[allAvg(g.layers)-AA,g.layers];});
+ total=j.total;const n=document.getElementById('n');if(n)n.textContent=total.toLocaleString('en-US');
+ CS.length=0;Object.keys(D).forEach(c=>CS.push(c));const cn=document.getElementById('cn');if(cn)cn.textContent=Object.values(D).filter(v=>v[1]>=30).length;
+ const f=document.getElementById('feed');if(f){f.innerHTML='';j.feed.forEach(([g,c,v])=>{const li=document.createElement('li');li.innerHTML=`<span>${esc(g)} · ${esc(nm(c))}</span><b>${esc(v)}</b>`;f.appendChild(li)})}
+ if(note)note.textContent='Private preview · live data · '+total+' answers';
+ if(map.length)drawMap();panels();
+ const s=document.querySelector('#result:not([hidden])');if(s&&typeof showResult==='function')showResult();
+}).catch(()=>{});
+
 }
 </script>
 </body>

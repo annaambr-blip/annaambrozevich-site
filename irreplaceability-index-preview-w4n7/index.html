@@ -236,7 +236,25 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');
 $('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];document.querySelectorAll('#qs button').forEach(x=>x.setAttribute('aria-pressed','false'));score()});
 panels();score();for(let i=0;i<6;i++)addFeed(true);
 fetch('map.json').then(r=>r.json()).then(m=>{map=m;drawMap()}).catch(()=>{});
-setInterval(()=>addFeed(),3500);
+
+/* Live data: real averages replace the sample once there are enough answers */
+const LIVE_URL='https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec',LIVE_MIN=100;
+let feedTimer=setInterval(()=>addFeed(),3500);
+fetch(LIVE_URL).then(r=>r.json()).then(j=>{
+ const note=document.querySelector('.note');
+ if(!j||!(j.total>=LIVE_MIN)){if(note)note.textContent='Private preview · sample data until '+LIVE_MIN+' answers · '+(j&&j.total||0)+' so far';return}
+ clearInterval(feedTimer);
+ Object.keys(D).forEach(k=>delete D[k]);Object.entries(j.D).forEach(([c,v])=>{if(v[1]>=1)D[c]=v});
+ const allAvg=a=>Math.round(a.reduce((s,x)=>s+x,0)/4),A=j.G.all.layers,AA=allAvg(A);
+ ['all','z','y','x','b'].forEach(k=>{const g=j.G[k];if(g&&g.n>=10&&g.layers.every(v=>v!=null))ROLE[k]=[allAvg(g.layers)-AA,g.layers];});
+ total=j.total;const n=document.getElementById('n');if(n)n.textContent=total.toLocaleString('en-US');
+ CS.length=0;Object.keys(D).forEach(c=>CS.push(c));const cn=document.getElementById('cn');if(cn)cn.textContent=Object.values(D).filter(v=>v[1]>=30).length;
+ const f=document.getElementById('feed');if(f){f.innerHTML='';j.feed.forEach(([g,c,v])=>{const li=document.createElement('li');li.innerHTML=`<span>${esc(g)} · ${esc(nm(c))}</span><b>${esc(v)}</b>`;f.appendChild(li)})}
+ if(note)note.textContent='Private preview · live data · '+total+' answers';
+ if(map.length)drawMap();panels();
+ const s=document.querySelector('#result:not([hidden])');if(s&&typeof showResult==='function')showResult();
+}).catch(()=>{});
+
 }
 </script>
 </body>
