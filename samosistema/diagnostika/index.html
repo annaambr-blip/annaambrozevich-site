@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Самодиагностика · Самосистема</title>
-<meta name="description" content="12 утверждений и 3 минуты: какой слой вашей системы самообучения самый слабый и с чего начать.">
+<title>Индекс незаменимости · Самосистема</title>
+<meta name="description" content="Индекс незаменимости: самодиагностика по фреймворку самообучения из исследования «Оставаться незаменимым». 12 утверждений, 3 минуты.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,11 +93,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}
 <!-- INTRO -->
 <section id="intro" class="hero">
 <div>
-<p class="mono">Самодиагностика · 3 минуты · бесплатно</p>
-<h1>Учитесь, а ощущение «не успеваю» не уходит?</h1>
-<p class="lead">Обычно дело не в том, что вы мало учитесь. Просто одна из четырёх частей проседает: инструменты, метанавыки, личная стратегия или здоровье мозга. Ответьте на 12 утверждений — и узнаете, какая именно и с чего начать.</p>
+<p class="mono">Индекс незаменимости · 3 минуты · бесплатно</p>
+<h1>Насколько вы незаменимы в эпоху ИИ?</h1>
+<p class="lead">Самодиагностика по фреймворку самообучения из моего исследования «Оставаться незаменимым». 12 утверждений — и вы узнаете свой индекс от 0 до 100 и какой слой сейчас делает вас заменимее всего: инструменты, метанавыки, личная стратегия или здоровье мозга.</p>
 <div style="margin-top:32px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-<button class="btn" id="start">Пройти диагностику →</button>
+<button class="btn" id="start">Узнать свой индекс →</button>
 </div>
 <div class="facts">
 <div><b>12</b><p class="mono">утверждений</p></div>
@@ -219,8 +219,9 @@ function result(){
  var pri=['base','strat','meta','tools'],weak=pri[0];
  pri.forEach(function(k){if(sum[k]<sum[weak])weak=k});
  var total=ORDER.reduce(function(a,k){return a+sum[k]},0);
- $('rtitle').textContent='Ваш самый слабый слой — '+L[weak].n.toLowerCase();
- $('rlead').textContent='Сумма по всем слоям: '+total+' из 60. Слой с самой низкой суммой — точка старта на ближайшие 90 дней. Остальное подождёт.';
+ var idx=Math.round((total-12)/48*100);
+ $('rtitle').innerHTML='Ваш индекс незаменимости — <span style="background:#D4FF3A;padding:0 .15em;border-radius:.12em">'+idx+'</span> из 100';
+ $('rlead').textContent='Слабее всего у вас — '+L[weak].n.toLowerCase()+'. Именно этот слой сейчас делает вас заменимее. С него и стоит начать: ближайшие 90 дней — на него, остальное подождёт.';
  var bars=$('bars');bars.innerHTML='';
  ORDER.forEach(function(k){
   var d=document.createElement('div');d.className='bar'+(k===weak?' weak':'');
