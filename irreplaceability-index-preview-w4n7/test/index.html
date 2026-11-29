@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Take the Irreplaceability Index · Preview</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,800;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EC;--ink:#0E1222;--mute:#5C606C;--line:#D9D3C6;--card:#FBFAF6;--li:#D4FF3A;--nd:#E4DFD3;--c1:#E3E7FB;--c2:#C3CCFF;--c3:#A9B6FF;--c4:#6F86F5;--c5:#3F51C4;--peach:#FFB877;--pea:#FFEEDC;--lcr:#F1F6D8;--lav:#E3E7FB;--sto:#EEECE6}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--ink)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.m{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;line-height:.95;letter-spacing:-.02em;text-decoration:none}
+.note{display:inline-flex;align-items:center;border:1.5px dashed var(--mute);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:28px}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1;letter-spacing:-.045em;margin:0;font-weight:800}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margin:0;font-weight:800}
+.lead{font-size:18px;color:var(--mute);margin:14px 0 0;max-width:58ch}
+.cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.btn{background:var(--li);color:#0E1222;border-radius:99px;padding:14px 24px;font:700 16px "Inter Tight",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;display:inline-block}
+.btn:hover{filter:brightness(.95)}
+.live{background:#0E1222;color:#F6F3EC;border-radius:20px;padding:22px 24px}
+.live .m{color:var(--li);margin:0}
+.numrow{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.big{font-size:clamp(64px,8vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.of{font-size:22px;color:#A9AEC0;font-weight:500}
+.lvl{display:inline-block;background:var(--c3);color:#0E1222;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700;margin-top:12px}
+.livetxt{margin:12px 0 0;color:#C9CDDD;font-size:15px}
+.livetxt b{color:#F6F3EC}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--li);display:inline-block;margin-right:6px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 12px}
+.chip{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:7px 14px;font:700 14px "Inter Tight",system-ui,sans-serif;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mapbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.fig{position:relative;aspect-ratio:960/470}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig path{stroke:var(--card);stroke-width:.5}
+.fig path.on:hover{stroke:var(--ink);stroke-width:1.2;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:#0E1222;color:#F6F3EC;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;min-width:170px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.panel h3{margin:6px 0 12px;font-size:19px;letter-spacing:-.02em;line-height:1.2}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.bar{height:14px;border-radius:3px;background:var(--nd);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;transition:width .5s}
+.v{font-variant-numeric:tabular-nums;text-align:right;font-weight:700;white-space:nowrap}
+.hist{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:8px}
+.hist i{flex:1;border-radius:3px 3px 0 0;transition:height .5s}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;animation:in .6s}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.feed b{font-variant-numeric:tabular-nums;text-align:right}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.step{border-top:2px solid var(--ink);padding-top:12px}
+.step b.n{font-size:13px;color:#3F51C4}
+.step h3{margin:6px 0 6px;font-size:19px;letter-spacing:-.02em}
+.step p{margin:0;font-size:15px;color:#33364A}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.level{border-radius:14px;padding:16px 18px}
+.level .r{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em}
+.level h3{margin:6px 0 6px;font-size:20px;letter-spacing:-.02em}
+.level p{margin:0;font-size:15px}
+.test{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.layer{border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.layer h3{margin:0 0 8px;font-size:17px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid rgba(14,18,34,.12);font-size:15px}
+.sc{display:flex;gap:4px}
+.sc button{width:34px;height:34px;border-radius:50%;border:1.3px solid #9CA0B3;background:#fff;font:700 13px "Inter Tight",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scale{font-size:13px;color:var(--mute);margin:0 0 12px}
+.res{position:sticky;top:16px;background:#0E1222;color:#F6F3EC;border-radius:18px;padding:20px 22px}
+.res .m{color:var(--li);margin:0}
+.res .row{color:#F6F3EC}
+.res .bar{background:#2A3048}
+.foot{margin-top:18px;font-size:14px;color:var(--mute);max-width:90ch}
+.reset{background:none;border:1.5px solid #F6F3EC;color:#F6F3EC;border-radius:99px;padding:8px 14px;font:700 14px "Inter Tight",system-ui,sans-serif;cursor:pointer;margin-top:14px}
+@media(max-width:860px){.top,.grid3,.how,.levels,.test{grid-template-columns:1fr}.res{position:static}}
+@media(max-width:480px){.q{grid-template-columns:1fr}.row{grid-template-columns:96px minmax(0,1fr) 36px}}
+@media(prefers-reduced-motion:reduce){.dot,.feed li{animation:none}}
+</style>
+</head>
+<body>
+<body>
+<div class="band" style="padding-bottom:0"><div class="wrap hdr">
+<a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
+<span class="note">Private preview · nothing you enter is saved</span>
+</div></div>
+
+<div class="band" id="test"><div class="wrap">
+<p class="m" style="margin:0"><a href="../" style="color:inherit">← Back to the live map</a></p>
+<h2 style="margin-top:10px">Your Irreplaceability Index</h2>
+<p class="lead">In this preview nothing is saved or sent. Your result is calculated in your browser.</p>
+<div class="test">
+<div id="qs"></div>
+<div class="res">
+<p class="m">Your index</p>
+<div class="numrow"><span class="big" id="my">–</span><span class="of">/ 100</span></div>
+<span class="lvl" id="mylvl" style="background:#2A3048;color:#F6F3EC">Answer all 20 statements</span>
+<div id="mylayers" style="margin-top:14px"></div>
+<p id="myadvice" style="margin:12px 0 0;font-size:15px;color:#C9CDDD"></p>
+<button class="reset" id="reset">Start again</button>
+<p style="margin:14px 0 0"><a href="../" style="color:var(--li);font-weight:700">See how you compare on the live map →</a></p>
+</div>
+</div>
+<p class="foot">In the live version answers are anonymous: no names, emails or IP addresses, only optional role and country. A country appears on the map after 30 responses.</p>
+</div></div>
+
+<div class="band" style="padding-block:0 40px"><div class="wrap"><div style="border:1.5px solid var(--ink);border-radius:16px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;background:var(--card)"><p class="m" style="margin:2px 0 0;color:var(--ink)">About this research</p><p style="margin:0;font-size:15px">The Irreplaceability Index is my independent, personal research project, built on my framework The Self-Learning Stack. It is not affiliated with any institution and does not claim to be a scientific or representative study. It shows how the people who choose to take it describe their own learning. <b>Anna Ambrozevich</b></p></div></div></div>
+
+<script>
+{
+const LAYERS=[
+ {k:'Tools',bg:'#E3E7FB',bar:'#A9B6FF',q:['I went deep on one or two tools in a focused sprint, instead of skimming many','I follow a few trusted people who test new tools and explain them','I learn about new tools in a community or at events, not only from my feed','I built or shipped something real with a new tool','I can name the two or three tools that matter most for my work']},
+ {k:'Meta-skills',bg:'#FFEEDC',bar:'#FFB877',q:['I finished a book or a full course, not only posts and summaries','I wrote down what I learned in my own words','I connected a new idea with something I already knew','I taught, published or applied something I learned','I read or learned something outside my own field']},
+ {k:'Self-strategy',bg:'#F1F6D8',bar:'#D4FF3A',q:['I can describe my domain in one sentence','I know my strengths and the kind of work that gives me energy','I know where I want to be in three years','I know what I delegate to AI and what I always check myself','I have written down my learning goals or plan']},
+ {k:'Brain health',bg:'#EEECE6',bar:'#9AA0B4',q:['I get enough sleep most nights','I move a little every day','I take real breaks and recover from stress','I protect blocks of focused time without switching','I do something offline that trains my brain: a craft, music, puzzles or a game']}];
+const ABOUT=[['Your age','18–29 (Gen Z)','30–45 (Millennials)','46–61 (Gen X)','62+ (Boomers)'],['Right now I am','Studying','Working','Studying and working','Looking for work','Running my own business','On a career break or caring for family','Retired'],['I use AI','Every day','Every week','Rarely','Never'],['How worried are you that AI will make your skills less needed?','Not at all','A little','Somewhat','Very']];
+const LBL=['Not yet','Rarely','Sometimes','Mostly','Fully true'];
+const level=(v,lv)=>v<40?'No system yet':(v>=70&&(!lv||Math.min(...lv)>=50))?'Working system':'System in progress';
+const D={"Uzbekistan":[57,214],"Kazakhstan":[54,88],"Kyrgyzstan":[52,41],"Tajikistan":[49,33],"Russia":[50,176],"India":[59,190],"China":[56,72],"Indonesia":[58,64],"Brazil":[55,95],"Mexico":[53,52],"United States of America":[48,240],"Canada":[47,61],"United Kingdom":[46,118],"Germany":[51,97],"France":[45,66],"Spain":[52,48],"Italy":[47,44],"Poland":[50,39],"Netherlands":[53,35],"Sweden":[55,31],"Kenya":[58,78],"Nigeria":[56,69],"South Africa":[51,47],"Egypt":[49,36],"Turkey":[50,58],"Saudi Arabia":[54,40],"United Arab Emirates":[57,55],"Pakistan":[52,46],"Bangladesh":[50,32],"Vietnam":[55,38],"Philippines":[57,51],"Thailand":[56,34],"Japan":[43,42],"South Korea":[51,37],"Australia":[49,57],"Argentina":[52,33],"Colombia":[54,36],"Chile":[51,31],"Moldova":[55,44],"Ukraine":[53,49],"Georgia":[52,34],"Azerbaijan":[51,38],"Mongolia":[53,30],"Malaysia":[56,40],"Peru":[52,30],"Ghana":[57,35],"Morocco":[51,31],"Portugal":[51,30]};
+const ROLE={all:[0,[63,55,38,52]],z:[-2,[71,47,29,56]],y:[0,[65,56,41,48]],x:[1,[55,61,50,47]],b:[3,[44,63,59,57]]};
+const CL=['--c1','--c2','--c3','--c4','--c5'],TH=[45,50,55,60];
+const col=v=>CL[TH.filter(t=>v>=t).length];
+const NF=n=>D[n]?Math.round(D[n][1]*(role==='all'?1:.28)):0;
+const $=id=>document.getElementById(id)||document.createElement('div');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let role='all',total=2487,map=[];
+const nm=n=>n==='United States of America'?'United States':n;
+function val(n){return D[n]?Math.max(0,Math.min(100,D[n][0]+ROLE[role][0])):null}
+function drawMap(){const pats=CL.map((c,i)=>`<pattern id="h${i}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--card)"/><rect width="3" height="6" fill="var(${c})"/></pattern>`).join('');
+ $('map').innerHTML='<defs>'+pats+'</defs>'+map.map(([n,p],i)=>{const v=val(n),k=NF(n);const on=v!=null&&k>=30;const fill=!on?'var(--nd)':k<100?`url(#h${CL.indexOf(col(v))})`:'var('+col(v)+')';return `<path d="${p}" data-i="${i}" class="${on?'on':''}" fill="${fill}"/>`}).join('')}
+$('legend').innerHTML=['under 45','45–49','50–54','55–59','60 and over'].map((l,i)=>`<span><i class="sw" style="background:var(${CL[i]})"></i>${l}</span>`).join('')+'<span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--c3) 0 3px,var(--card) 3px 6px)"></i>30–99 responses, read with care</span><span><i class="sw" style="background:var(--nd)"></i>under 30 responses</span>';
+function rows(vals,dark){return vals.map((v,i)=>`<div class="row"><span>${LAYERS[i].k}</span><div class="bar"><i style="width:${v}%;background:${LAYERS[i].bar}"></i></div><span class="v">${v}</span></div>`).join('')}
+function panels(){
+ const L=ROLE[role][1],w=L.indexOf(Math.min(...L)),avg=Math.round(L.reduce((a,b)=>a+b,0)/4);
+ $('layers').innerHTML=rows(L);$('lh').textContent=LAYERS[w].k+' is the weakest layer';$('weak').textContent=LAYERS[w].k;
+ $('avg').textContent=avg;$('lvl').textContent=level(avg,L);
+ const b=[];for(let i=0;i<20;i++){const x=i*5+2.5;b.push(Math.exp(-((x-avg)**2)/(2*15**2)))}
+ const mx=Math.max(...b);$('hist').innerHTML=b.map((h,i)=>{const x=i*5;return `<i style="height:${h/mx*100}%;background:${x<40?'var(--peach)':x<70?'var(--c3)':'var(--li)'}"></i>`}).join('');
+}
+const ROLES=['Gen Z','Millennial','Gen X','Boomer'],CS=Object.keys(D);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function addFeed(first){const c=CS[Math.floor(rnd()*CS.length)],r=ROLES[Math.floor(rnd()*4)],v=Math.round(25+rnd()*55);
+ const li=document.createElement('li');li.innerHTML=`<span>${esc(r)} · ${esc(nm(c))}</span><b>${v}</b>`;const f=$('feed');f.prepend(li);while(f.children.length>6)f.lastChild.remove();
+ if(!first){total++;$('n').textContent=total.toLocaleString('en-US')}}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.k;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();panels()}));
+const fig=$('fig'),tip=$('tip');
+$('map').addEventListener('mousemove',e=>{const p=e.target.closest('path.on');if(!p){tip.hidden=true;return}
+ const n=map[p.dataset.i][0],r=fig.getBoundingClientRect();const k=NF(n),me=Math.round(1.96*18/Math.sqrt(k));tip.innerHTML=`<b>${esc(nm(n))}</b><br>Average index: <b>${val(n)}</b> / 100<br>${k} responses · margin of error ±${me}${k<100?'<br>Small sample: read with care':''}`;
+ tip.hidden=false;tip.style.left=Math.min(e.clientX-r.left+14,r.width-190)+'px';tip.style.top=Math.max(e.clientY-r.top-70,0)+'px'});
+$('map').addEventListener('mouseleave',()=>tip.hidden=true);
+$('cn').textContent=CS.length;
+/* test */
+const ans={};
+const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>About you</h3><p class="scale" style="margin:0 0 6px">Not scored. Used only for the anonymous map and comparisons.</p>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map(o=>`<button type="button" class="chip" data-a="${i}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
+$('qs').innerHTML='<p class="scale">Think about the last three months. Not yet · Rarely · Sometimes · Mostly · Fully true</p>'+LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${L.k}</h3>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div></div>`).join('')}</div>`).join('')+about;
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function score(){
+ const lv=LAYERS.map((L,li)=>{const a=L.q.map((_,qi)=>ans[li+'-'+qi]);return a.every(x=>x!=null)?Math.round(a.reduce((s,x)=>s+x*25,0)/a.length):null});
+ $('mylayers').innerHTML=lv.map((v,i)=>`<div class="row"><span>${LAYERS[i].k}</span><div class="bar"><i style="width:${v??0}%;background:${LAYERS[i].bar}"></i></div><span class="v">${v??'–'}</span></div>`).join('');
+ if(lv.every(v=>v!=null)){const idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.indexOf(Math.min(...lv));
+  const L=level(idx,lv);$('my').textContent=idx;$('mylvl').textContent=L;$('mylvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('mylvl').style.color='#0E1222';
+  $('myadvice').textContent='Start your next 90 days with '+LAYERS[w].k+': it is your weakest layer.';}
+ else{$('my').textContent='–';$('mylvl').textContent='Answer all 20 statements';$('mylvl').style.background='#2A3048';$('mylvl').style.color='#F6F3EC';$('myadvice').textContent='';}
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;ans[b.dataset.q]=+b.dataset.s;
+ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));score()});
+$('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];document.querySelectorAll('#qs button').forEach(x=>x.setAttribute('aria-pressed','false'));score()});
+panels();score();for(let i=0;i<6;i++)addFeed(true);
+fetch('../map.json').then(r=>r.json()).then(m=>{map=m;drawMap()}).catch(()=>{});
+setInterval(()=>addFeed(),3500);
+}
+</script>
+</body>
+</html>

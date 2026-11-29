@@ -91,6 +91,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 </style>
 </head>
 <body>
+<body>
 <div class="band" style="padding-bottom:0"><div class="wrap hdr">
 <a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
 <span class="note">Private preview · the live numbers below are sample data</span>
@@ -99,10 +100,10 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <div class="band"><div class="wrap">
 <div class="top">
 <div>
-<p class="m" style="margin:0 0 10px">Built on The Self-Learning Stack</p>
+<p class="m" style="margin:0 0 10px">An independent research project by Anna Ambrozevich</p>
 <h1>The Irreplaceability Index</h1>
 <p class="lead">How irreplaceable is the world right now? Answer 20 questions about how you learn, get your own index across the four layers of the stack, and add your anonymous answer to the live map.</p>
-<div class="cta"><a class="btn" href="#test">Take the index · 5 min →</a><a href="#how" style="font-weight:600">How the index works</a></div>
+<div class="cta"><a class="btn" href="test/">Take the index · 5 min →</a><a href="#how" style="font-weight:600">How the index works</a></div>
 </div>
 <div class="live">
 <p class="m"><span class="dot"></span>Global average · live</p>
@@ -128,13 +129,15 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 </div>
 </div></div>
 
+<div class="band" style="padding-block:0 8px"><div class="wrap"><div style="border:1.5px solid var(--ink);border-radius:16px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;background:var(--card)"><p class="m" style="margin:2px 0 0;color:var(--ink)">About this research</p><p style="margin:0;font-size:15px">The Irreplaceability Index is my independent, personal research project, built on my framework The Self-Learning Stack. It is not affiliated with any institution and does not claim to be a scientific or representative study. It shows how the people who choose to take it describe their own learning. <b>Anna Ambrozevich</b></p></div></div></div>
+
 <div class="band" id="how" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
 <p class="m" style="margin:0">How the index works</p>
 <h2 style="margin-top:10px">One scale, from 0 to 100</h2>
 <div class="how">
 <div class="step"><b class="n">01</b><h3>20 statements, 4 layers</h3><p>Five statements for each layer of the stack: Tools, Meta-skills, Self-strategy and the Brain health foundation. Think about the last three months.</p></div>
 <div class="step"><b class="n">02</b><h3>Every answer is worth points</h3><p>Not yet = 0 · Rarely = 25 · Sometimes = 50 · Mostly = 75 · Fully true = 100.</p></div>
-<div class="step"><b class="n">03</b><h3>Layers, then the index</h3><p>Each layer score is the average of its three answers. Your index is the average of the four layers. Everything is on the same 0–100 scale.</p></div>
+<div class="step"><b class="n">03</b><h3>Layers, then the index</h3><p>Each layer score is the average of its five answers. Your index is the average of the four layers. Everything is on the same 0–100 scale.</p></div>
 </div>
 <div class="levels">
 <div class="level" style="background:var(--pea)"><span class="r">0–39</span><h3>No system yet</h3><p>An index below 40. Your learning follows the news. Start with the foundation and one learning sprint.</p></div>
@@ -145,23 +148,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <p class="foot"><b style="color:var(--ink)">How to read the map.</b> The map shows people who chose to take the index, not whole countries. A country is coloured from 100 responses; 30–99 are hatched and read with care; under 30 stay grey. Hover a country to see its margin of error. Results are weighted by age and gender to each country’s population where the sample allows, and the age and level thresholds will be calibrated on the first 1,000 responses.</p>
 </div></div>
 
-<div class="band" id="test"><div class="wrap">
-<p class="m" style="margin:0">Try the test</p>
-<h2 style="margin-top:10px">Your Irreplaceability Index</h2>
-<p class="lead">In this preview nothing is saved or sent. Your result is calculated in your browser.</p>
-<div class="test">
-<div id="qs"></div>
-<div class="res">
-<p class="m">Your index</p>
-<div class="numrow"><span class="big" id="my">–</span><span class="of">/ 100</span></div>
-<span class="lvl" id="mylvl" style="background:#2A3048;color:#F6F3EC">Answer all 20 statements</span>
-<div id="mylayers" style="margin-top:14px"></div>
-<p id="myadvice" style="margin:12px 0 0;font-size:15px;color:#C9CDDD"></p>
-<button class="reset" id="reset">Start again</button>
-</div>
-</div>
-<p class="foot">In the live version answers are anonymous: no names, emails or IP addresses, only optional role and country. A country appears on the map after 30 responses.</p>
-</div></div>
+<div class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between"><h2 style="font-size:clamp(28px,3vw,40px)">Where is your learning system today?</h2><a class="btn" href="test/">Take the index · 5 min →</a></div></div>
 
 <script>
 {
@@ -178,7 +165,7 @@ const ROLE={all:[0,[63,55,38,52]],z:[-2,[71,47,29,56]],y:[0,[65,56,41,48]],x:[1,
 const CL=['--c1','--c2','--c3','--c4','--c5'],TH=[45,50,55,60];
 const col=v=>CL[TH.filter(t=>v>=t).length];
 const NF=n=>D[n]?Math.round(D[n][1]*(role==='all'?1:.28)):0;
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id)||document.createElement('div');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let role='all',total=2487,map=[];
 const nm=n=>n==='United States of America'?'United States':n;
