@@ -140,6 +140,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .cr.me .track i{width:22px;height:22px;background:var(--ink)}
 .cr.me span,.cr.me b{font-weight:800}
 .cr b{text-align:right;font-variant-numeric:tabular-nums}
+.ndt{font-size:13px;color:#3A3D4D;background:#E8E5DD;border:1px solid #C9C5B9;border-radius:99px;padding:3px 10px;justify-self:start}
 .zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-size:12px}
 .zones span{border-radius:99px;padding:3px 10px}
 .reads a.main{background:var(--ink);color:#F6F3EC;border-color:var(--ink)}
@@ -169,7 +170,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 @media(max-width:480px){.rhead{grid-template-columns:1fr;gap:8px}.submit .btn{width:100%}}
 </style>
 </head>
-<body class="pre">
+<body>
 <div class="band" style="padding-bottom:0"><div class="wrap hdr">
 <a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
 <span class="note"><a href="/stack/" style="color:inherit">The Self-Learning Stack →</a></span>
@@ -283,26 +284,27 @@ const LEAD0='Every statement is completely true for you. Your self-learning syst
 const LEAD={'No system yet':'You do not have a self-learning system yet: your learning follows the news more than a plan. That is common, and it is the easiest place to start from.','System in progress':'You have parts of a self-learning system. The fastest gain now is your weakest layer, not more of what already works.','Working system':'Your self-learning system works. Keep it running and retake the index every quarter.'};
 function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)=>s+ans[li+'-'+qi]*25,0)/5)),idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.lastIndexOf(Math.min(...lv)),L=level(idx,lv);
  $('rnum').textContent=idx;$('rlvl').textContent=L;$('rlvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('rlvl').style.color='#0E1222';$('rlead').textContent=lv.every(v=>v===100)?LEAD0:(idx>=70&&L!=='Working system')?LEADHI:LEAD[L];
- const gk=['z','y','x','b'][ab[0]],gn=['Gen Z','Millennials','Gen X','Boomers'][ab[0]],gl=ROLE[gk][1],gi=Math.round(gl.reduce((a,b)=>a+b,0)/4);
- const ck=document.getElementById('country').value,cn=nm(ck),cv=D[ck]?D[ck][0]:null,all=Math.round(ROLE.all[1].reduce((a,b)=>a+b,0)/4);
+ const gk=['z','y','x','b'][ab[0]],gn=['Gen Z','Millennials','Gen X','Boomers'][ab[0]];
+ const MIN=30,SDV=J&&J.sd&&J.total>=MIN?J.sd:18,moe=n=>Math.round(1.96*SDV/Math.sqrt(n));
+ const GG=J&&J.G[gk],okG=!!(GG&&GG.n>=MIN),gl=okG?GG.layers:[0,0,0,0],gi=okG?GG.avg:null;
+ const ck=document.getElementById('country').value,cn=nm(ck),CC=J&&J.D[ck],okC=!!(CC&&CC[1]>=MIN),cv=okC?CC[0]:null;
+ const AL=J&&J.all,okA=!!(AL&&AL.n>=MIN),all=okA?AL.avg:null;
  const RC=['#7F8FF0','#FFA04D','#B5DC12','#6E7489'],R=v=>22+118*Math.sqrt(v/100),C=160;
  const arc=(r,a0,a1)=>{const p=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${C},${C} L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} Z`};
  let g=[25,50,75,100].map(t=>`<circle cx="${C}" cy="${C}" r="${R(t)}" fill="none" stroke="#DDD8CC" stroke-width="1"/>`).join('');
  lv.forEach((v,i)=>{const a0=-Math.PI/2+i*Math.PI/2,a1=a0+Math.PI/2;g+=`<path d="${arc(R(v),a0,a1)}" fill="${RC[i]}" stroke="#FBFAF6" stroke-width="1.5" stroke-linejoin="round"/>`;
-  const r=R(gl[i]),q=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=q(a0),[x1,y1]=q(a1);if(LIVE)g+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke="#0E1222" stroke-width="2" stroke-dasharray="4 4"/>`});
+  const r=R(gl[i]),q=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=q(a0),[x1,y1]=q(a1);if(okG)g+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke="#0E1222" stroke-width="2" stroke-dasharray="4 4"/>`});
  g+=`<circle cx="${C}" cy="${C}" r="20" fill="#0E1222"/><text x="${C}" y="${C+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#F6F3EC" font-family="Inter Tight,system-ui,sans-serif">${idx}</text>`;
  $('rose').innerHTML=g;
- const df=(a,b)=>{const d=a-b;return d===0?'<span>same as</span>':d>0?`<span class="up">+${d} vs</span>`:`<span class="dn">${d} vs</span>`};
- $('rleg').innerHTML=lv.map((v,i)=>`<li><i style="background:${RC[i]}"></i><span>${LAYERS[i].k}${i===w?' · <b style="font-size:13px">start here</b>':''}${LIVE?`<small>${df(v,gl[i])} ${gn} (${gl[i]})</small>`:''}</span><b>${v}</b></li>`).join('');
- const rows=[['You',idx,1],[gn+' average',gi],[cv!=null?esc(cn)+' average':esc(cn||'Your country')+': not enough answers yet',cv],['Everyone',all]];
- $('cmp').innerHTML=rows.map(r=>`<div class="cr${r[2]?' me':''}"><span>${r[0]}</span><div class="track">${r[1]!=null?`<i style="left:${r[1]}%"></i>`:''}</div><b>${r[1]??'–'}</b></div>`).join('');
- const vs=(a,b,who)=>a>b?`${a-b} points above the average for ${who}`:a<b?`${b-a} points below the average for ${who}`:`exactly at the average for ${who}`;
- if(!LIVE){
-  $('dashnote').textContent='';
-  $('cmpv').innerHTML='Comparisons with your generation and country open once <b>30 people</b> have taken the index. Come back to the live map to see where you stand.';
-  $('cmp').innerHTML=`<div class="cr me"><span>You</span><div class="track"><i style="left:${idx}%"></i></div><b>${idx}</b></div>`;
- } else $('dashnote').textContent='The dashed line is the average for your generation.';
- if(LIVE)$('cmpv').innerHTML=`Your index is <b>${vs(idx,gi,gn)}</b>`+(cv!=null?` and <b>${vs(idx,cv,esc(cn))}</b>.`:'.');
+ const lm=okG?moe(GG.n):0,df=(a,b)=>{const d=a-b;return Math.abs(d)<=lm?'<span>about the same as</span>':d>0?`<span class="up">+${d} vs</span>`:`<span class="dn">${d} vs</span>`};
+ $('rleg').innerHTML=lv.map((v,i)=>`<li><i style="background:${RC[i]}"></i><span>${LAYERS[i].k}${i===w?' · <b style="font-size:13px">start here</b>':''}${okG?`<small>${df(v,gl[i])} ${gn} (${gl[i]})</small>`:''}</span><b>${v}</b></li>`).join('');
+ const nd=(n)=>`<span class="ndt">Not enough data yet · ${n} of ${MIN}</span>`;
+ const rows=[['You',idx,1],[gn+' average',gi,0,okG?'':nd(GG?GG.n:0),okG?GG.n:0],[(cn||'Your country')+' average',cv,0,okC?'':nd(CC?CC[1]:0),okC?CC[1]:0],['Everyone',all,0,okA?'':nd(AL?AL.n:0),okA?AL.n:0]];
+ $('cmp').innerHTML=rows.map(r=>`<div class="cr${r[2]?' me':''}"><span>${esc(r[0])}</span>${r[3]?r[3]:`<div class="track"><i style="left:${r[1]}%"></i></div>`}<b>${r[1]??''}</b></div>`).join('');
+ const vs=(a,b,n,who)=>{const m=moe(n),d=a-b;return Math.abs(d)<=m?`about the same as the average for ${who}`:d>0?`${d} points above the average for ${who}`:`${-d} points below the average for ${who}`};
+ const parts=[];if(okG)parts.push(vs(idx,gi,GG.n,gn));if(okC)parts.push(vs(idx,cv,CC[1],esc(cn)));if(!okG&&!okC&&okA)parts.push(vs(idx,all,AL.n,'everyone so far'));
+ $('dashnote').textContent=okG?'The dashed line is the average for your generation.':'';
+ $('cmpv').innerHTML=!J?'Loading the latest averages…':parts.length?'Your index is '+parts.map(x=>`<b>${x}</b>`).join(' and ')+'.':'We need at least 30 answers in a group before comparing. Come back to the live map as more people take the index.';
  $('wbox').style.borderLeftColor=RC[w];
  const full=lv.every(v=>v===100),work=L==='Working system';
  if(full){$('wlab').textContent='Keep it up';$('wt').textContent='All four layers at full strength';
@@ -313,7 +315,7 @@ function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)
   $('ww').textContent='Your self-learning system works. This is your lowest layer, though not a weak one: a little attention here keeps the whole system balanced.';
   $('wa').innerHTML=[ADV[w].a[0],'Retake the index in three months to check that nothing has slipped.','Share what works for you: teach one of your practices to a colleague or a friend.'].map(x=>`<li>${esc(x)}</li>`).join('');
   $('againt').textContent='Keep your system running, then take the index again in three months and compare.';}
- else{$('wlab').textContent='Where to start';$('wt').textContent=LAYERS[w].k+(w===3?': the foundation':'')+' · '+lv[w]+(LIVE&&lv[w]<gl[w]?` (${gl[w]-lv[w]} below ${gn})`:'');
+ else{$('wlab').textContent='Where to start';$('wt').textContent=LAYERS[w].k+(w===3?': the foundation':'')+' · '+lv[w]+(okG&&gl[w]-lv[w]>lm?` (${gl[w]-lv[w]} below ${gn})`:'');
   $('ww').textContent=lv[w]>=60?'This is your lowest layer, though not a weak one. Small, regular steps here will raise your whole index.':ADV[w].w;
   $('wa').innerHTML=ADV[w].a.map(x=>`<li>${esc(x)}</li>`).join('');
   $('againt').textContent='Put the next 90 days into your weakest layer, then take the index again and compare.';};
@@ -334,27 +336,12 @@ function score(){
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||locked)return;ans[b.dataset.q]=+b.dataset.s;
  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));score();prog()});
 $('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];for(const k in ab)delete ab[k];locked=false;$('qs').classList.remove('locked');document.querySelectorAll('#qs button,#qs select').forEach(x=>{x.disabled=false;x.setAttribute('aria-pressed','false')});document.getElementById('country').value='';$('go').textContent='Submit and see my result →';$('subnote').textContent='You can change any answer until you submit. After that your answers are final.';$('restag').textContent='Your index so far';$('result').hidden=true;score();prog();document.getElementById('test').scrollIntoView({behavior:'smooth'})});
-panels();score();for(let i=0;i<6;i++)addFeed(true);
-fetch('../map.json').then(r=>r.json()).then(m=>{map=m;drawMap();const sel=document.getElementById('country');if(sel)m.map(x=>x[0]).sort((a,b)=>nm(a).localeCompare(nm(b))).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=nm(n);sel.appendChild(o)})}).catch(()=>{});
+score();
+fetch('../map.json').then(r=>r.json()).then(m=>{const sel=document.getElementById('country');if(sel)m.map(x=>x[0]).sort((a,b)=>nm(a).localeCompare(nm(b))).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=nm(n);sel.appendChild(o)})}).catch(()=>{});
 
-/* Live data: real averages replace the sample once there are enough answers */
-let LIVE=false;
-const LIVE_URL='https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec',LIVE_MIN=30;
-let feedTimer=setInterval(()=>addFeed(),3500);
-fetch(LIVE_URL).then(r=>r.json()).then(j=>{
- const so=document.getElementById('sofar');if(so)so.textContent=(j&&j.total||0).toLocaleString('en-US');
- if(!j||!(j.total>=LIVE_MIN))return;
- LIVE=true;document.body.classList.remove('pre');
- clearInterval(feedTimer);
- Object.keys(D).forEach(k=>delete D[k]);Object.entries(j.D).forEach(([c,v])=>{if(v[1]>=1)D[c]=v});
- const allAvg=a=>Math.round(a.reduce((s,x)=>s+x,0)/4),A=j.G.all.layers,AA=allAvg(A);
- ['all','z','y','x','b'].forEach(k=>{const g=j.G[k];if(g&&g.n>=10&&g.layers.every(v=>v!=null))ROLE[k]=[allAvg(g.layers)-AA,g.layers];});
- total=j.total;const n=document.getElementById('n');if(n)n.textContent=total.toLocaleString('en-US');
- CS.length=0;Object.keys(D).forEach(c=>CS.push(c));const cn=document.getElementById('cn');if(cn)cn.textContent=Object.values(D).filter(v=>v[1]>=10).length;
- const f=document.getElementById('feed');if(f){f.innerHTML='';j.feed.forEach(([g,c,v])=>{const li=document.createElement('li');li.innerHTML=`<span>${esc(g)} · ${esc(nm(c))}</span><b>${esc(v)}</b>`;f.appendChild(li)})}
- if(map.length)drawMap();panels();
- const s=document.querySelector('#result:not([hidden])');if(s&&typeof showResult==='function')showResult();
-}).catch(()=>{});
+/* Live averages for comparisons */
+let J=null;
+fetch('https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec').then(r=>r.json()).then(j=>{if(!j||!j.all)return;J=j;if(!$('result').hidden)showResult()}).catch(()=>{});
 
 }
 </script>

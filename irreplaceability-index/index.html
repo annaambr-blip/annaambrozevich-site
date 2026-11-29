@@ -105,14 +105,13 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 @media(max-width:860px){.grid4,.top,.grid3,.how,.levels,.test{grid-template-columns:1fr}.res{position:static}}
 @media(max-width:480px){.q{grid-template-columns:1fr}.row{grid-template-columns:96px minmax(0,1fr) 36px}}
 @media(prefers-reduced-motion:reduce){.dot,.feed li{animation:none}}
-.plaque,.ptag{display:none}
-body.pre .fig{position:relative}
-body.pre .plaque{display:flex;flex-direction:column;align-items:center;gap:4px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:rgba(232,229,221,.96);border:1px solid #C9C5B9;border-radius:14px;padding:14px 22px;text-align:center;color:#3A3D4D;font-size:14px;box-shadow:0 6px 24px rgba(14,18,34,.08);max-width:86%}
-body.pre .plaque>b{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-body.pre .plaque a{color:var(--ink);font-weight:700;margin-top:4px}
-body.pre .grid4{position:relative}
-body.pre .ptag{display:inline-block;position:absolute;top:-12px;right:14px;z-index:2;background:#E8E5DD;border:1px solid #C9C5B9;border-radius:99px;padding:3px 12px;font-size:12px;color:#3A3D4D}
-body.pre #map,body.pre .legend,body.pre .chips,body.pre .grid4>.panel{opacity:.5;filter:grayscale(.4)}
+.fig{position:relative}
+.plaque{display:flex;flex-direction:column;align-items:center;gap:4px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:rgba(232,229,221,.96);border:1px solid #C9C5B9;border-radius:14px;padding:14px 22px;text-align:center;color:#3A3D4D;font-size:14px;box-shadow:0 6px 24px rgba(14,18,34,.08);max-width:86%}
+.plaque>b{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.plaque a{color:var(--ink);font-weight:700;margin-top:4px}
+.plaque[hidden]{display:none}
+.nodata{display:flex;flex-direction:column;gap:4px;align-items:flex-start;background:#E8E5DD;border:1px solid #C9C5B9;border-radius:12px;padding:12px 14px;color:#3A3D4D;font-size:14px;margin-top:6px}
+.nodata b{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
 body.pre .live .numrow,body.pre .live .lvl,body.pre .live .livetxt{display:none}
 .live .pretxt{display:none}
 body.pre .live .pretxt{display:block}
@@ -135,10 +134,10 @@ body.pre .live .pretxt{display:block}
 </div>
 <div class="live">
 <p class="m"><span class="dot"></span>Global average · live</p>
-<p class="pretxt" style="margin:14px 0 0;font-size:17px;line-height:1.45">Collecting the first answers. The global average appears here once <b>30 people</b> have taken the index.</p>
-<div class="numrow"><span class="big" id="avg">52</span><span class="of">/ 100</span></div>
-<span class="lvl" id="lvl">System in progress</span>
-<p class="livetxt"><b id="n">2,487</b> people · <b id="cn">48</b> countries<br>Weakest layer worldwide: <b style="color:var(--li)" id="weak">Self-strategy</b></p>
+<div class="pretxt"><p style="margin:14px 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em">Not enough data yet</p><p style="margin:0;font-size:15px;line-height:1.45">The global average appears once <b>30 people</b> have taken the index. <b id="sofar">0</b> so far.</p><div style="height:8px;border-radius:99px;background:#2A3048;margin-top:12px;overflow:hidden"><i id="pbar" style="display:block;height:100%;width:0;background:var(--li)"></i></div></div>
+<div class="numrow"><span class="big" id="avg">–</span><span class="of">/ 100 <span id="pm" style="font-size:.7em"></span></span></div>
+<span class="lvl" id="lvl"></span>
+<p class="livetxt"><b id="n">–</b> people · <b id="cn">–</b> countries on the map<br>Weakest layer worldwide: <b style="color:var(--li)" id="weak">–</b></p>
 </div>
 </div>
 
@@ -147,15 +146,15 @@ body.pre .live .pretxt{display:block}
 </div>
 <div class="mapbox">
 <p class="m" style="margin:4px 6px 0">Average index of respondents by country, 0–100</p>
-<div class="fig" id="fig"><div class="plaque"><b>Sample data</b><span>The live map opens at 30 answers · <b id="sofar">–</b> so far</span><a href="test/">Be one of the first →</a></div><svg id="map" viewBox="0 0 960 470" role="img" aria-label="World map of the average Irreplaceability Index by country"></svg><div class="tip" id="tip" hidden></div></div>
+<div class="fig" id="fig"><div class="plaque" id="plaque"><b>Loading live data…</b></div><svg id="map" viewBox="0 0 960 470" role="img" aria-label="World map of the average Irreplaceability Index by country"></svg><div class="tip" id="tip" hidden></div></div>
 <div class="legend" id="legend"></div>
 </div>
 
-<div class="grid4"><span class="ptag">Sample data until 30 answers</span>
-<div class="panel"><p class="m" style="margin:0">1 · The four layers, 0–100</p><h3 id="lh">Self-strategy is the weakest layer</h3><p class="ps">Average score for each layer of The Self-Learning Stack.</p><div id="layers"></div></div>
-<div class="panel"><p class="m" style="margin:0">2 · How mature is the self-learning system</p><h3 id="dh">Most people are still building their system</h3><p class="ps">A self-learning system is how you learn across all four layers, on purpose and regularly, instead of following the news.</p><div class="hist" id="hist"></div><div class="axis"><span>0</span><span>40</span><span>70</span><span>100</span></div><div id="shares" class="shares"></div></div>
-<div class="panel"><p class="m" style="margin:0">3 · By generation</p><h3 id="gh">Gen Z leads on tools, trails on self-strategy</h3><p class="ps">Average index by generation, and the weakest layer of each.</p><div id="gens"></div></div>
-<div class="panel"><p class="m" style="margin:0"><span class="dot"></span>4 · Latest participants</p><h3>New countries appear as answers come in</h3><p class="ps">Anonymous results, live. A country joins the map from 10 answers.</p><ul class="feed" id="feed"></ul></div>
+<div class="grid4">
+<div class="panel"><p class="m" style="margin:0">1 · The four layers, 0–100</p><h3 id="lh">The four layers</h3><p class="ps">Average score for each layer of The Self-Learning Stack.</p><div id="layers"></div></div>
+<div class="panel"><p class="m" style="margin:0">2 · How mature is the self-learning system</p><h3 id="dh">How mature is the self-learning system</h3><p class="ps">A self-learning system is how you learn across all four layers, on purpose and regularly, instead of following the news.</p><div id="matnd"></div><div id="mat"><div class="hist" id="hist"></div><div class="axis"><span>0</span><span>40</span><span>70</span><span>100</span></div><div id="shares" class="shares"></div></div></div>
+<div class="panel"><p class="m" style="margin:0">3 · By generation</p><h3 id="gh">By generation</h3><p class="ps">Average index by generation, and the weakest layer of each.</p><div id="gens"></div></div>
+<div class="panel"><p class="m" style="margin:0"><span class="dot"></span>4 · Latest participants</p><h3>New countries appear as answers come in</h3><p class="ps">Anonymous results, live. A country joins the map from 30 answers.</p><ul class="feed" id="feed"></ul></div>
 </div>
 
 </div></div>
@@ -176,96 +175,72 @@ body.pre .live .pretxt{display:block}
 <div class="level" style="background:var(--lcr)"><span class="r">70–100</span><h3>Working system</h3><p>An index of 70 or more, with no layer below 50. Your system keeps you irreplaceable: keep it up and retake the index every quarter.</p></div>
 </div>
 <p class="foot">Your weakest layer matters more than your total: a high index with one weak layer is fragile. This is a self-assessment for reflection, not a scientific test.</p>
-<p class="foot"><b style="color:var(--ink)">How to read the map.</b> The map shows people who chose to take the index, not whole countries. A country is coloured from 30 responses; 10–29 are hatched and read with care; under 10 stay grey. Hover a country to see its margin of error. Results are weighted by age and gender to each country’s population where the sample allows, and the age and level thresholds will be calibrated on the first 1,000 responses.</p>
+<p class="foot"><b style="color:var(--ink)">How to read the map.</b> The map shows people who chose to take the index, not whole countries. A country appears from 30 answers and is hatched until 100, to be read with care; under 30 it stays grey. A generation appears in comparisons from 30 answers. Every average is shown with its margin of error, and differences smaller than the margin are reported as about the same. Hover a country to see its margin of error. Results are weighted by age and gender to each country’s population where the sample allows, and the age and level thresholds will be calibrated on the first 1,000 responses.</p>
 </div></details></div></div>
 
 <div class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between"><h2 style="font-size:clamp(28px,3vw,40px)">Where is your learning system today?</h2><a class="btn" href="test/">Take the index · 5 min →</a></div></div>
 
 <script>
 {
-const LAYERS=[
- {k:'Tools',bg:'#E3E7FB',bar:'#A9B6FF',q:['I went deep on one or two tools in a focused sprint, instead of skimming many','I follow a few trusted people who test new tools and explain them','I learn about new tools in a community or at events, not only from my feed','I built or shipped something real with a new tool','I can name the two or three tools that matter most for my work']},
- {k:'Meta-skills',bg:'#FFEEDC',bar:'#FFB877',q:['I finished a book or a full course, not only posts and summaries','I wrote down what I learned in my own words','I connected a new idea with something I already knew','I taught, published or applied something I learned','I read or learned something outside my own field']},
- {k:'Self-strategy',bg:'#F1F6D8',bar:'#D4FF3A',q:['I can describe my domain in one sentence','I know my strengths and the kind of work that gives me energy','I know where I want to be in three years','I know what I delegate to AI and what I always check myself','I have written down my learning goals or plan']},
- {k:'Brain health',bg:'#EEECE6',bar:'#9AA0B4',q:['I get enough sleep most nights','I move a little every day','I take real breaks and recover from stress','I protect blocks of focused time without switching','I do something offline that trains my brain: a craft, music, puzzles or a game']}];
-const ABOUT=[['Your age','18–29 (Gen Z)','30–45 (Millennials)','46–61 (Gen X)','62+ (Boomers)'],['Right now I am','Studying','Working','Studying and working','Looking for work','Running my own business','On a career break or caring for family','Retired'],['I use AI','Every day','Every week','Rarely','Never'],['How worried are you that AI will make your skills less needed?','Not at all','A little','Somewhat','Very']];
-const LBL=['Not yet','Rarely','Sometimes','Mostly','Fully true'];
+const API='https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec';
+const MIN=30,SOLID=100,SD0=18;
+const LAYERS=[{k:'Tools',bar:'#A9B6FF'},{k:'Meta-skills',bar:'#FFB877'},{k:'Self-strategy',bar:'#D4FF3A'},{k:'Brain health',bar:'#9AA0B4'}];
+const GENS=[['z','Gen Z · 18–29'],['y','Millennials · 30–45'],['x','Gen X · 46–61'],['b','Boomers · 62+']];
 const level=(v,lv)=>v<40?'No system yet':(v>=70&&(!lv||Math.min(...lv)>=50))?'Working system':'System in progress';
-const D={"Uzbekistan":[57,214],"Kazakhstan":[54,88],"Kyrgyzstan":[52,41],"Tajikistan":[49,33],"Russia":[50,176],"India":[59,190],"China":[56,72],"Indonesia":[58,64],"Brazil":[55,95],"Mexico":[53,52],"United States of America":[48,240],"Canada":[47,61],"United Kingdom":[46,118],"Germany":[51,97],"France":[45,66],"Spain":[52,48],"Italy":[47,44],"Poland":[50,39],"Netherlands":[53,35],"Sweden":[55,31],"Kenya":[58,78],"Nigeria":[56,69],"South Africa":[51,47],"Egypt":[49,36],"Turkey":[50,58],"Saudi Arabia":[54,40],"United Arab Emirates":[57,55],"Pakistan":[52,46],"Bangladesh":[50,32],"Vietnam":[55,38],"Philippines":[57,51],"Thailand":[56,34],"Japan":[43,42],"South Korea":[51,37],"Australia":[49,57],"Argentina":[52,33],"Colombia":[54,36],"Chile":[51,31],"Moldova":[55,44],"Ukraine":[53,49],"Georgia":[52,34],"Azerbaijan":[51,38],"Mongolia":[53,30],"Malaysia":[56,40],"Peru":[52,30],"Ghana":[57,35],"Morocco":[51,31],"Portugal":[51,30]};
-const ROLE={all:[0,[63,55,38,52]],z:[-2,[71,47,29,56]],y:[0,[65,56,41,48]],x:[1,[55,61,50,47]],b:[3,[44,63,59,57]]};
 const CL=['--c1','--c2','--c3','--c4','--c5'],TH=[45,50,55,60];
 const col=v=>CL[TH.filter(t=>v>=t).length];
-const NF=n=>D[n]?Math.round(D[n][1]*(role==='all'?1:.28)):0;
 const $=id=>document.getElementById(id)||document.createElement('div');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let role='all',total=2487,map=[];
 const nm=n=>n==='United States of America'?'United States':n;
-function val(n){return D[n]?Math.max(0,Math.min(100,D[n][0]+ROLE[role][0])):null}
-function drawMap(){const pats=CL.map((c,i)=>`<pattern id="h${i}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--card)"/><rect width="3" height="6" fill="var(${c})"/></pattern>`).join('');
- $('map').innerHTML='<defs>'+pats+'</defs>'+map.map(([n,p],i)=>{const v=val(n),k=NF(n);const on=v!=null&&k>=10;const fill=!on?'var(--nd)':k<30?`url(#h${CL.indexOf(col(v))})`:'var('+col(v)+')';return `<path d="${p}" data-i="${i}" class="${on?'on':''}" fill="${fill}"/>`}).join('')}
-$('legend').innerHTML=['under 45','45–49','50–54','55–59','60 and over'].map((l,i)=>`<span><i class="sw" style="background:var(${CL[i]})"></i>${l}</span>`).join('')+'<span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--c3) 0 3px,var(--card) 3px 6px)"></i>10–29 responses, read with care</span><span><i class="sw" style="background:var(--nd)"></i>under 10 responses</span>';
-function rows(vals,dark){return vals.map((v,i)=>`<div class="row"><span>${LAYERS[i].k}</span><div class="bar"><i style="width:${v}%;background:${LAYERS[i].bar}"></i></div><span class="v">${v}</span></div>`).join('')}
-function panels(){
- const L=ROLE[role][1],w=L.indexOf(Math.min(...L)),avg=Math.round(L.reduce((a,b)=>a+b,0)/4);
- $('layers').innerHTML=rows(L);$('lh').textContent=LAYERS[w].k+' is the weakest layer';$('weak').textContent=LAYERS[w].k;
- $('avg').textContent=avg;$('lvl').textContent=level(avg,L);
- const b=[];for(let i=0;i<20;i++){const x=i*5+2.5;b.push(Math.exp(-((x-avg)**2)/(2*15**2)))}
- const mx=Math.max(...b);$('hist').innerHTML=b.map((h,i)=>{const x=i*5;return `<i style="height:${h/mx*100}%;background:${x<40?'var(--peach)':x<70?'var(--c3)':'var(--li)'}"></i>`}).join('');
- const tot=b.reduce((a,c)=>a+c,0),sh=[0,0,0];b.forEach((h,i)=>{sh[i*5<40?0:i*5<70?1:2]+=h});const pc=sh.map(x=>Math.round(x/tot*100));
- $('shares').innerHTML=[['No system yet','var(--peach)'],['System in progress','var(--c3)'],['Working system','var(--li)']].map(([n,c],i)=>`<div style="border-color:${c}"><b>${pc[i]}%</b>${n}</div>`).join('');
- const G=[['z','Gen Z · 18–29'],['y','Millennials · 30–45'],['x','Gen X · 46–61'],['b','Boomers · 62+']];
- $('gens').innerHTML=G.map(([k,n])=>{const g=ROLE[k][1],a=Math.round(g.reduce((s,x)=>s+x,0)/4),wk=LAYERS[g.indexOf(Math.min(...g))].k;return `<div class="row" style="grid-template-columns:140px minmax(0,1fr) 40px;${role===k?'font-weight:800':''}"><span>${n}</span><div class="bar"><i style="width:${a}%;background:${role===k?'var(--c5)':'var(--c3)'}"></i></div><span class="v">${a}</span></div><p style="margin:-2px 0 6px 0;font-size:13px;color:var(--mute)">Weakest layer: ${wk}</p>`}).join('');
+let J=null,ERR=false,role='all',map=[];
+const sd=()=>J&&J.sd&&J.total>=MIN?J.sd:SD0, moe=n=>Math.round(1.96*sd()/Math.sqrt(n));
+const need=(n,what)=>`<div class="nodata"><b>Not enough data yet</b><span>${what} · ${n} of ${MIN} answers so far</span></div>`;
+const C=()=>J?(role==='all'?J.D:(J.DG[role]||{})):{};
+function drawMap(){
+ const pats=CL.map((c,i)=>`<pattern id="h${i}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--card)"/><rect width="3" height="6" fill="var(${c})"/></pattern>`).join('');
+ const d=C();let shown=0;
+ $('map').innerHTML='<defs>'+pats+'</defs>'+map.map(([n,p],i)=>{const r=d[n],k=r?r[1]:0,on=k>=MIN;if(on)shown++;const fill=!on?'var(--nd)':k<SOLID?`url(#h${CL.indexOf(col(r[0]))})`:'var('+col(r[0])+')';return `<path d="${p}" data-i="${i}" class="${on?'on':''}" fill="${fill}"/>`}).join('');
+ const pl=$('plaque');if(!J){pl.hidden=false;pl.innerHTML=ERR?'<b>Live data is unavailable right now</b><span>Please try again in a few minutes.</span>':'<b>Loading live data…</b>';return}
+ if(shown){pl.hidden=true;return}
+ const tot=role==='all'?J.total:(J.G[role]||{n:0}).n;
+ pl.hidden=false;pl.innerHTML=`<b>Not enough data yet</b><span>A country appears on the map from ${MIN} answers${role==='all'?'':' in this generation'}. ${tot.toLocaleString('en-US')} answer${tot===1?'':'s'} so far.</span><a href="test/">Add yours →</a>`;
 }
-const ROLES=['Gen Z','Millennial','Gen X','Boomer'],CS=Object.keys(D);
-let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-function addFeed(first){const c=CS[Math.floor(rnd()*CS.length)],r=ROLES[Math.floor(rnd()*4)],v=Math.round(25+rnd()*55);
- const li=document.createElement('li');li.innerHTML=`<span>${esc(r)} · ${esc(nm(c))}</span><b>${v}</b>`;const f=$('feed');f.prepend(li);while(f.children.length>6)f.lastChild.remove();
- if(!first){total++;$('n').textContent=total.toLocaleString('en-US')}}
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.k;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();panels()}));
+$('legend').innerHTML=['under 45','45–49','50–54','55–59','60 and over'].map((l,i)=>`<span><i class="sw" style="background:var(${CL[i]})"></i>${l}</span>`).join('')+`<span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--c3) 0 3px,var(--card) 3px 6px)"></i>${MIN}–${SOLID-1} answers, read with care</span><span><i class="sw" style="background:var(--nd)"></i>under ${MIN} answers</span>`;
+const bars=v=>v.map((x,i)=>`<div class="row"><span>${LAYERS[i].k}</span><div class="bar"><i style="width:${x}%;background:${LAYERS[i].bar}"></i></div><span class="v">${x}</span></div>`).join('');
+function panels(){
+ if(!J){['layers','hist','gens'].forEach(i=>$(i).innerHTML='');$('feed').innerHTML='<li><span>Loading…</span><b></b></li>';return}
+ const A=J.all,g=role==='all'?A:J.G[role];
+ // live card
+ if(A.n>=MIN){document.body.classList.remove('pre');$('avg').textContent=A.avg;$('pm').textContent='± '+moe(A.n);$('lvl').textContent=level(A.avg,A.layers);
+  $('n').textContent=A.n.toLocaleString('en-US');$('cn').textContent=Object.values(J.D).filter(v=>v[1]>=MIN).length;$('weak').textContent=LAYERS[A.layers.indexOf(Math.min(...A.layers))].k;}
+ else{document.body.classList.add('pre');$('sofar').textContent=A.n;$('pbar').style.width=Math.min(100,A.n/MIN*100)+'%';}
+ // 1 layers
+ if(g&&g.n>=MIN){$('layers').innerHTML=bars(g.layers);$('lh').textContent=LAYERS[g.layers.indexOf(Math.min(...g.layers))].k+' is the weakest layer';}
+ else{$('layers').innerHTML=need(g?g.n:0,role==='all'?'Layer averages appear':'Layer averages for this generation appear');$('lh').textContent='The four layers';}
+ // 2 maturity
+ if(A.n>=MIN){const mx=Math.max(...A.hist,1);$('hist').innerHTML=A.hist.map((h,i)=>`<i style="height:${h/mx*100}%;background:${i*5<40?'var(--peach)':i*5<70?'var(--c3)':'var(--li)'}"></i>`).join('');
+  const pc=A.levels.map(x=>Math.round(x/A.n*100));$('shares').innerHTML=[['No system yet','var(--peach)'],['System in progress','var(--c3)'],['Working system','var(--li)']].map(([n,c],i)=>`<div style="border-color:${c}"><b>${pc[i]}%</b>${n}</div>`).join('');
+  const top=pc.indexOf(Math.max(...pc));$('dh').textContent=['Most people have no system yet','Most people are still building their system','Most people have a working system'][top];$('mat').hidden=false;}
+ else{$('hist').innerHTML='';$('shares').innerHTML='';$('mat').hidden=true;$('matnd').innerHTML=need(A.n,'The spread of results appears');$('dh').textContent='How mature is the self-learning system';}
+ $('matnd').hidden=A.n>=MIN;
+ // 3 generations
+ const ok=GENS.filter(([k])=>J.G[k].n>=MIN);
+ $('gens').innerHTML=GENS.map(([k,n])=>{const G=J.G[k];if(G.n<MIN)return `<div class="row" style="grid-template-columns:140px minmax(0,1fr) auto"><span>${n}</span><span style="font-size:13px;color:var(--mute)">Not enough data yet · ${G.n} of ${MIN}</span><span></span></div>`;
+  const wk=LAYERS[G.layers.indexOf(Math.min(...G.layers))].k;return `<div class="row" style="grid-template-columns:140px minmax(0,1fr) 40px;${role===k?'font-weight:800':''}"><span>${n}</span><div class="bar"><i style="width:${G.avg}%;background:${role===k?'var(--c5)':'var(--c3)'}"></i></div><span class="v">${G.avg}</span></div><p style="margin:-2px 0 6px 0;font-size:13px;color:var(--mute)">Weakest layer: ${wk} · ± ${moe(G.n)}</p>`}).join('');
+ $('gh').textContent=ok.length>=2?(()=>{const s=ok.map(([k,n])=>[J.G[k].avg,n.split(' ·')[0]]).sort((a,b)=>b[0]-a[0]);return s[0][0]-s[s.length-1][0]>moe(Math.min(...ok.map(([k])=>J.G[k].n)))?`${s[0][1]} score highest so far`:'No clear gap between generations yet'})():'Each generation appears from '+MIN+' answers';
+ // 4 feed
+ $('feed').innerHTML=J.feed.length?J.feed.map(([g,c,v])=>`<li><span>${esc(g)} · ${esc(nm(c))}</span><b>${esc(v)}</b></li>`).join(''):'<li><span>No answers yet. <a href="test/" style="color:var(--ink);font-weight:700">Be the first →</a></span><b></b></li>';
+}
+document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.k;document.querySelectorAll('.chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();panels()}));
 const fig=$('fig'),tip=$('tip');
 $('map').addEventListener('mousemove',e=>{const p=e.target.closest('path.on');if(!p){tip.hidden=true;return}
- const n=map[p.dataset.i][0],r=fig.getBoundingClientRect();const k=NF(n),me=Math.round(1.96*18/Math.sqrt(k));tip.innerHTML=`<b>${esc(nm(n))}</b><br>Average index: <b>${val(n)}</b> / 100<br>${k} responses · margin of error ±${me}${k<100?'<br>Small sample: read with care':''}`;
+ const n=map[p.dataset.i][0],r=fig.getBoundingClientRect(),d=C()[n],k=d[1];tip.innerHTML=`<b>${esc(nm(n))}</b><br>Average index: <b>${d[0]}</b> / 100<br>${k} answers · margin of error ±${moe(k)}${k<SOLID?'<br>Small sample: read with care':''}`;
  tip.hidden=false;tip.style.left=Math.min(e.clientX-r.left+14,r.width-190)+'px';tip.style.top=Math.max(e.clientY-r.top-70,0)+'px'});
 $('map').addEventListener('mouseleave',()=>tip.hidden=true);
-$('cn').textContent=CS.length;
-/* test */
-const ans={};
-const about='<div class="layer" style="background:#FBFAF6;border:1px solid var(--line)"><h3>About you</h3><p class="scale" style="margin:0 0 6px">Not scored. Used only for the anonymous map and comparisons.</p>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map(o=>`<button type="button" class="chip" data-a="${i}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
-$('qs').innerHTML='<p class="scale">Think about the last three months. Not yet · Rarely · Sometimes · Mostly · Fully true</p>'+LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${L.k}</h3>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div></div>`).join('')}</div>`).join('')+about;
-$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-function score(){
- const lv=LAYERS.map((L,li)=>{const a=L.q.map((_,qi)=>ans[li+'-'+qi]);return a.every(x=>x!=null)?Math.round(a.reduce((s,x)=>s+x*25,0)/a.length):null});
- $('mylayers').innerHTML=lv.map((v,i)=>`<div class="row"><span>${LAYERS[i].k}</span><div class="bar"><i style="width:${v??0}%;background:${LAYERS[i].bar}"></i></div><span class="v">${v??'–'}</span></div>`).join('');
- if(lv.every(v=>v!=null)){const idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.indexOf(Math.min(...lv));
-  const L=level(idx,lv);$('my').textContent=idx;$('mylvl').textContent=L;$('mylvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('mylvl').style.color='#0E1222';
-  $('myadvice').textContent='Start your next 90 days with '+LAYERS[w].k+': it is your weakest layer.';}
- else{$('my').textContent='–';$('mylvl').textContent='Answer all 20 statements';$('mylvl').style.background='#2A3048';$('mylvl').style.color='#F6F3EC';$('myadvice').textContent='';}
-}
-$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;ans[b.dataset.q]=+b.dataset.s;
- b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));score()});
-$('reset').addEventListener('click',()=>{for(const k in ans)delete ans[k];document.querySelectorAll('#qs button').forEach(x=>x.setAttribute('aria-pressed','false'));score()});
-panels();score();for(let i=0;i<6;i++)addFeed(true);
+panels();
 fetch('map.json').then(r=>r.json()).then(m=>{map=m;drawMap()}).catch(()=>{});
-
-/* Live data: real averages replace the sample once there are enough answers */
-let LIVE=false;
-const LIVE_URL='https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec',LIVE_MIN=30;
-let feedTimer=setInterval(()=>addFeed(),3500);
-fetch(LIVE_URL).then(r=>r.json()).then(j=>{
- const so=document.getElementById('sofar');if(so)so.textContent=(j&&j.total||0).toLocaleString('en-US');
- if(!j||!(j.total>=LIVE_MIN))return;
- LIVE=true;document.body.classList.remove('pre');
- clearInterval(feedTimer);
- Object.keys(D).forEach(k=>delete D[k]);Object.entries(j.D).forEach(([c,v])=>{if(v[1]>=1)D[c]=v});
- const allAvg=a=>Math.round(a.reduce((s,x)=>s+x,0)/4),A=j.G.all.layers,AA=allAvg(A);
- ['all','z','y','x','b'].forEach(k=>{const g=j.G[k];if(g&&g.n>=10&&g.layers.every(v=>v!=null))ROLE[k]=[allAvg(g.layers)-AA,g.layers];});
- total=j.total;const n=document.getElementById('n');if(n)n.textContent=total.toLocaleString('en-US');
- CS.length=0;Object.keys(D).forEach(c=>CS.push(c));const cn=document.getElementById('cn');if(cn)cn.textContent=Object.values(D).filter(v=>v[1]>=10).length;
- const f=document.getElementById('feed');if(f){f.innerHTML='';j.feed.forEach(([g,c,v])=>{const li=document.createElement('li');li.innerHTML=`<span>${esc(g)} · ${esc(nm(c))}</span><b>${esc(v)}</b>`;f.appendChild(li)})}
- if(map.length)drawMap();panels();
- const s=document.querySelector('#result:not([hidden])');if(s&&typeof showResult==='function')showResult();
-}).catch(()=>{});
-
+function load(){fetch(API).then(r=>r.json()).then(j=>{if(!j||!j.all)throw 0;J=j;drawMap();panels()}).catch(()=>{ERR=true;if(!J){$('plaque').innerHTML='<b>Live data is unavailable right now</b><span>Please try again in a few minutes.</span>';$('feed').innerHTML='<li><span>Live data is unavailable right now</span><b></b></li>'}})}
+load();setInterval(load,120000);
 }
 </script>
 </body>
