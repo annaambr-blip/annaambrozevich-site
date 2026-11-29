@@ -385,6 +385,10 @@ a.btn.lime.gumroad-button,.reframe a.btn.gumroad-button{background:var(--lime)!i
 .talks img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
 .talks figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:760px){.talks{grid-template-columns:1fr 1fr}.talks figure:first-child{grid-column:span 2}}
+.idxband{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;border:1.5px solid var(--navy);border-radius:20px;padding:26px 30px;background:var(--paper)}
+.idxband h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1}
+.idxcta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media(max-width:760px){.idxband{grid-template-columns:1fr;padding:22px 20px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -397,11 +401,11 @@ a.btn.lime.gumroad-button,.reframe a.btn.gumroad-button{background:var(--lime)!i
 
 <header class="band" id="hdr"><div class="wrap" style="position:relative">
   <a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
-  <nav class="main" aria-label="Main"><a href="/#about">About</a><a href="/multipotentials/">Multipotentials</a><a href="/stack/" class="cur" aria-current="page">Self-Learning Stack</a><a href="/#impact">Impact</a><a href="/#contact">Contact</a></nav>
+  <nav class="main" aria-label="Main"><a href="/#about">About</a><a href="/multipotentials/">Multipotentials</a><a href="/stack/" class="cur" aria-current="page">Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="/#impact">Impact</a><a href="/#contact">Contact</a></nav>
   <div class="social"><a data-goatcounter-click="header-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="header-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav class="menu" id="menu" aria-label="Mobile">
-    <a href="/#about">About</a><a href="/multipotentials/">Multipotentials</a><a href="/stack/">Self-Learning Stack</a><a href="/#impact">Impact</a><a href="/#contact">Contact</a>
+    <a href="/#about">About</a><a href="/multipotentials/">Multipotentials</a><a href="/stack/">Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="/#impact">Impact</a><a href="/#contact">Contact</a>
     <div class="msocial"><a href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   </nav>
 </div></header>
@@ -418,6 +422,17 @@ a.btn.lime.gumroad-button,.reframe a.btn.gumroad-button{background:var(--lime)!i
     <img class="pg pg1" src="../img/si-p13.jpg" alt="" loading="eager">
     <img class="pg pg2" src="../img/si-p40.jpg" alt="" loading="eager">
     <img class="coverimg" src="../img/si-cover.jpg" alt="Cover of Staying Irreplaceable, insight report No. 1 by Anna Ambrozevich">
+  </div>
+</div></section>
+
+<section class="band" id="index" style="padding-block:0 8px"><div class="wrap">
+  <div class="idxband rv">
+    <div>
+      <p class="eyebrow" style="color:var(--navy)">New · open research</p>
+      <h2 style="margin:6px 0 10px">The Irreplaceability Index</h2>
+      <p style="margin:0;max-width:60ch;font-size:17px;line-height:1.5">How irreplaceable are you in the age of AI? Rate 20 statements about how you learn and get your index across the four layers of the stack. Your anonymous answers feed the live world map and the data for the full report.</p>
+    </div>
+    <div class="idxcta"><a class="btn lime" href="/irreplaceability-index/test/" data-goatcounter-click="stack-index-take">Take the index · 5 min <span class="arr">→</span></a><a class="link" href="/irreplaceability-index/" data-goatcounter-click="stack-index-map">See the live map <span class="arr">→</span></a></div>
   </div>
 </div></section>
 
