@@ -48,6 +48,12 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.grid4 .panel{padding:22px 24px}
+.ps{margin:-4px 0 12px;font-size:14px;color:var(--mute)}
+.shares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.shares div{border-top:3px solid;padding-top:6px;font-size:13px;color:var(--mute)}
+.shares b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.02em}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .panel h3{margin:6px 0 12px;font-size:19px;letter-spacing:-.02em;line-height:1.2}
 .row{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:7px 0;font-size:14px}
@@ -85,7 +91,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .res .bar{background:#2A3048}
 .foot{margin-top:18px;font-size:14px;color:var(--mute);max-width:90ch}
 .reset{background:none;border:1.5px solid #F6F3EC;color:#F6F3EC;border-radius:99px;padding:8px 14px;font:700 14px "Inter Tight",system-ui,sans-serif;cursor:pointer;margin-top:14px}
-@media(max-width:860px){.top,.grid3,.how,.levels,.test{grid-template-columns:1fr}.res{position:static}}
+@media(max-width:860px){.grid4,.top,.grid3,.how,.levels,.test{grid-template-columns:1fr}.res{position:static}}
 @media(max-width:480px){.q{grid-template-columns:1fr}.row{grid-template-columns:96px minmax(0,1fr) 36px}}
 @media(prefers-reduced-motion:reduce){.dot,.feed li{animation:none}}
 </style>
@@ -123,10 +129,11 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <div class="legend" id="legend"></div>
 </div>
 
-<div class="grid3">
-<div class="panel"><p class="m" style="margin:0">The four layers, 0–100</p><h3 id="lh">Self-strategy is the weakest layer</h3><div id="layers"></div></div>
-<div class="panel"><p class="m" style="margin:0">Where people are</p><h3 id="dh">Most people are still building their system</h3><div class="hist" id="hist"></div><div class="axis"><span>0</span><span>40</span><span>70</span><span>100</span></div><div class="legend"><span><i class="sw" style="background:var(--peach)"></i>No system yet</span><span><i class="sw" style="background:var(--c3)"></i>In progress</span><span><i class="sw" style="background:var(--li)"></i>Working system</span></div></div>
-<div class="panel"><p class="m" style="margin:0"><span class="dot"></span>Latest results</p><h3>Anonymous, as they come in</h3><ul class="feed" id="feed"></ul></div>
+<div class="grid4">
+<div class="panel"><p class="m" style="margin:0">1 · The four layers, 0–100</p><h3 id="lh">Self-strategy is the weakest layer</h3><p class="ps">Average score for each layer of The Self-Learning Stack.</p><div id="layers"></div></div>
+<div class="panel"><p class="m" style="margin:0">2 · How mature is the self-learning system</p><h3 id="dh">Most people are still building their system</h3><p class="ps">A self-learning system is how you learn across all four layers, on purpose and regularly, instead of following the news.</p><div class="hist" id="hist"></div><div class="axis"><span>0</span><span>40</span><span>70</span><span>100</span></div><div id="shares" class="shares"></div></div>
+<div class="panel"><p class="m" style="margin:0">3 · By generation</p><h3 id="gh">Gen Z leads on tools, trails on self-strategy</h3><p class="ps">Average index by generation, and the weakest layer of each.</p><div id="gens"></div></div>
+<div class="panel"><p class="m" style="margin:0"><span class="dot"></span>4 · Latest results</p><h3>New countries appear as answers come in</h3><p class="ps">Anonymous results, live. A country joins the map from 30 answers.</p><ul class="feed" id="feed"></ul></div>
 </div>
 </div></div>
 
@@ -181,6 +188,10 @@ function panels(){
  $('avg').textContent=avg;$('lvl').textContent=level(avg,L);
  const b=[];for(let i=0;i<20;i++){const x=i*5+2.5;b.push(Math.exp(-((x-avg)**2)/(2*15**2)))}
  const mx=Math.max(...b);$('hist').innerHTML=b.map((h,i)=>{const x=i*5;return `<i style="height:${h/mx*100}%;background:${x<40?'var(--peach)':x<70?'var(--c3)':'var(--li)'}"></i>`}).join('');
+ const tot=b.reduce((a,c)=>a+c,0),sh=[0,0,0];b.forEach((h,i)=>{sh[i*5<40?0:i*5<70?1:2]+=h});const pc=sh.map(x=>Math.round(x/tot*100));
+ $('shares').innerHTML=[['No system yet','var(--peach)'],['System in progress','var(--c3)'],['Working system','var(--li)']].map(([n,c],i)=>`<div style="border-color:${c}"><b>${pc[i]}%</b>${n}</div>`).join('');
+ const G=[['z','Gen Z · 18–29'],['y','Millennials · 30–45'],['x','Gen X · 46–61'],['b','Boomers · 62+']];
+ $('gens').innerHTML=G.map(([k,n])=>{const g=ROLE[k][1],a=Math.round(g.reduce((s,x)=>s+x,0)/4),wk=LAYERS[g.indexOf(Math.min(...g))].k;return `<div class="row" style="grid-template-columns:140px minmax(0,1fr) 40px;${role===k?'font-weight:800':''}"><span>${n}</span><div class="bar"><i style="width:${a}%;background:${role===k?'var(--c5)':'var(--c3)'}"></i></div><span class="v">${a}</span></div><p style="margin:-2px 0 6px 0;font-size:13px;color:var(--mute)">Weakest layer: ${wk}</p>`}).join('');
 }
 const ROLES=['Gen Z','Millennial','Gen X','Boomer'],CS=Object.keys(D);
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
