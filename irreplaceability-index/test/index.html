@@ -153,7 +153,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .cr.me .track i{width:22px;height:22px;background:var(--ink)}
 .cr.me span,.cr.me b{font-weight:800}
 .cr b{text-align:right;font-variant-numeric:tabular-nums}
-.ndt{font-size:13px;color:#3A3D4D;background:#E8E5DD;border:1px solid #C9C5B9;border-radius:99px;padding:3px 10px;justify-self:start}
+.ndt{font-size:13px;color:#5A5E70;background:#EFECE4;border-radius:8px;padding:4px 10px;justify-self:start;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-size:12px}
 .zones span{border-radius:99px;padding:3px 10px}
 .reads a.main{background:var(--ink);color:#FCFBF8;border-color:var(--ink)}
@@ -211,6 +211,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .sbtn svg{width:18px;height:18px}
 .sharenote{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--mute)}
 @media(max-width:640px){.share{grid-template-columns:1fr}}
+@media(max-width:600px){.cr{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.cr>span:first-child{grid-column:1;grid-row:1}.cr>b{grid-column:2;grid-row:1}.cr .track,.cr .ndt{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -348,7 +349,7 @@ function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)
  $('rose').innerHTML=g;
  const lm=okG?moe(GG.n):0,df=(a,b)=>{const d=a-b;return Math.abs(d)<=lm?'<span>about the same as</span>':d>0?`<span class="up">+${d} vs</span>`:`<span class="dn">${d} vs</span>`};
  $('rleg').innerHTML=lv.map((v,i)=>`<li><i style="background:${RC[i]}"></i><span>${LAYERS[i].k}${i===w?' · <b style="font-size:13px">start here</b>':''}${okG?`<small>${df(v,gl[i])} ${gn} (${gl[i]})</small>`:''}</span><b>${v}</b></li>`).join('');
- const nd=(n)=>`<span class="ndt">Not enough data yet · ${n} of ${MIN}</span>`;
+ const nd=(n)=>`<span class="ndt">Not enough data yet · ${n}/${MIN}</span>`;
  const rows=[['You',idx,1],[gn+' average',gi,0,okG?'':nd(GG?GG.n:0),okG?GG.n:0],[(cn||'Your country')+' average',cv,0,okC?'':nd(CC?CC[1]:0),okC?CC[1]:0],['Everyone',all,0,okA?'':nd(AL?AL.n:0),okA?AL.n:0]];
  $('cmp').innerHTML=rows.map(r=>`<div class="cr${r[2]?' me':''}"><span>${esc(r[0])}</span>${r[3]?r[3]:`<div class="track"><i style="left:${r[1]}%"></i></div>`}<b>${r[1]??''}</b></div>`).join('');
  const vs=(a,b,n,who)=>{const m=moe(n),d=a-b;return Math.abs(d)<=m?`about the same as the average for ${who}`:d>0?`${d} points above the average for ${who}`:`${-d} points below the average for ${who}`};
