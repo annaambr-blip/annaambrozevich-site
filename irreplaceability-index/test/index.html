@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,800;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F9F7F1;--ink:#0E1222;--mute:#5C606C;--line:#D9D3C6;--card:#FEFDFA;--li:#D4FF3A;--nd:#E4DFD3;--c1:#E3E7FB;--c2:#C3CCFF;--c3:#A9B6FF;--c4:#6F86F5;--c5:#3F51C4;--peach:#FFB877;--pea:#FFEEDC;--lcr:#F1F6D8;--lav:#E3E7FB;--sto:#EFECE4}
+:root{--bg:#FCFBF8;--ink:#0E1222;--mute:#5C606C;--line:#D9D3C6;--card:#FFFFFF;--li:#D4FF3A;--nd:#E4DFD3;--c1:#E3E7FB;--c2:#C3CCFF;--c3:#A9B6FF;--c4:#6F86F5;--c5:#3F51C4;--peach:#FFB877;--pea:#FFEEDC;--lcr:#F1F6D8;--lav:#E3E7FB;--sto:#EFECE4}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;margin:0;overflow-x:clip}
 a{color:var(--ink)}
@@ -38,14 +38,14 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:24px}
 .btn{background:var(--li);color:#0E1222;border-radius:99px;padding:14px 24px;font:700 16px "Inter Tight",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;display:inline-block}
 .btn:hover{filter:brightness(.95)}
-.live{background:#0E1222;color:#F9F7F1;border-radius:20px;padding:22px 24px}
+.live{background:#0E1222;color:#FCFBF8;border-radius:20px;padding:22px 24px}
 .live .m{color:var(--li);margin:0}
 .numrow{display:flex;align-items:baseline;gap:8px;margin-top:12px}
 .big{font-size:clamp(64px,8vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
 .of{font-size:22px;color:#A9AEC0;font-weight:500}
 .lvl{display:inline-block;background:var(--c3);color:#0E1222;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700;margin-top:12px}
 .livetxt{margin:12px 0 0;color:#C9CDDD;font-size:15px}
-.livetxt b{color:#F9F7F1}
+.livetxt b{color:#FCFBF8}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--li);display:inline-block;margin-right:6px;animation:p 1.6s infinite}
 @keyframes p{50%{opacity:.25}}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 12px}
@@ -56,7 +56,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fig path{stroke:var(--card);stroke-width:.5}
 .fig path.on:hover{stroke:var(--ink);stroke-width:1.2;cursor:pointer}
-.tip{position:absolute;pointer-events:none;background:#0E1222;color:#F9F7F1;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;min-width:170px}
+.tip{position:absolute;pointer-events:none;background:#0E1222;color:#FCFBF8;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;min-width:170px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
@@ -104,12 +104,12 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .cap{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
 .q select{font:15px "Inter Tight",system-ui,sans-serif;padding:7px 10px;border-radius:10px;border:1.3px solid #9CA0B3;background:#fff;max-width:100%}
 @media(max-width:700px){.key ol{grid-template-columns:1fr 1fr}}
-.res{position:sticky;top:16px;background:#0E1222;color:#F9F7F1;border-radius:18px;padding:20px 22px}
+.res{position:sticky;top:16px;background:#0E1222;color:#FCFBF8;border-radius:18px;padding:20px 22px}
 .res .m{color:var(--li);margin:0}
-.res .row{color:#F9F7F1}
+.res .row{color:#FCFBF8}
 .res .bar{background:#2A3048}
 .foot{margin-top:18px;font-size:14px;color:var(--mute);max-width:90ch}
-.reset{background:none;border:1.5px solid #F9F7F1;color:#F9F7F1;border-radius:99px;padding:8px 14px;font:700 14px "Inter Tight",system-ui,sans-serif;cursor:pointer;margin-top:14px}
+.reset{background:none;border:1.5px solid #FCFBF8;color:#FCFBF8;border-radius:99px;padding:8px 14px;font:700 14px "Inter Tight",system-ui,sans-serif;cursor:pointer;margin-top:14px}
 @media(max-width:860px){.top,.grid3,.how,.levels,.test{grid-template-columns:1fr}.res{position:static}}
 @media(max-width:480px){.q{grid-template-columns:1fr}.row{grid-template-columns:96px minmax(0,1fr) 36px}}
 @media(prefers-reduced-motion:reduce){.dot,.feed li{animation:none}}
@@ -156,7 +156,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .ndt{font-size:13px;color:#3A3D4D;background:#E8E5DD;border:1px solid #C9C5B9;border-radius:99px;padding:3px 10px;justify-self:start}
 .zones{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-size:12px}
 .zones span{border-radius:99px;padding:3px 10px}
-.reads a.main{background:var(--ink);color:#F9F7F1;border-color:var(--ink)}
+.reads a.main{background:var(--ink);color:#FCFBF8;border-color:var(--ink)}
 .reads a.main span{color:#C9CDDD}
 @media(max-width:980px){.rgrid{grid-template-columns:1fr}}
 @media(max-width:480px){.rose{grid-template-columns:1fr}.rose svg{max-width:260px;margin:auto}.cr{grid-template-columns:minmax(0,96px) minmax(0,1fr) 32px}}
@@ -181,7 +181,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .again{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:30px}
 @media(max-width:860px){.rbars{grid-template-columns:1fr 1fr}.reads{grid-template-columns:1fr}.others{grid-template-columns:1fr}}
 @media(max-width:480px){.rhead{grid-template-columns:1fr;gap:8px}.submit .btn{width:100%}}
-.sh{position:sticky;top:0;z-index:30;background:#F9F7F1;border-bottom:1px solid transparent;padding-inline:max(5vw,16px)}
+.sh{position:sticky;top:0;z-index:30;background:#FCFBF8;border-bottom:1px solid transparent;padding-inline:max(5vw,16px)}
 .sh.scrolled{border-bottom-color:#D9D3C6}
 .shw{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px;position:relative}
 .sh .logo{font-weight:800;font-size:17px;line-height:.95;letter-spacing:-.03em;text-decoration:none;color:#0E1222}
@@ -196,7 +196,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .sburg[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .smenu{display:none}
 @media (max-width:1060px){.smain,.ssoc{display:none}.sburg{display:inline-flex}
- .smenu{position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:100%;background:#F9F7F1;border-bottom:1px solid #D9D3C6;padding:8px max(5vw,16px) 24px}
+ .smenu{position:absolute;left:calc(-1*max(5vw,16px));right:calc(-1*max(5vw,16px));top:100%;background:#FCFBF8;border-bottom:1px solid #D9D3C6;padding:8px max(5vw,16px) 24px}
  .smenu.open{display:block}
  .smenu>a{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #D9D3C6;font-size:20px;font-weight:700;letter-spacing:-.02em}
  .smenu>a::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;background:#6F86FF}
@@ -226,7 +226,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <div class="res">
 <p class="m" id="restag">Your index so far</p>
 <div class="numrow"><span class="big" id="my">–</span><span class="of">/ 100</span></div>
-<span class="lvl" id="mylvl" style="background:#2A3048;color:#F9F7F1">Answer all 20 statements</span>
+<span class="lvl" id="mylvl" style="background:#2A3048;color:#FCFBF8">Answer all 20 statements</span>
 <div id="mylayers" style="margin-top:14px"></div>
 <p id="myadvice" style="margin:12px 0 0;font-size:15px;color:#C9CDDD"></p>
 <button class="reset" id="reset">Start again</button>
@@ -303,7 +303,7 @@ $('map').addEventListener('mouseleave',()=>tip.hidden=true);
 $('cn').textContent=CS.length;
 /* test */
 const ans={};
-const about='<div class="layer" style="background:#FEFDFA;border:1px solid var(--line)"><h3>First, about you</h3><p class="ld">Not scored. Used only for the anonymous map and comparisons.</p><div class="q" style="grid-template-columns:1fr"><label for="country">Country where you live</label><select id="country"><option value="">Choose a country</option></select></div>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map((o,oi)=>`<button type="button" class="chip" data-a="${i}" data-o="${oi}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
+const about='<div class="layer" style="background:#FFFFFF;border:1px solid var(--line)"><h3>First, about you</h3><p class="ld">Not scored. Used only for the anonymous map and comparisons.</p><div class="q" style="grid-template-columns:1fr"><label for="country">Country where you live</label><select id="country"><option value="">Choose a country</option></select></div>'+ABOUT.map((a,i)=>`<div class="q" style="grid-template-columns:1fr"><span>${a[0]}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${a.slice(1).map((o,oi)=>`<button type="button" class="chip" data-a="${i}" data-o="${oi}" aria-pressed="false" style="min-height:32px;padding:5px 12px;font-size:13px">${o}</button>`).join('')}</div></div>`).join('')+'</div>';
 $('qs').innerHTML=about+LAYERS.map((L,li)=>`<div class="layer" style="background:${L.bg}"><h3>${li+1} · ${L.k}${L.n?` <span style="font-weight:500">· ${L.n}</span>`:''}</h3><p class="ld">${L.d}</p>${L.q.map((q,qi)=>`<div class="q"><span>${q}</span><div class="scw"><div class="sc" role="group" aria-label="${q}">${LBL.map((l,s)=>`<button type="button" title="${s+1} · ${l}" aria-label="${s+1}, ${l}" data-q="${li}-${qi}" data-s="${s}" aria-pressed="false">${s+1}</button>`).join('')}</div><div class="cap" aria-hidden="true"><span>Not true</span><span>Completely</span></div></div></div>`).join('')}</div>`).join('');
 /* Paste the web app URL from Google Apps Script here. Empty = preview, nothing is sent. */
 const API='https://script.google.com/macros/s/AKfycbzibpmrZlaBzF3ze0kH70WA-e1AJ0kuTbRaIm2ZlrtbecfVLarRL9_DYc3Hqg3ZUEJO/exec';
@@ -331,9 +331,9 @@ function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)
  const RC=['#7F8FF0','#FFA04D','#B5DC12','#6E7489'],R=v=>22+118*Math.sqrt(v/100),C=160;
  const arc=(r,a0,a1)=>{const p=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${C},${C} L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} Z`};
  let g=[25,50,75,100].map(t=>`<circle cx="${C}" cy="${C}" r="${R(t)}" fill="none" stroke="#DDD8CC" stroke-width="1"/>`).join('');
- lv.forEach((v,i)=>{const a0=-Math.PI/2+i*Math.PI/2,a1=a0+Math.PI/2;g+=`<path d="${arc(R(v),a0,a1)}" fill="${RC[i]}" stroke="#FEFDFA" stroke-width="1.5" stroke-linejoin="round"/>`;
+ lv.forEach((v,i)=>{const a0=-Math.PI/2+i*Math.PI/2,a1=a0+Math.PI/2;g+=`<path d="${arc(R(v),a0,a1)}" fill="${RC[i]}" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>`;
   const r=R(gl[i]),q=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=q(a0),[x1,y1]=q(a1);if(okG)g+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke="#0E1222" stroke-width="2" stroke-dasharray="4 4"/>`});
- g+=`<circle cx="${C}" cy="${C}" r="20" fill="#0E1222"/><text x="${C}" y="${C+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#F9F7F1" font-family="Inter Tight,system-ui,sans-serif">${idx}</text>`;
+ g+=`<circle cx="${C}" cy="${C}" r="20" fill="#0E1222"/><text x="${C}" y="${C+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#FCFBF8" font-family="Inter Tight,system-ui,sans-serif">${idx}</text>`;
  $('rose').innerHTML=g;
  const lm=okG?moe(GG.n):0,df=(a,b)=>{const d=a-b;return Math.abs(d)<=lm?'<span>about the same as</span>':d>0?`<span class="up">+${d} vs</span>`:`<span class="dn">${d} vs</span>`};
  $('rleg').innerHTML=lv.map((v,i)=>`<li><i style="background:${RC[i]}"></i><span>${LAYERS[i].k}${i===w?' · <b style="font-size:13px">start here</b>':''}${okG?`<small>${df(v,gl[i])} ${gn} (${gl[i]})</small>`:''}</span><b>${v}</b></li>`).join('');
@@ -370,7 +370,7 @@ function score(){
  if(lv.every(v=>v!=null)){const idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.lastIndexOf(Math.min(...lv));
   const L=level(idx,lv);$('my').textContent=idx;$('mylvl').textContent=L;$('mylvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('mylvl').style.color='#0E1222';
   $('myadvice').textContent='Start your next 90 days with '+LAYERS[w].k+': it is your weakest layer.';}
- else{$('my').textContent='–';$('mylvl').textContent='Answer all 20 statements';$('mylvl').style.background='#2A3048';$('mylvl').style.color='#F9F7F1';$('myadvice').textContent='';}
+ else{$('my').textContent='–';$('mylvl').textContent='Answer all 20 statements';$('mylvl').style.background='#2A3048';$('mylvl').style.color='#FCFBF8';$('myadvice').textContent='';}
 }
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||locked)return;ans[b.dataset.q]=+b.dataset.s;
  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));score();prog()});
