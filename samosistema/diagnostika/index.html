@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,800;1,500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0E1222;--bg:#F6F3EC;--bg2:#FBFAF6;--blue:#3F51C4;--lav:#A9B6FF;--org:#FFB877;--lime:#D4FF3A;--grey:#5C606C;--line:#D9D3C6}
+:root{--ink:#0E1222;--bg:#F9F7F1;--bg2:#FEFDFA;--blue:#3F51C4;--lav:#A9B6FF;--org:#FFB877;--lime:#D4FF3A;--grey:#5C606C;--line:#D9D3C6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif}
 a{color:var(--ink)}a:hover{color:var(--blue)}
@@ -26,14 +26,14 @@ header{display:flex;justify-content:space-between;align-items:center;padding:28p
 .burger[aria-expanded="true"] span{background:transparent}
 .burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
 .burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
-@media (max-width:760px){.navlinks{display:none}.burger{display:flex}.navlinks.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#F6F3EC;border-top:1px solid #D9D3C6;border-bottom:1px solid #D9D3C6;padding:6px 0 14px;z-index:20}.navlinks.open a{padding:14px 0;font-size:18px;border-bottom:1px solid #E6E1D6}}
+@media (max-width:760px){.navlinks{display:none}.burger{display:flex}.navlinks.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#F9F7F1;border-top:1px solid #D9D3C6;border-bottom:1px solid #D9D3C6;padding:6px 0 14px;z-index:20}.navlinks.open a{padding:14px 0;font-size:18px;border-bottom:1px solid #E6E1D6}}
 .logo{margin:0;font-weight:800;font-size:18px;line-height:.95;letter-spacing:-.02em;text-decoration:none}
 .back{font-size:15px;text-decoration:none}
 h1{margin:14px 0 0;font-size:clamp(40px,6.4vw,84px);font-weight:800;letter-spacing:-.05em;line-height:.98}
 h2{margin:12px 0 0;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1.04}
 .lead{margin:20px 0 0;font-size:clamp(19px,2vw,23px);font-weight:500;line-height:1.42;color:#3E414C;max-width:42ch}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--ink);border:0;border-radius:999px;padding:16px 28px;font:700 17px 'Inter Tight',sans-serif;text-decoration:none;cursor:pointer;min-height:48px}
-.btn.dark{background:var(--ink);color:#F6F3EC}
+.btn.dark{background:var(--ink);color:#F9F7F1}
 .btn.ghost{background:transparent;border:1.5px solid var(--ink)}
 .btn:focus-visible,.sc button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .hero{padding:40px 0 88px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
@@ -63,7 +63,7 @@ h2{margin:12px 0 0;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing
 .sc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
 .sc button{height:64px;border-radius:14px;border:1.5px solid var(--ink);background:rgba(255,255,255,.75);font:800 22px 'Inter Tight',sans-serif;color:var(--ink);cursor:pointer;transition:transform .12s,background .15s}
 .sc button:hover{transform:translateY(-2px);background:#fff}
-.sc button.on{background:var(--ink);color:#F6F3EC}
+.sc button.on{background:var(--ink);color:#F9F7F1}
 .scl{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:#3E414C}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
 .linkbtn{background:none;border:0;font:600 16px 'Inter Tight',sans-serif;color:var(--ink);cursor:pointer;padding:8px 0;text-decoration:underline}
@@ -78,7 +78,7 @@ h2{margin:12px 0 0;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing
 .bar .lv{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
 .bar .pt{font-weight:800;font-size:22px;white-space:nowrap}
 .bar.weak{box-shadow:0 0 0 2.5px var(--ink)}
-.weakbox{margin-top:44px;background:var(--ink);color:#F6F3EC;border-radius:22px;padding:clamp(28px,4vw,48px)}
+.weakbox{margin-top:44px;background:var(--ink);color:#F9F7F1;border-radius:22px;padding:clamp(28px,4vw,48px)}
 .weakbox h3{margin:12px 0 0;font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
 .weakbox p.t{margin:14px 0 0;font-size:19px;line-height:1.55;color:#C9CDDD;max-width:56ch}
 .acts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;counter-reset:a}
