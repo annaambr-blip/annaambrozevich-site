@@ -80,6 +80,7 @@ h2{margin:12px 0 0;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing
 .bar.weak{box-shadow:0 0 0 2.5px var(--ink)}
 .weakbox{margin-top:44px;background:var(--ink);color:#FCFBF8;border-radius:22px;padding:clamp(28px,4vw,48px)}
 .weakbox h3{margin:12px 0 0;font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.wlink{display:inline-block;margin-top:22px;color:var(--lime);font-weight:700;font-size:17px;text-decoration:none}
 .weakbox p.t{margin:14px 0 0;font-size:19px;line-height:1.55;color:#C9CDDD;max-width:56ch}
 .acts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;counter-reset:a}
 .acts li{counter-increment:a;display:flex;gap:14px;align-items:flex-start;background:#1E2440;border-radius:14px;padding:16px 18px;font-size:17px;line-height:1.5}
@@ -161,6 +162,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}
 <h3 id="wtitle"></h3>
 <p class="t" id="wtext"></p>
 <ol class="acts" id="wacts"></ol>
+<a id="wlink" class="wlink" href="/samosistema/#program"></a>
 </div>
 
 <p class="mono" style="margin-top:44px">Остальные слои</p>
@@ -253,6 +255,7 @@ function result(){
  });
  $('wtitle').textContent=L[weak].n;
  $('wtext').textContent=L[weak].w;
+ var WK={base:[2,'Фундамент'],tools:[3,'Инструменты'],meta:[4,'Метанавыки'],strat:[5,'Личная стратегия']}[weak];$('wlink').href='/samosistema/#w'+WK[0];$('wlink').textContent='Этот слой подробно разбираем на неделе '+WK[0]+' программы →';
  $('wacts').innerHTML=L[weak].a.map(function(x){return '<li>'+x+'</li>'}).join('');
  $('others').innerHTML=ORDER.filter(function(k){return k!==weak}).map(function(k){
   return '<div style="background:'+L[k].bg+'"><b>'+L[k].n+' · '+sum[k]+'/15</b><p>'+L[k].s+'. Уровень: '+level(sum[k])+'.</p></div>'}).join('');
