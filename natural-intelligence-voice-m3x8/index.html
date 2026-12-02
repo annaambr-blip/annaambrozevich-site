@@ -105,19 +105,6 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
  .fit,.faq,.tcs{grid-template-columns:1fr}
 }
 
-.tst{background:#0E1222;color:#FCFBF8;border-radius:22px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
-.tk{margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#D4FF3A}
-.tst h2{margin:14px 0 0;font-size:clamp(30px,3.8vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1.04}
-.tt{margin:16px 0 0;font-size:18px;line-height:1.55;color:#C9CDDD;max-width:46ch}
-.tb{display:inline-flex;margin-top:26px;background:#D4FF3A;color:#0E1222;border-radius:999px;padding:16px 28px;font-weight:700;font-size:17px;text-decoration:none}
-.tm2{margin:12px 0 0;font-size:14px;color:#9AA0B4}
-.tpv{background:#FFFFFF;color:#0E1222;border-radius:18px;padding:26px}
-.tpk{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C606C}
-.tsc{display:flex;align-items:baseline;gap:10px;margin-top:10px}.tsc span{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;background:#D4FF3A;padding:0 8px;border-radius:10px}.tsc em{font-style:normal;font-size:20px;font-weight:700;color:#5C606C}
-.tpv .pb{position:relative;margin-top:10px;border-radius:10px;overflow:hidden;background:#F3F1EC;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-size:14px;font-weight:700}
-.tpv .pb .pf{position:absolute;inset:0 auto 0 0}.tpv .pb span,.tpv .pb b{position:relative}.tpv .pb.weakp{box-shadow:0 0 0 2px #0E1222}
-.tpv .tsc+.pb{margin-top:20px}
-@media (max-width:820px){.tst{grid-template-columns:1fr}}
 #toc{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(252,251,248,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #E6E1D6;transform:translateY(-100%);transition:transform .25s}
 #toc.on{transform:none}
 #toc .tb2{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;background:none;border:0;width:100%;font:inherit;color:#0E1222;text-align:left}
@@ -275,27 +262,7 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <div class="layer" style="width: 94%; background: #0E1222; color: #FCFBF8; border-radius: 12px; padding: 14px 20px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #D4FF3A;">Фундамент</p><p style="margin: 4px 0 0; font-size: 22px; font-weight: 800;">Здоровье мозга</p><p style="margin: 2px 0 0; font-size: 14px; color: #C9CDDD;">Сон · движение · стресс · фокус</p></div>
 <div class="layer" style="width: 94%; border: 2px solid #0E1222; border-radius: 12px; padding: 14px 20px; box-sizing: border-box;"><p style="margin: 0; font-size: 22px; font-weight: 800;">= Капитал мозга</p><p style="margin: 2px 0 0; font-size: 14px;">Актив, который ИИ усиливает, но не заменяет</p></div>
 </div>
-</div>
-
-<!-- TEST -->
-<div id="test" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px;">
-<div class="tst">
-<div>
-<p class="tk">Бесплатно · 3 минуты · 12 вопросов</p>
-<h2>Насколько вы незаменимы в&nbsp;эру&nbsp;ИИ?</h2>
-<p class="tt">Пройдите тест «Индекс незаменимости» по четырём слоям системы. Вы получите свой индекс от 0 до 100 и увидите, какой из слоёв сейчас слабее всего: с него и стоит начать.</p>
-<a href="/samosistema/diagnostika/" class="tb">Пройти тест →</a>
-<p class="tm2">Без регистрации и без почты</p>
-</div>
-<div class="tpv" aria-hidden="true">
-<p class="tpk">Пример результата</p>
-<div class="tsc"><span>67</span><em>из 100</em></div>
-<div class="pb"><div class="pf" style="width:73%;background:#A9B6FF"></div><span>Инструменты</span><b>11</b></div>
-<div class="pb weakp"><div class="pf" style="width:40%;background:#FFB877"></div><span>Метанавыки · слабый слой</span><b>6</b></div>
-<div class="pb"><div class="pf" style="width:93%;background:#D4FF3A"></div><span>Личная стратегия</span><b>14</b></div>
-<div class="pb"><div class="pf" style="width:60%;background:#A4AAC0"></div><span>Фундамент: здоровье мозга</span><b>9</b></div>
-</div>
-</div>
+<p style="margin: 36px 0 0; font-size: 17px; color: #3E414C;">Какой слой у вас слабее всего? <a href="/samosistema/diagnostika/" style="color: #3F51C4; font-weight: 700; text-decoration: none; white-space: nowrap;">Пройти тест за 3 минуты →</a></p>
 </div>
 
 <!-- HOW -->
@@ -359,7 +326,7 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Три формата участия</h2>
 <div class="tcs">
-<div class="tc" style="background: #EDEBE5; "><h3 style="margin-top:0">Диагностика и исследование</h3><p class="tp">0 ₽</p><ul><li>Диагностика «Индекс незаменимости»</li><li><a class="tl" href="/staying-irreplaceable/">Исследование «Оставаться незаменимым»</a> (пока на английском)</li><li>Анонсы в канале Human OS</li></ul><p class="tn"><a href="/samosistema/diagnostika/" style="font-weight:700">Пройти диагностику →</a></p></div>
+<div class="tc" style="background: #EDEBE5; "><h3 style="margin-top:0">Тест и исследование</h3><p class="tp">0 ₽</p><ul><li><b>Тест «Индекс незаменимости»:</b> 3 минуты, ваш индекс и слой, который стоит подтянуть</li><li><a class="tl" href="/staying-irreplaceable/">Исследование «Оставаться незаменимым»</a> (пока на английском)</li><li>Анонсы в канале Human OS</li></ul><p class="tn">Без регистрации</p><a href="/samosistema/diagnostika/" class="tsel">Пройти тест →</a></div>
 <div class="tc" style="background: #E3E7FB; box-shadow: inset 0 0 0 1.5px #0E1222;"><h3 style="margin-top:0">Самостоятельно</h3><p class="tp">17 000 ₽</p><ul><li>18 видео по 7–10 минут</li><li>Материалы для практики</li><li>Доступ к материалам навсегда</li><li>Индекс до и после программы</li><li>Одна общая живая встреча потока</li></ul><p class="tres"><b>Результат:</b> своя стратегия, план на 90 дней и рост индекса</p><p class="tn">В своём темпе</p><a href="#join" class="tsel" data-f="Самостоятельно">Выбрать →</a></div>
 <div class="tc" style="background: #FFEEDC; "><h3 style="margin-top:0">С группой</h3><p class="tp">30 000 ₽</p><ul><li><b>Всё из «Самостоятельно»</b></li><li>Группа до 20 человек</li><li>Три живые встречи: старт, середина, финал</li><li>Мой личный разбор двух ваших работ</li></ul><p class="tres"><b>Зачем группа:</b> ритм, обратная связь и круг практиков рядом</p><p class="tn">20 мест в первом потоке</p><a href="#join" class="tsel" data-f="С группой">Выбрать →</a></div>
 </div>
@@ -531,7 +498,7 @@ window.addEventListener('scroll',u,{passive:true});u();
 </script>
 <script>
 (function(){
-var S=[['origin','От автора'],['change','Что изменится'],['why','Почему сейчас'],['system','Система'],['test','Тест'],['how','Как устроена программа'],['program','Программа на 6 недель'],['out','С чем вы уйдёте'],['fit','Для кого'],['live','История программы'],['format','Форматы и цены'],['teacher','Авторы'],['faq','Вопросы'],['join','Предзапись']].filter(function(x){return document.getElementById(x[0])});
+var S=[['origin','От автора'],['change','Что изменится'],['why','Почему сейчас'],['system','Система'],['how','Как устроена программа'],['program','Программа на 6 недель'],['out','С чем вы уйдёте'],['fit','Для кого'],['live','История программы'],['format','Форматы и цены'],['teacher','Авторы'],['faq','Вопросы'],['join','Предзапись']].filter(function(x){return document.getElementById(x[0])});
 var t=document.getElementById('toc'),ol=t.querySelector('ol'),cur=t.querySelector('.tc2'),bar=t.querySelector('.tbar'),btn=t.querySelector('.tb2');
 ol.innerHTML=S.map(function(x,i){return '<li><a href="#'+x[0]+'"><span>'+(i<9?'0':'')+(i+1)+'</span>'+x[1]+'</a></li>'}).join('');
 var links=ol.querySelectorAll('a');
