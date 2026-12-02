@@ -78,6 +78,14 @@ h2{margin:12px 0 0;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing
 .bar .lv{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
 .bar .pt{font-weight:800;font-size:22px;white-space:nowrap}
 .bar.weak{box-shadow:0 0 0 2.5px var(--ink)}
+.rsc{margin:10px 0 0;display:flex;align-items:baseline;gap:12px}.rsc span{font-size:clamp(72px,11vw,120px);font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--lime);padding:0 .1em;border-radius:14px}.rsc em{font-style:normal;font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--grey)}
+.rband{margin:18px 0 0;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em}
+.rl{margin-top:8px!important;max-width:52ch}
+.bar .ds{font-size:14px;line-height:1.4;color:#3E414C;margin-top:4px}
+.weakbox .wd{margin:6px 0 0;font-size:16px;color:#9AA0B4}
+.wn{margin:28px 0 0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.w1{margin:10px 0 0;background:#1E2440;border-radius:14px;padding:18px 20px;font-size:18px;line-height:1.5;font-weight:600}
+.wm{margin-top:14px}.wm summary{cursor:pointer;font-size:15px;color:#C9CDDD}.wm ol{margin:10px 0 0;padding-left:20px;font-size:16px;line-height:1.5;color:#C9CDDD}.wm li{margin:6px 0}
 .weakbox{margin-top:44px;background:var(--ink);color:#FCFBF8;border-radius:22px;padding:clamp(28px,4vw,48px)}
 .weakbox h3{margin:12px 0 0;font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
 .wlink{display:inline-block;margin-top:22px;color:var(--lime);font-weight:700;font-size:17px;text-decoration:none}
@@ -127,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}
 <p class="mono" style="font-size:11px">Пример результата</p>
 <div style="display:flex;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--lime);padding:0 8px;border-radius:10px">67</span><span style="font-size:22px;font-weight:700;color:var(--grey)">из 100</span></div>
 <div class="pb"><div class="pf" style="width:73%;background:var(--lav)"></div><span>Инструменты</span><b>11</b></div>
-<div class="pb weakp"><div class="pf" style="width:40%;background:var(--org)"></div><span>Метанавыки · начать отсюда</span><b>6</b></div>
+<div class="pb weakp"><div class="pf" style="width:40%;background:var(--org)"></div><span>Метанавыки · зона роста</span><b>6</b></div>
 <div class="pb"><div class="pf" style="width:93%;background:var(--lime)"></div><span>Личная стратегия</span><b>14</b></div>
 <div class="pb"><div class="pf" style="width:60%;background:#A4AAC0"></div><span>Фундамент: здоровье мозга</span><b>9</b></div>
 </div>
@@ -152,31 +160,33 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}
 <!-- RESULT -->
 <section id="result" class="res">
 <p class="mono">Ваш результат</p>
-<h2 id="rtitle"></h2>
-<p class="lead" id="rlead" style="max-width:52ch"></p>
+<h2 class="rsc"><span id="ridx"></span><em>из 100</em></h2>
+<p class="rband" id="rband"></p>
+<p class="lead rl" id="rlead"></p>
 <p class="prev" id="prevres"></p>
+
+<p class="mono" style="margin-top:40px">Ваши четыре слоя</p>
 <div class="bars" id="bars"></div>
 
 <div class="weakbox">
-<p class="mono" style="color:var(--lime)">С чего начать</p>
+<p class="mono" style="color:var(--lime)">Ваша зона роста</p>
 <h3 id="wtitle"></h3>
+<p class="wd" id="wdesc"></p>
 <p class="t" id="wtext"></p>
-<ol class="acts" id="wacts"></ol>
+<p class="wn">Один шаг на эту неделю</p>
+<p class="w1" id="w1"></p>
+<details class="wm"><summary>Ещё два шага</summary><ol id="wacts"></ol></details>
 <a id="wlink" class="wlink" href="/samosistema/#program"></a>
 </div>
 
-<p class="mono" style="margin-top:44px">Остальные слои</p>
-<div class="others" id="others"></div>
-
 <div class="cta">
 <div>
-<h2 style="font-size:clamp(28px,3.4vw,40px)">Шесть недель, чтобы собрать все слои в систему</h2>
-<p style="margin:14px 0 0;font-size:18px;line-height:1.55;color:#3E414C">В «Самосистеме» за шесть недель вы проходите все слои: короткие видео, практика и понятный результат каждой недели. В конце пройдите диагностику снова и сравните.</p>
+<h2 style="font-size:clamp(28px,3.4vw,40px)">Хотите проработать все четыре слоя?</h2>
+<p style="margin:14px 0 0;font-size:18px;line-height:1.55;color:#3E414C">В программе «Самосистема» каждому слою посвящена отдельная неделя. В конце вы снова проходите тест и видите, как изменился индекс.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
 <a class="btn" href="/samosistema/#join">Оставить предзапись →</a>
-<a href="/samosistema/#program" style="font-weight:700;color:var(--blue);text-decoration:none">Посмотреть программу →</a>
-<button class="btn ghost" id="again">Пройти заново</button>
+<button class="btn ghost" id="again">Пройти тест заново</button>
 </div>
 </div>
 </section>
@@ -189,19 +199,23 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px}
 <script>
 var L={
  tools:{n:'Инструменты',c:'#A9B6FF',bg:'#E3E7FB',
-  w:'Вы либо не успеваете за новинками, либо тонете в них. Инструменты: самый быстрый и самый заменимый слой, и гнаться за каждым бессмысленно. Нужен фильтр и ритм.',
-  a:['Выберите одну экосистему и проведите учебный спринт: неделя, один инструмент, один реальный результат для работы.','Составьте список из 5–10 практиков, которым доверяете фильтровать новинки. Отпишитесь от трёх источников шума.','Правило трёх упоминаний: беритесь за инструмент, когда о нём заговорили трижды в вашем окружении.'],
+  d:'Как вы осваиваете ИИ и новые сервисы',
+  w:'Новые инструменты сейчас скорее отвлекают, чем помогают. Не нужно успевать за всем: достаточно глубоко освоить 2–3 и спокойно фильтровать остальное.',
+  a:['Выберите один ИИ-инструмент и неделю решайте с ним одну реальную рабочую задачу.','Составьте список из 5–10 практиков, которым доверяете фильтровать новинки. Отпишитесь от трёх источников шума.','Беритесь за новый инструмент, только когда о нём трижды заговорили люди, которым вы доверяете.'],
   s:'Фильтр новинок и учебные спринты'},
  meta:{n:'Метанавыки',c:'#FFB877',bg:'#FFEEDC',
-  w:'Вы много потребляете, но мало создаёте. Подкасты, статьи, сохранёнки, а к пятнице ничего не изменилось. Знание становится вашим, когда вы его отдали.',
-  a:['После каждой книги, курса или длинной статьи пишите заметку своими словами в пять предложений.','Раз в неделю отдайте одну идею наружу: пост, разбор для коллег, короткое выступление.','Одну вещь в месяц изучайте целиком, а не по конспектам и пересказам.'],
+  d:'Как вы учитесь и превращаете знания в результат',
+  w:'Вы много узнаёте, но мало применяете. Подкасты и статьи копятся, а через неделю ничего не меняется. Знание становится вашим, когда вы что-то с ним сделали.',
+  a:['После каждой книги, курса или длинной статьи пишите заметку своими словами в пять предложений.','Раз в неделю делитесь одной идеей: пост, разбор для коллег или короткое выступление.','Одну вещь в месяц изучайте целиком, а не по конспектам и пересказам.'],
   s:'Получить → Осмыслить → Создать'},
  strat:{n:'Личная стратегия',c:'#D4FF3A',bg:'#F1F6D8',
-  w:'Вы учитесь быстро, но не всегда в свою сторону. Это самый глубокий и самый пропускаемый слой: без него любое обучение превращается в бег на месте.',
+  d:'Куда вы развиваетесь и в чём ваша ценность',
+  w:'Вы учитесь быстро, но не всегда в свою сторону. Без ясного направления любое обучение превращается в бег на месте.',
   a:['Сформулируйте цель одной строкой: «Я помогаю [кому] [делать что], чтобы [что изменилось]».','Выпишите три свои сильные стороны и спросите двух людей, согласны ли они.','Разделите задачи на две колонки: что вы делегируете ИИ и что всегда проверяете лично.'],
   s:'Экспертиза, самопознание, ИИ-грамотность'},
  base:{n:'Фундамент',c:'#0E1222',bg:'#E4E5EC',
-  w:'Начните с него. Остальные слои на уставшем мозге всё равно не заработают. Капитал мозга держится на сне, движении, восстановлении и фокусе.',
+  d:'Сон, движение, восстановление и фокус',
+  w:'На уставшем мозге остальные слои не работают. Это база, с которой начинается всё остальное.',
   a:['Выберите одну привычку фундамента (сон, движение, восстановление или фокус) и держите её 30 дней.','Поставьте в календарь два блока по 90 минут в неделю без уведомлений и переключений.','Каждый день хотя бы 20 минут движения. Прогулка тоже считается.'],
   s:'Сон, движение, восстановление, фокус'}
 };
@@ -243,22 +257,22 @@ function result(){
  pri.forEach(function(k){if(sum[k]<sum[weak])weak=k});
  var total=ORDER.reduce(function(a,k){return a+sum[k]},0);
  var idx=Math.round(total/60*100);var band=idx<40?'под угрозой':idx<70?'строите систему':'остаётесь незаменимыми';
- $('rtitle').innerHTML='Ваш индекс незаменимости: <span style="background:#D4FF3A;padding:0 .15em;border-radius:.12em">'+idx+'</span> из 100';
- $('rlead').textContent='Ваш уровень: '+band+'. Слабее всего у вас '+L[weak].n.toLowerCase()+'. Именно этот слой сейчас делает вас заменимее. С него и стоит начать: ближайшие 90 дней посвятите ему, остальное подождёт.';
+ var B=idx<40?['Обучение без системы','Сейчас всё держится на случайных курсах и силе воли. Хорошая новость: систему можно собрать за несколько недель.']:idx<70?['Вы строите систему','Основа уже есть, но один слой тянет вниз весь результат.']:['Вы остаётесь незаменимыми','Система у вас уже есть. Дальше важно держать ритм и усиливать слабое место.'];
+ $('ridx').textContent=idx;$('rband').textContent=B[0];$('rlead').textContent=B[1];
  var bars=$('bars');bars.innerHTML='';
  ORDER.forEach(function(k){
   var d=document.createElement('div');d.className='bar'+(k===weak?' weak':'');
   var dark=k==='base';
-  d.innerHTML='<div class="fill" style="background:'+(dark?'#A4AAC0':L[k].c)+'"></div><div class="in"><div><div class="nm">'+L[k].n+'</div><div class="lv">'+level(sum[k])+(k===weak?' · начать отсюда':'')+'</div></div><div class="pt">'+sum[k]+' / 15</div></div>';
+  d.innerHTML='<div class="fill" style="background:'+(dark?'#A4AAC0':L[k].c)+'"></div><div class="in"><div><div class="nm">'+L[k].n+'</div><div class="ds">'+L[k].d+'</div><div class="lv">'+(k===weak?'зона роста':level(sum[k]))+'</div></div><div class="pt">'+sum[k]+' / 15</div></div>';
   bars.appendChild(d);
   setTimeout(function(){d.querySelector('.fill').style.width=(sum[k]/15*100)+'%'},120);
  });
  $('wtitle').textContent=L[weak].n;
+ $('wdesc').textContent=L[weak].d;
  $('wtext').textContent=L[weak].w;
- var WK={base:[2,'Фундамент'],tools:[3,'Инструменты'],meta:[4,'Метанавыки'],strat:[5,'Личная стратегия']}[weak];$('wlink').href='/samosistema/#w'+WK[0];$('wlink').textContent='Этот слой подробно разбираем на неделе '+WK[0]+' программы →';
- $('wacts').innerHTML=L[weak].a.map(function(x){return '<li>'+x+'</li>'}).join('');
- $('others').innerHTML=ORDER.filter(function(k){return k!==weak}).map(function(k){
-  return '<div style="background:'+L[k].bg+'"><b>'+L[k].n+' · '+sum[k]+'/15</b><p>'+L[k].s+'. Уровень: '+level(sum[k])+'.</p></div>'}).join('');
+ $('w1').textContent=L[weak].a[0];
+ $('wacts').innerHTML=L[weak].a.slice(1).map(function(x){return '<li>'+x+'</li>'}).join('');
+ var WK={base:2,tools:3,meta:4,strat:5}[weak];$('wlink').href='/samosistema/#w'+WK;$('wlink').textContent='Подробно этот слой разбираем на неделе '+WK+' программы →';
  // compare with previous attempt (per-browser, best effort)
  $('prevres').textContent='';
  try{
