@@ -123,8 +123,8 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 .hw h3{margin:12px 0 0;font-size:21px;font-weight:800;letter-spacing:-.02em}
 .hw p:not(.hwn){margin:10px 0 0;font-size:16px;line-height:1.5;color:#3E414C}
 .ou{margin:32px 0 0;padding:0;list-style:none;counter-reset:o;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:1.5px solid #0E1222}
-.ou li{counter-increment:o;position:relative;padding:20px 0 20px 52px;border-bottom:1px solid #D9D3C6;font-size:17px;line-height:1.5;color:#3E414C}
-.ou li::before{content:counter(o,decimal-leading-zero);position:absolute;left:0;top:22px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#3F51C4}
+.ou li{counter-increment:o;position:relative;padding:20px 0 20px 28px;border-bottom:1px solid #D9D3C6;font-size:17px;line-height:1.5;color:#3E414C}
+.ou li::before{content:'';position:absolute;left:0;top:29px;width:10px;height:10px;border-radius:50%;background:#D4FF3A;box-shadow:0 0 0 1.5px #0E1222}
 .ou b{color:#0E1222}
 @media (max-width:900px){.hw{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.hw,.ou{grid-template-columns:1fr}}
@@ -203,7 +203,7 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <div class="herogrid" style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; align-items: end; margin-top: 28px;">
 <p style="margin: 0; font-size: clamp(20px, 2.1vw, 25px); font-weight: 500; line-height: 1.38; color: #3E414C; max-width: 40ch;">Когда ИИ доступен всем, выигрывает тот, кто постоянно эволюционирует. Экономика знаний уступает место экономике мозга.</p>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; border-left: 1.5px solid #D9D3C6; padding-left: 32px;">
-<a href="#join" style="display: inline-flex; align-items: center; gap: 8px; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 16px 28px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px; box-sizing: border-box;">Предзапись →</a>
+<a href="#join" style="display: inline-flex; align-items: center; gap: 8px; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 16px 28px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px; box-sizing: border-box;">Предзапись</a>
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Старт первого потока: I квартал 2027</p>
 </div>
 </div>
@@ -229,7 +229,6 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 
 <!-- CHANGE -->
 <div id="change" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Что изменится</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Было → станет</h2>
 <div class="pr"><div class="prr"><p class="prp">Тревога «я отстаю» и бесконечный круг курсов</p><span class="pra">→</span><p class="prs">Готовая система: вы не догоняете, а идёте своим путём</p></div><div class="prr"><p class="prp">Гонитесь за каждым новым ИИ-инструментом</p><span class="pra">→</span><p class="prs">Понятный подход: спринты, круг практиков и фильтр против хайпа</p></div><div class="prr"><p class="prp">Слушаете подкасты и сохраняете посты, а к пятнице ничего не изменилось</p><span class="pra">→</span><p class="prs">Метанавыки: цикл «Получить → Осмыслить → Создать»</p></div><div class="prr"><p class="prp">Учитесь быстро, но не всегда туда</p><span class="pra">→</span><p class="prs">Своя стратегия: куда идти и в чём вы незаменимы</p></div><div class="prr"><p class="prp">Учёба за счёт сна и отдыха</p><span class="pra">→</span><p class="prs">Капитал мозга: сон, движение, снятие стресса и фокус</p></div></div>
 </div>
@@ -237,7 +236,6 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <!-- DATA -->
 <div id="why" style="background: #FFFFFF;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Почему сейчас</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Что говорят данные</h2>
 <div class="nums">
 <div><p class="nb">39%</p><p class="nt">ключевых навыков работников изменится к 2030 году</p><p class="ns">WEF, Future of Jobs 2025</p></div>
@@ -262,50 +260,46 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <div class="layer" style="width: 94%; background: #0E1222; color: #FCFBF8; border-radius: 12px; padding: 14px 20px; box-sizing: border-box;"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #D4FF3A;">Фундамент</p><p style="margin: 4px 0 0; font-size: 22px; font-weight: 800;">Здоровье мозга</p><p style="margin: 2px 0 0; font-size: 14px; color: #C9CDDD;">Сон · движение · стресс · фокус</p></div>
 <div class="layer" style="width: 94%; border: 2px solid #0E1222; border-radius: 12px; padding: 14px 20px; box-sizing: border-box;"><p style="margin: 0; font-size: 22px; font-weight: 800;">= Капитал мозга</p><p style="margin: 2px 0 0; font-size: 14px;">Актив, который ИИ усиливает, но не заменяет</p></div>
 </div>
-<p style="margin: 36px 0 0; font-size: 17px; color: #3E414C;">Какой слой у вас слабее всего? <a href="/samosistema/diagnostika/" style="color: #3F51C4; font-weight: 700; text-decoration: none; white-space: nowrap;">Пройти тест за 3 минуты →</a></p>
+<p style="margin: 36px 0 0; font-size: 17px; color: #3E414C;">Какой слой у вас слабее всего? <a href="/samosistema/diagnostika/" style="color: #3F51C4; font-weight: 700; text-decoration: none; white-space: nowrap;">Пройти тест за 3 минуты</a></p>
 </div>
 
 <!-- HOW -->
 <div id="how" style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 96px;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Формат</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Как устроена программа</h2>
-<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 60ch;">Вы работаете со своими задачами, а не с учебными примерами. Каждая неделя заканчивается тем, что остаётся у вас на руках.</p>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 60ch;">Вы работаете со своими задачами, и каждую неделю у вас появляется конкретный результат.</p>
 <div class="hw">
-<div><p class="hwn">01</p><h3>Короткие видео</h3><p>3 видео по 7–10 минут в неделю. Смотрите, когда удобно.</p></div>
-<div><p class="hwn">02</p><h3>Практика на ваших задачах</h3><p>Одно задание в неделю на вашей работе или учёбе. Результат сразу применим.</p></div>
-<div><p class="hwn">03</p><h3>Материалы и прогресс</h3><p>Видео, материалы для практики и ваш индекс до и после. Доступ остаётся навсегда.</p></div>
-<div><p class="hwn">04</p><h3>Живые встречи</h3><p>Общая встреча потока. В группе ещё три встречи и разбор двух ваших работ.</p></div>
+<div><h3>Короткие видео</h3><p>3 видео по 7–10 минут в неделю. Смотрите, когда удобно.</p></div>
+<div><h3>Практика на ваших задачах</h3><p>Одно задание в неделю на вашей работе или учёбе.</p></div>
+<div><h3>Материалы и прогресс</h3><p>Видео, материалы для практики и ваш индекс до и после. Доступ остаётся навсегда.</p></div>
+<div><h3>Живые встречи</h3><p>Общая встреча потока. В группе ещё три встречи и разбор двух ваших работ.</p></div>
 </div>
 </div>
 
 <!-- PROGRAM -->
 <div id="program" style="background: #FFFFFF;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Программа</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Программа на 6 недель</h2>
 <p style="margin: 18px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 56ch;">По одной теме в неделю: видео, практика и понятный результат.</p>
-<div class="pg"><div class="pc" id="w1" style="background:#EDEBE5;"><p class="pcn"><b>1</b><span>неделя</span></p><h3>Диагностика</h3><p class="pcs">Где я сейчас</p><p class="pcd">Почему «учиться больше» не работает и как устроено ваше обучение сегодня.</p><p class="pco">→ ваш индекс незаменимости и слой, с которого стоит начать</p><details class="pcm"><summary>Подробнее</summary><ul><li>Почему самообучение стало вопросом выживания</li><li>Учебный FOMO: почему больше курсов не помогает</li><li>Карта Self-Learning Stack: три слоя и фундамент</li><li>Индекс незаменимости и разбор результата</li></ul></details></div><div class="pc" id="w2" style="background:#E4E5EC;"><p class="pcn"><b>2</b><span>неделя</span></p><h3>Фундамент</h3><p class="pcs">Здоровье мозга</p><p class="pcd">Сон, движение, снятие стресса и фокус. На этом держится всё остальное.</p><p class="pco">→ две привычки фундамента на 30 дней</p><details class="pcm"><summary>Подробнее</summary><ul><li>Капитал мозга и экономика мозга: данные WEF и McKinsey Health Institute</li><li>Четыре привычки: сон, движение, снятие стресса, фокус</li><li>Тренировка мозга помимо спорта: фундаментальные науки и ремесло</li><li>Что говорит исследование 10 318 взрослых</li></ul></details></div><div class="pc" id="w3" style="background:#E3E7FB;"><p class="pcn"><b>3</b><span>неделя</span></p><h3>Инструменты</h3><p class="pcs">Чем я пользуюсь</p><p class="pcd">Как осваивать ИИ-инструменты быстро и не гнаться за каждым: спринты, круг практиков и фильтр против хайпа.</p><p class="pco">→ проведённый спринт, свой круг и 2–3 главных инструмента</p><details class="pcm"><summary>Подробнее</summary><ul><li>Три стратегии: глубина, фильтр, сигнал</li><li>Учебный спринт, или «командировка для мозга»: неделя на одну экосистему</li><li>Обучение через людей: свой круг из 5–10 практиков</li><li>Социальное обучение: сообщества, события и правило трёх упоминаний</li><li>Профиль «расчёска»: широко знать, глубоко владеть 2–3 инструментами</li></ul></details></div><div class="pc" id="w4" style="background:#FFEEDC;"><p class="pcn"><b>4</b><span>неделя</span></p><h3>Метанавыки</h3><p class="pcs">Как я учусь и думаю</p><p class="pcd">Навыки, которые переживут любой инструмент: как вы учитесь, думаете и создаёте.</p><p class="pco">→ свой цикл обучения: от потребления к созданию</p><details class="pcm"><summary>Подробнее</summary><ul><li>Hard, soft и мета: в чём разница</li><li>Почему метанавыки не тренд: от Ноймайера до данных WEF 2025</li><li>Метод «Получить → Осмыслить → Создать»</li><li>12 привычек и тест недели: потребление меньше 80%</li></ul></details></div><div class="pc" id="w5" style="background:#F1F6D8;"><p class="pcn"><b>5</b><span>неделя</span></p><h3>Личная стратегия</h3><p class="pcs">Куда я иду</p><p class="pcd">Экспертиза, понимание себя и ИИ-грамотность: три опоры вашей стратегии.</p><p class="pco">→ стратегия в трёх строках и рабочая цель в одной</p><details class="pcm"><summary>Подробнее</summary><ul><li>Три опоры: экспертиза, самопознание, ИИ-грамотность</li><li>Примеры стратегий в трёх строках</li><li>Шесть шагов: от разных областей до «пробовать, проверять, думать»</li><li>Пять вопросов, чтобы найти рабочую цель: «Я помогаю [кому] [делать что], чтобы [что изменилось]»</li></ul></details></div><div class="pc" id="w6" style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #0E1222;"><p class="pcn"><b>6</b><span>неделя</span></p><h3>Сборка</h3><p class="pcs">План и ритм</p><p class="pcd">Все слои складываются в одну систему. Вы проходите индекс снова и видите разницу.</p><p class="pco">→ план на 90 дней и ритм на год</p><details class="pcm"><summary>Подробнее</summary><ul><li>План на 90 дней: фундамент, построение, накопление</li><li>Ритм: 15 минут в день, 2–3 часа в неделю, спринт раз в месяц, обзор стратегии раз в квартал</li><li>Повторный индекс: что изменилось за 6 недель</li></ul></details></div></div>
-<div class="ctar"><a href="#join" style="display: inline-flex; align-items: center; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px;">Забронировать место в первом потоке →</a><span class="ctn">6 недель · 1–2 часа в неделю · от 17 000 ₽</span></div>
+<div class="pg"><div class="pc" id="w1" style="background:#EDEBE5;"><p class="pcn"><b>1</b><span>неделя</span></p><h3>Диагностика</h3><p class="pcs">Где я сейчас</p><p class="pcd">Почему «учиться больше» не работает и как устроено ваше обучение сегодня.</p><p class="pco">ваш индекс незаменимости и слой, с которого стоит начать</p><details class="pcm"><summary>Подробнее</summary><ul><li>Почему самообучение стало вопросом выживания</li><li>Учебный FOMO: почему больше курсов не помогает</li><li>Карта Self-Learning Stack: три слоя и фундамент</li><li>Индекс незаменимости и разбор результата</li></ul></details></div><div class="pc" id="w2" style="background:#E4E5EC;"><p class="pcn"><b>2</b><span>неделя</span></p><h3>Фундамент</h3><p class="pcs">Здоровье мозга</p><p class="pcd">Сон, движение, снятие стресса и фокус. На этом держится всё остальное.</p><p class="pco">две привычки фундамента на 30 дней</p><details class="pcm"><summary>Подробнее</summary><ul><li>Капитал мозга и экономика мозга: данные WEF и McKinsey Health Institute</li><li>Четыре привычки: сон, движение, снятие стресса, фокус</li><li>Тренировка мозга помимо спорта: фундаментальные науки и ремесло</li><li>Что говорит исследование 10 318 взрослых</li></ul></details></div><div class="pc" id="w3" style="background:#E3E7FB;"><p class="pcn"><b>3</b><span>неделя</span></p><h3>Инструменты</h3><p class="pcs">Чем я пользуюсь</p><p class="pcd">Как осваивать ИИ-инструменты быстро и не гнаться за каждым: спринты, круг практиков и фильтр против хайпа.</p><p class="pco">проведённый спринт, свой круг и 2–3 главных инструмента</p><details class="pcm"><summary>Подробнее</summary><ul><li>Три стратегии: глубина, фильтр, сигнал</li><li>Учебный спринт, или «командировка для мозга»: неделя на одну экосистему</li><li>Обучение через людей: свой круг из 5–10 практиков</li><li>Социальное обучение: сообщества, события и правило трёх упоминаний</li><li>Профиль «расчёска»: широко знать, глубоко владеть 2–3 инструментами</li></ul></details></div><div class="pc" id="w4" style="background:#FFEEDC;"><p class="pcn"><b>4</b><span>неделя</span></p><h3>Метанавыки</h3><p class="pcs">Как я учусь и думаю</p><p class="pcd">Навыки, которые переживут любой инструмент: как вы учитесь, думаете и создаёте.</p><p class="pco">свой цикл обучения: от потребления к созданию</p><details class="pcm"><summary>Подробнее</summary><ul><li>Hard, soft и мета: в чём разница</li><li>Почему метанавыки не тренд: от Ноймайера до данных WEF 2025</li><li>Метод «Получить → Осмыслить → Создать»</li><li>12 привычек и тест недели: потребление меньше 80%</li></ul></details></div><div class="pc" id="w5" style="background:#F1F6D8;"><p class="pcn"><b>5</b><span>неделя</span></p><h3>Личная стратегия</h3><p class="pcs">Куда я иду</p><p class="pcd">Экспертиза, понимание себя и ИИ-грамотность: три опоры вашей стратегии.</p><p class="pco">стратегия в трёх строках и рабочая цель в одной</p><details class="pcm"><summary>Подробнее</summary><ul><li>Три опоры: экспертиза, самопознание, ИИ-грамотность</li><li>Примеры стратегий в трёх строках</li><li>Шесть шагов: от разных областей до «пробовать, проверять, думать»</li><li>Пять вопросов, чтобы найти рабочую цель: «Я помогаю [кому] [делать что], чтобы [что изменилось]»</li></ul></details></div><div class="pc" id="w6" style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #0E1222;"><p class="pcn"><b>6</b><span>неделя</span></p><h3>Сборка</h3><p class="pcs">План и ритм</p><p class="pcd">Все слои складываются в одну систему. Вы проходите индекс снова и видите разницу.</p><p class="pco">план на 90 дней и ритм на год</p><details class="pcm"><summary>Подробнее</summary><ul><li>План на 90 дней: фундамент, построение, накопление</li><li>Ритм: 15 минут в день, 2–3 часа в неделю, спринт раз в месяц, обзор стратегии раз в квартал</li><li>Повторный индекс: что изменилось за 6 недель</li></ul></details></div></div>
+<div class="ctar"><a href="#join" style="display: inline-flex; align-items: center; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px;">Забронировать место в первом потоке</a><span class="ctn">6 недель · 1–2 часа в неделю · от 17 000 ₽</span></div>
 </div>
 </div>
 
 <!-- OUT -->
 <div id="out" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 0;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Результат</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">С чем вы уйдёте</h2>
 <ol class="ou">
 <li><b>Индекс до и после.</b> Видно, что изменилось и в каком слое.</li>
-<li><b>Две привычки фундамента.</b> Сон, движение, восстановление или фокус: то, на чём держится всё остальное.</li>
+<li><b>Две привычки фундамента.</b> Из сна, движения, восстановления или фокуса.</li>
 <li><b>Свой набор инструментов.</b> 2–3 главных ИИ-инструмента и проведённый учебный спринт.</li>
-<li><b>Свой цикл обучения.</b> От потребления к созданию: вы делаете из прочитанного что-то своё.</li>
-<li><b>Личная стратегия.</b> В трёх строках: куда идти и в чём вы незаменимы.</li>
-<li><b>План на 90 дней и ритм на год.</b> Система, которая работает и после программы.</li>
+<li><b>Свой цикл обучения.</b> Вы делаете из прочитанного что-то своё.</li>
+<li><b>Личная стратегия в трёх строках.</b> Куда идти и в чём вы незаменимы.</li>
+<li><b>План на 90 дней и ритм на год.</b> Чтобы система работала и после программы.</li>
 </ol>
 </div>
 
 <!-- FIT -->
 <div id="fit" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px 96px;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Для кого</p>
 <h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Подойдёт, если вы хотите</h2>
 <div class="fit"><p><b>перестать</b> гнаться за каждым новым инструментом</p><p><b>понять,</b> что учить глубоко, а что спокойно пропустить</p><p><b>собрать</b> свою стратегию на годы вперёд</p><p><b>учиться</b> в своём темпе, но с ритмом и результатом</p></div>
 <p style="margin: 28px 0 0; font-size: 17px; line-height: 1.55; color: #5C606C; max-width: 60ch;"><b style="color:#0E1222">Не подойдёт,</b> если вы ищете обзор свежих нейросетей, мотивацию или ещё один курс в папку «посмотрю потом».</p>
@@ -318,7 +312,7 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <p style="margin: 16px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 56ch;">Об этой системе самообучения мы рассказали уже более чем 600 людям из 15+ стран мира: студентам, молодым специалистам, руководителям, преподавателям и учёным. И получили много отзывов.</p>
 <div class="ph"><figure><img src="/img/talks/talk-students.jpg" alt="Студенты и молодые специалисты" loading="lazy"><figcaption>Студенты и молодые специалисты</figcaption></figure><figure><img src="/img/talks/talk-roadshow.jpg" alt="Специалисты и руководители" loading="lazy"><figcaption>Специалисты и руководители</figcaption></figure><figure><img src="/img/talks/talk-mmit26.jpg" alt="Преподаватели и учёные" loading="lazy"><figcaption>Преподаватели и учёные</figcaption></figure></div>
 <div class="qs"><blockquote><p>То, как вы научили меня учиться самостоятельно с помощью ИИ, правда изменило то, как я учусь. Это не просто навык, а новое мышление.</p><cite>Зухриддин · Узбекистан</cite></blockquote><blockquote><p>Вы пробудили во мне интерес к погружению в учёбу.</p><cite>Ана · Молдова</cite></blockquote><blockquote><p>Спасибо, очень сильная система!</p><cite>Рендани</cite></blockquote><blockquote><p>Понятный путь вперёд.</p><cite>Мэриэнн · Кения</cite></blockquote><blockquote><p>«Командировка для мозга»</p><cite>Кастро · Бразилия</cite></blockquote></div>
-<div class="ctar"><a href="#join" style="display: inline-flex; align-items: center; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px;">Присоединиться к потоку →</a></div>
+<div class="ctar"><a href="#join" style="display: inline-flex; align-items: center; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px;">Присоединиться к потоку</a></div>
 </div>
 
 <!-- FORMAT -->
@@ -326,11 +320,11 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Три формата участия</h2>
 <div class="tcs">
-<div class="tc" style="background: #EDEBE5; "><h3 style="margin-top:0">Тест и исследование</h3><p class="tp">0 ₽</p><ul><li><b>Тест «Индекс незаменимости»:</b> 3 минуты, ваш индекс и слой, который стоит подтянуть</li><li><a class="tl" href="/staying-irreplaceable/">Исследование «Оставаться незаменимым»</a> (пока на английском)</li><li>Анонсы в канале Human OS</li></ul><p class="tn">Без регистрации</p><a href="/samosistema/diagnostika/" class="tsel">Пройти тест →</a></div>
-<div class="tc" style="background: #E3E7FB; box-shadow: inset 0 0 0 1.5px #0E1222;"><h3 style="margin-top:0">Самостоятельно</h3><p class="tp">17 000 ₽</p><ul><li>18 видео по 7–10 минут</li><li>Материалы для практики</li><li>Доступ к материалам навсегда</li><li>Индекс до и после программы</li><li>Одна общая живая встреча потока</li></ul><p class="tres"><b>Результат:</b> своя стратегия, план на 90 дней и рост индекса</p><p class="tn">В своём темпе</p><a href="#join" class="tsel" data-f="Самостоятельно">Выбрать →</a></div>
-<div class="tc" style="background: #FFEEDC; "><h3 style="margin-top:0">С группой</h3><p class="tp">30 000 ₽</p><ul><li><b>Всё из «Самостоятельно»</b></li><li>Группа до 20 человек</li><li>Три живые встречи: старт, середина, финал</li><li>Мой личный разбор двух ваших работ</li></ul><p class="tres"><b>Зачем группа:</b> ритм, обратная связь и круг практиков рядом</p><p class="tn">20 мест в первом потоке</p><a href="#join" class="tsel" data-f="С группой">Выбрать →</a></div>
+<div class="tc" style="background: #EDEBE5; "><h3 style="margin-top:0">Тест и исследование</h3><p class="tp">0 ₽</p><ul><li><b>Тест «Индекс незаменимости»</b> за 3 минуты покажет, какой слой стоит подтянуть</li><li><a class="tl" href="/staying-irreplaceable/">Исследование «Оставаться незаменимым»</a> (пока на английском)</li><li>Анонсы в канале Human OS</li></ul><p class="tn">Без регистрации</p><a href="/samosistema/diagnostika/" class="tsel">Пройти тест</a></div>
+<div class="tc" style="background: #E3E7FB; box-shadow: inset 0 0 0 1.5px #0E1222;"><h3 style="margin-top:0">Самостоятельно</h3><p class="tp">17 000 ₽</p><ul><li>18 видео по 7–10 минут</li><li>Материалы для практики</li><li>Доступ к материалам навсегда</li><li>Индекс до и после программы</li><li>Одна общая живая встреча потока</li></ul><p class="tres">Вы уйдёте со своей стратегией, планом на 90 дней и выросшим индексом.</p><p class="tn">В своём темпе</p><a href="#join" class="tsel" data-f="Самостоятельно">Выбрать</a></div>
+<div class="tc" style="background: #FFEEDC; "><h3 style="margin-top:0">С группой</h3><p class="tp">30 000 ₽</p><ul><li><b>Всё из «Самостоятельно»</b></li><li>Группа до 20 человек</li><li>Три живые встречи: старт, середина, финал</li><li>Мой личный разбор двух ваших работ</li></ul><p class="tres">Группа держит ритм, а рядом люди, с которыми можно обсудить свои задачи.</p><p class="tn">20 мест в первом потоке</p><a href="#join" class="tsel" data-f="С группой">Выбрать</a></div>
 </div>
-<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center;"><a href="#join" style="display: inline-flex; align-items: center; height: 56px; padding: 0 32px; border-radius: 999px; background: #0E1222; color: #D4FF3A; font-size: 18px; font-weight: 700; text-decoration: none;">Предзапись →</a></div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center;"><a href="#join" style="display: inline-flex; align-items: center; height: 56px; padding: 0 32px; border-radius: 999px; background: #0E1222; color: #D4FF3A; font-size: 18px; font-weight: 700; text-decoration: none;">Предзапись</a></div>
 </div>
 </div>
 
@@ -353,13 +347,12 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 </div>
 <!-- FAQ -->
 <div id="faq" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Вопросы</p>
-<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Коротко о главном</h2>
-<div class="faq"><div><h3>Сколько времени нужно в неделю?</h3><p>Около 1–2 часов: видео и практика.</p></div><div><h3>Нужен ли опыт работы с ИИ?</h3><p>Нет. Программа не про конкретные нейросети, а про то, как учиться и что выбирать.</p></div><div><h3>Что если я отстану?</h3><p>Доступ остаётся навсегда, модули можно пройти в своём темпе. Встречи группы записываются.</p></div><div><h3>Чем отличаются форматы?</h3><p>«Самостоятельно»: в своём темпе, с одной общей встречей. «С группой»: плюс три встречи и мой разбор двух ваших работ.</p></div><div><h3>Когда старт?</h3><p>Первый поток стартует в I квартале 2027 года. Оставьте предзапись, и мы свяжемся с вами перед стартом.</p></div></div>
-<div class="ctar"><a href="#join" style="display: inline-flex; align-items: center; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px;">Предзапись →</a><a href="#contacts" style="font-weight:700;color:#3F51C4;text-decoration:none;font-size:17px">Остались вопросы? Напишите нам →</a><span class="ctn">Ответим лично</span></div>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Частые вопросы</h2>
+<div class="faq"><div><h3>Сколько времени нужно в неделю?</h3><p>Около 1–2 часов: видео и практика.</p></div><div><h3>Нужен ли опыт работы с ИИ?</h3><p>Нет. Программа о том, как учиться и что выбирать, а конкретные нейросети здесь вторичны.</p></div><div><h3>Что если я отстану?</h3><p>Доступ остаётся навсегда, модули можно пройти в своём темпе. Встречи группы записываются.</p></div><div><h3>Чем отличаются форматы?</h3><p>«Самостоятельно»: в своём темпе, с одной общей встречей. «С группой»: плюс три встречи и мой разбор двух ваших работ.</p></div><div><h3>Когда старт?</h3><p>Первый поток стартует в I квартале 2027 года. Оставьте предзапись, и мы свяжемся с вами перед стартом.</p></div></div>
+<div class="ctar"><a href="#join" style="display: inline-flex; align-items: center; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px;">Предзапись</a><a href="#contacts" style="font-weight:700;color:#3F51C4;text-decoration:none;font-size:17px">Остались вопросы? Напишите нам</a></div>
 </div>
 
-<a id="stick" href="#join">Предзапись →</a>
+<a id="stick" href="#join">Предзапись</a>
 
 <!-- JOIN -->
 <div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 0;"><canvas class="threads" data-mode="final" aria-hidden="true" style="width: 100%; height: clamp(90px, 14vw, 140px); display: block;"></canvas></div>
@@ -369,7 +362,7 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <div style="flex: 1 1 420px; min-width: 0;">
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;">Первый поток · I квартал 2027</p>
 <h2 style="margin: 12px 0 0; font-size: clamp(34px, 4.6vw, 58px); font-weight: 800; letter-spacing: -0.045em; line-height: 1;">Станьте незаменимыми с&nbsp;системой</h2>
-<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.5; max-width: 46ch;">Не ещё один курс, а система, с которой вы продолжаете расти, как бы ни менялись технологии.</p>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.5; max-width: 46ch;">Система, с которой вы продолжаете расти, как бы ни менялись технологии.</p>
 <p style="margin: 14px 0 0; font-size: 18px; line-height: 1.5; max-width: 46ch;">Оставьте предзапись: мы запускаемся в I квартале 2027 года и свяжемся с вами.</p>
 <p style="margin: 14px 0 0; font-size: 16px; font-weight: 700;">Анна</p>
 </div>
@@ -381,7 +374,7 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <label>Telegram или email<input name="Контакт" required placeholder="@username или почта"></label>
 <div><p style="margin:0 0 6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase">Формат</p><div class="rad"><label><input type="radio" name="Формат" value="Самостоятельно">Самостоятельно</label><label><input type="radio" name="Формат" value="С группой">С группой</label><label><input type="radio" name="Формат" value="Пока не решил(а)" checked>Пока не решил(а)</label></div></div>
 <label class="cons"><input type="checkbox" name="Согласие" value="да" required><span>Я согласен(на) на обработку персональных данных в соответствии с <a href="/samosistema/privacy/" target="_blank">политикой конфиденциальности</a></span></label>
-<button type="submit" data-goatcounter-click="samosistema-prereg">Оставить предзапись →</button>
+<button type="submit" data-goatcounter-click="samosistema-prereg">Оставить предзапись</button>
 <p class="pnote">Мы свяжемся с вами перед стартом.</p>
 <p class="pok" hidden>Готово! Вы в списке первого потока. Мы свяжемся с вами перед стартом.</p>
 </form>
@@ -489,7 +482,7 @@ f.addEventListener('submit',function(e){
  var b=f.querySelector('button');b.disabled=true;b.textContent='Отправляем…';
  fetch('https://formsubmit.co/ajax/annaambr@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
  .then(function(r){if(!r.ok)throw 0;[].forEach.call(f.querySelectorAll('label,button,.pnote,.rad,div'),function(x){x.style.display='none'});f.querySelector('.pok').hidden=false})
- .catch(function(){b.disabled=false;b.textContent='Оставить предзапись →';f.submit()});
+ .catch(function(){b.disabled=false;b.textContent='Оставить предзапись';f.submit()});
 });
 var st=document.getElementById('stick'),hero=document.querySelector('.hero'),join=document.getElementById('join');
 function u(){var y=window.scrollY,h=hero.offsetTop+hero.offsetHeight,j=join.getBoundingClientRect().top;st.classList.toggle('on',y>h-200&&j>window.innerHeight)}
