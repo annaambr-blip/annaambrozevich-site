@@ -105,6 +105,17 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
  .fit,.faq,.tcs{grid-template-columns:1fr}
 }
 
+.hw{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.hw>div{background:#FFFFFF;border-radius:18px;padding:26px}
+.hwn{margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#3F51C4}
+.hw h3{margin:12px 0 0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.hw p:not(.hwn){margin:10px 0 0;font-size:16px;line-height:1.5;color:#3E414C}
+.ou{margin:32px 0 0;padding:0;list-style:none;counter-reset:o;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:1.5px solid #0E1222}
+.ou li{counter-increment:o;position:relative;padding:20px 0 20px 52px;border-bottom:1px solid #D9D3C6;font-size:17px;line-height:1.5;color:#3E414C}
+.ou li::before{content:counter(o,decimal-leading-zero);position:absolute;left:0;top:22px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#3F51C4}
+.ou b{color:#0E1222}
+@media (max-width:900px){.hw{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.hw,.ou{grid-template-columns:1fr}}
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
 .pc{border-radius:18px;padding:26px;display:flex;flex-direction:column;min-height:230px}
 .pcn{margin:0;display:flex;align-items:baseline;gap:10px}
@@ -241,6 +252,19 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 </div>
 </div>
 
+<!-- HOW -->
+<div id="how" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Формат</p>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">Как это устроено</h2>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.55; color: #3E414C; max-width: 60ch;">Вы работаете со своими задачами, а не с учебными примерами. Каждая неделя заканчивается тем, что остаётся у вас на руках.</p>
+<div class="hw">
+<div><p class="hwn">01</p><h3>Короткие видео</h3><p>3 видео по 7–10 минут в неделю. Смотрите, когда удобно.</p></div>
+<div><p class="hwn">02</p><h3>Практика на своём</h3><p>Одно задание в неделю на вашей работе и учёбе. Результат сразу применим.</p></div>
+<div><p class="hwn">03</p><h3>Личный кабинет</h3><p>Видео, материалы, ваш прогресс и индекс до и после. Доступ навсегда.</p></div>
+<div><p class="hwn">04</p><h3>Живые встречи</h3><p>Общая встреча потока. В группе ещё три встречи и разбор двух ваших работ.</p></div>
+</div>
+</div>
+
 <!-- PROGRAM -->
 <div id="program" style="background: #FFFFFF;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
@@ -250,6 +274,20 @@ body div[style*="max-width: 1240px"]{max-width:calc(1240px + 2*max(5vw,16px))!im
 <div class="pg"><div class="pc" id="w1" style="background:#EDEBE5;"><p class="pcn"><b>1</b><span>неделя</span></p><h3>Диагностика</h3><p class="pcs">Где я сейчас</p><p class="pcd">Почему «учиться больше» не работает и как устроено ваше обучение сегодня.</p><p class="pco">→ ваш индекс незаменимости и слой, с которого стоит начать</p><details class="pcm"><summary>Подробнее</summary><ul><li>Почему самообучение стало вопросом выживания</li><li>Учебный FOMO: почему больше курсов не помогает</li><li>Карта Self-Learning Stack: три слоя и фундамент</li><li>Индекс незаменимости и разбор результата</li></ul></details></div><div class="pc" id="w2" style="background:#E4E5EC;"><p class="pcn"><b>2</b><span>неделя</span></p><h3>Фундамент</h3><p class="pcs">Здоровье мозга</p><p class="pcd">Сон, движение, снятие стресса и фокус. На этом держится всё остальное.</p><p class="pco">→ две привычки фундамента на 30 дней</p><details class="pcm"><summary>Подробнее</summary><ul><li>Капитал мозга и экономика мозга: данные WEF и McKinsey Health Institute</li><li>Четыре привычки: сон, движение, снятие стресса, фокус</li><li>Тренировка мозга помимо спорта: фундаментальные науки и ремесло</li><li>Что говорит исследование 10 318 взрослых</li></ul></details></div><div class="pc" id="w3" style="background:#E3E7FB;"><p class="pcn"><b>3</b><span>неделя</span></p><h3>Инструменты</h3><p class="pcs">Чем я пользуюсь</p><p class="pcd">Как осваивать ИИ-инструменты быстро и не гнаться за каждым: спринты, круг практиков и фильтр против хайпа.</p><p class="pco">→ проведённый спринт, свой круг и 2–3 главных инструмента</p><details class="pcm"><summary>Подробнее</summary><ul><li>Три стратегии: глубина, фильтр, сигнал</li><li>Учебный спринт, или «командировка для мозга»: неделя на одну экосистему</li><li>Обучение через людей: свой круг из 5–10 практиков</li><li>Социальное обучение: сообщества, события и правило трёх упоминаний</li><li>Профиль «расчёска»: широко знать, глубоко владеть 2–3 инструментами</li></ul></details></div><div class="pc" id="w4" style="background:#FFEEDC;"><p class="pcn"><b>4</b><span>неделя</span></p><h3>Метанавыки</h3><p class="pcs">Как я учусь и думаю</p><p class="pcd">Навыки, которые переживут любой инструмент: как вы учитесь, думаете и создаёте.</p><p class="pco">→ свой цикл обучения: от потребления к созданию</p><details class="pcm"><summary>Подробнее</summary><ul><li>Hard, soft и мета: в чём разница</li><li>Почему метанавыки не тренд: от Ноймайера до данных WEF 2025</li><li>Метод «Получить → Осмыслить → Создать»</li><li>12 привычек и тест недели: потребление меньше 80%</li></ul></details></div><div class="pc" id="w5" style="background:#F1F6D8;"><p class="pcn"><b>5</b><span>неделя</span></p><h3>Личная стратегия</h3><p class="pcs">Куда я иду</p><p class="pcd">Экспертиза, понимание себя и ИИ-грамотность: три опоры вашей стратегии.</p><p class="pco">→ стратегия в трёх строках и рабочая цель в одной</p><details class="pcm"><summary>Подробнее</summary><ul><li>Три опоры: экспертиза, самопознание, ИИ-грамотность</li><li>Примеры стратегий в трёх строках</li><li>Шесть шагов: от разных областей до «пробовать, проверять, думать»</li><li>Пять вопросов, чтобы найти рабочую цель: «Я помогаю [кому] [делать что], чтобы [что изменилось]»</li></ul></details></div><div class="pc" id="w6" style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #0E1222;"><p class="pcn"><b>6</b><span>неделя</span></p><h3>Сборка</h3><p class="pcs">План и ритм</p><p class="pcd">Все слои складываются в одну систему. Вы проходите индекс снова и видите разницу.</p><p class="pco">→ план на 90 дней и ритм на год</p><details class="pcm"><summary>Подробнее</summary><ul><li>План на 90 дней: фундамент, построение, накопление</li><li>Ритм: 15 минут в день, 2–3 часа в неделю, спринт раз в месяц, обзор стратегии раз в квартал</li><li>Повторный индекс: что изменилось за 6 недель</li></ul></details></div></div>
 <div class="ctar"><a href="#join" style="display: inline-flex; align-items: center; background: #D4FF3A; color: #0E1222; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 17px; text-decoration: none; min-height: 44px;">Забронировать место в первом потоке →</a><span class="ctn">6 недель · 1–2 часа в неделю · от 17 000 ₽</span></div>
 </div>
+</div>
+
+<!-- OUT -->
+<div id="out" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 0;">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C606C;">Результат</p>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;">С чем вы уйдёте</h2>
+<ol class="ou">
+<li><b>Индекс до и после.</b> Видно, что изменилось и в каком слое.</li>
+<li><b>Две привычки фундамента.</b> Сон, движение, восстановление или фокус: то, на чём держится всё остальное.</li>
+<li><b>Свой набор инструментов.</b> 2–3 главных ИИ-инструмента и проведённый учебный спринт.</li>
+<li><b>Свой цикл обучения.</b> От потребления к созданию: вы делаете из прочитанного что-то своё.</li>
+<li><b>Личная стратегия.</b> В трёх строках: куда идти и в чём вы незаменимы.</li>
+<li><b>План на 90 дней и ритм на год.</b> Система, которая работает и после программы.</li>
+</ol>
 </div>
 
 <!-- FIT -->
