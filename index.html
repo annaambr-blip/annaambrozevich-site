@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anna Ambrozevich</title>
-<meta name="description" content="Anna Ambrozevich, Architect of Human Systems. I design systems of learning, leadership and collaboration that help people grow.">
+<meta name="description" content="Anna Ambrozevich, Architect of Human Systems. Human OS: original frameworks, research and practical tools for human development, including Multipotentials and The Self-Learning Stack.">
 <meta property="og:title" content="Anna Ambrozevich · Architect of Human Systems">
 <meta property="og:description" content="I design systems of learning, leadership and collaboration that help people grow.">
 <meta property="og:type" content="website">
@@ -234,22 +234,50 @@ a.report.live:hover h3{text-decoration:underline;text-decoration-thickness:1.5px
 .copy{background:transparent;border:1.5px solid var(--navy);border-radius:999px;padding:6px 12px;font:600 13px var(--sans);color:var(--navy);cursor:pointer}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-block:28px 36px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+.hos .hcard{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .2s}
+.hos .hcard:hover{transform:translateY(-3px)}
+.hos .hcard h3{font-size:clamp(28px,3vw,40px)}
+.hos .motto{font-weight:700;font-style:italic;font-size:18px}
+.hos .go,.report .more{font-weight:600;font-size:15px;margin-top:auto;padding-top:14px}
+.report .st{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.report .st .soon{margin-top:0}
+.report .more{padding-top:0}
+.soon.rev{background:transparent;border:1.5px solid var(--navy)}
+#index .idxh{background:var(--navy);color:#FCFBF8;border-radius:24px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px;align-items:end}
+#index h2{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:8px 0 12px;color:#FCFBF8}
+#index p{color:#D8DAE3;max-width:58ch;font-size:17px;line-height:1.5;margin:0}
+#index .link.inv{color:#FCFBF8}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.path{border-top:2px solid var(--navy);padding-top:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.path .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.path h3{font-size:clamp(22px,2.2vw,26px);font-weight:800;letter-spacing:-.03em}
+.path ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.path li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.path li span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:3px}
+.path li span.ok{color:var(--textblue)}
+.path .pm{margin-top:6px}
+@media (max-width:900px){.paths{grid-template-columns:1fr}#index .idxh{grid-template-columns:1fr}}
+.btn.lime{background:var(--lime);color:var(--navy)}
+.paths{margin-top:clamp(32px,4vw,48px)}
+#about{padding-top:clamp(64px,8vw,112px)}
 </style>
 <script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
 <body>
 
 <header class="band" id="hdr"><div class="wrap" style="position:relative">
   <a class="logo" href="#top">ANNA<br>AMBROZEVICH</a>
-  <nav class="main" aria-label="Main"><a href="#about">About</a><a href="/multipotentials/">Multipotentials</a><a href="/stack/">Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="#impact">Impact</a><a href="#contact">Contact</a></nav>
+  <nav class="main navx" aria-label="Main"><a href="#about">About</a><div class="dd"><a href="/human-os/">Human OS</a><div class="ddm"><div><a href="/multipotentials/">Multipotentials<small>Identity and life design</small></a><a href="/stack/">The Self-Learning Stack<small>Learning and human development</small></a><a href="/irreplaceability-index/">Irreplaceability Index<small>Self-assessment and live map</small></a></div></div></div><a href="/stack/#reports">Insights</a><a href="/impact/">Impact</a><a href="#contact">Work with me</a></nav>
   <div class="social"><a data-goatcounter-click="header-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="header-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav class="menu" id="menu" aria-label="Mobile">
-    <a href="#about">About</a><a href="/multipotentials/">Multipotentials</a><a href="/stack/">Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="#impact">Impact</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="/human-os/">Human OS</a><div class="msub"><a href="/multipotentials/">Multipotentials</a><a href="/stack/">The Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a></div><a href="/stack/#reports">Insights</a><a href="/impact/">Impact</a><a href="#contact">Work with me</a>
     <div class="msocial"><a data-goatcounter-click="menu-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="menu-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   </nav>
 </div></header>
@@ -258,64 +286,48 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <section class="band"><div class="wrap hero">
   <div style="min-width:0">
     <h1>Architect of <span>Human Systems</span></h1>
-    <p class="lead">I design systems of learning, leadership and collaboration that help people grow.</p>
-    <div class="cta"><a class="btn" href="#multipotentials">See my projects <span class="arr">→</span></a><a class="link" href="#about">About me <span class="arr">→</span></a></div>
+    <p class="lead">I design systems of learning, leadership and collaboration that help people and organisations evolve.</p>
+    <div class="cta"><a class="btn" href="/human-os/" data-goatcounter-click="hero-human-os">Explore Human OS <span class="arr">→</span></a><a class="link" href="#insights">Explore insights <span class="arr">→</span></a></div>
   </div>
   <div class="photo"><img src="img/portrait.jpg" alt="Anna Ambrozevich in a light denim shirt, smiling, outdoors"></div>
 </div></section>
 
-
-<section class="band sec" id="about"><div class="wrap">
-  <div class="about">
-    <div><p class="eyebrow">About</p><h2 class="h2">One person, more than ten roles, <em>one system</em></h2>
-      <div class="logos" style="margin-top:clamp(28px,3vw,40px)" aria-label="Previously at"><small>Previously at</small><span>PepsiCo</span><span>Alibaba Group</span><span>Philip Morris International</span><span>Otto Group</span></div>
-    </div>
-    <div class="about-text">
-      <p>My work sits where learning, community and technology meet. I look at where the world is going and design the structures people need to grow into it: ways of learning, communities and leadership that make real innovation possible.</p>
-      <p>I hold more than ten roles across technology, education, research and global communities. They are not separate careers. Each one is a piece of the same picture.</p>
-      <p>Biotechnologist by education. Alumna of the University of Cambridge (Cambridge Institute for Sustainability Leadership) and the European Business University. 15+ years in IT management at global companies. Based in Tashkent, working globally. I write more than I speak.</p>
-    </div>
-  </div>
-  <p class="eyebrow" style="margin-top:clamp(48px,6vw,72px)">My main focus now</p>
-  <div class="projects">
-    <a class="proj" href="#multipotentials"><span class="dot" style="background:var(--navy)"></span><h3>Multipotentials</h3><span class="go">Explore <span class="arr">→</span></span></a>
-    <a class="proj" href="#research"><span class="dot" style="background:var(--blue)"></span><h3>The Self-Learning Stack</h3><span class="go">Explore <span class="arr">→</span></span></a>
-    <a class="proj" href="#equality"><span class="dot" style="background:var(--coral)"></span><h3>Communities for inclusion in tech</h3><span class="go">Explore <span class="arr">→</span></span></a>
-    <a class="proj" href="#global"><span class="dot l"></span><h3>Diplomacy &amp; global networks</h3><span class="go">Explore <span class="arr">→</span></span></a>
-  </div>
-</div></section>
-
-<section class="band sec mp" id="multipotentials" style="background:var(--paper)"><div class="wrap">
-  <div class="mphead"><div>
-  <p class="eyebrow"><span class="mark" aria-hidden="true"><i style="background:var(--navy)"></i><i style="background:var(--blue)"></i><i style="background:var(--coral)"></i><i style="background:var(--lime);box-shadow:inset 0 0 0 1.2px var(--navy)"></i></span>Project</p>
-  <h2>Multipotentials</h2>
-  <p class="motto">Don’t choose. Design.</p>
-  <p class="lead" style="margin-top:16px">How to build one life out of many interests, instead of choosing just one.</p>
-  <p style="margin-top:18px"><a class="link" href="multipotentials/" data-goatcounter-click="main-to-mp">All issues and the book <span class="arr">→</span></a></p>
-  </div>
-  </div>
-  <div class="duo">
-    <div class="panel" style="background:var(--lav)"><p class="eyebrow" style="color:var(--navy)">Substack · free · twice a month</p><h3>The newsletter</h3><div style="margin-top:22px"><a class="btn" data-goatcounter-click="subscribe-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener"><svg class="ss" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" fill="currentColor"/></svg>Subscribe on Substack <span class="arr">→</span></a></div></div>
-    <div class="panel book" style="background:var(--peach)">
-      <div class="cover" aria-hidden="true"><small>Anna Ambrozevich</small><b>Multi<br>potentials</b><i>Don’t choose. Design.</i></div>
-      <div style="min-width:0"><h3>The book</h3><div style="margin-top:18px"><span class="soon">Coming soon</span></div></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="band sec" id="research"><div class="wrap">
+<section class="band sec" id="human-os" style="background:var(--paper)"><div class="wrap">
   <div class="head">
-    <div><p class="eyebrow">Original framework</p><h2 class="h2">The Self-Learning Stack</h2></div>
-    <div><p class="lead">My framework for staying irreplaceable in the age of AI: three layers of learning on one foundation, brain health.</p><p style="margin-top:20px"><a class="link" href="stack/" data-goatcounter-click="research-to-stack">Explore the framework and reports <span class="arr">→</span></a></p></div>
+    <div><p class="eyebrow">Human OS</p><h2 class="h2">Human development by design</h2></div>
+    <div><p class="lead">An evolving ecosystem of original frameworks, research and practical tools for human development.</p><p style="margin-top:20px"><a class="link" href="/human-os/" data-goatcounter-click="home-human-os">About Human OS <span class="arr">→</span></a></p></div>
+  </div>
+  <div class="duo hos">
+    <a class="panel hcard" id="multipotentials" href="/multipotentials/" style="background:var(--lav)" data-goatcounter-click="home-mp">
+      <p class="eyebrow" style="color:var(--navy)"><span class="mark" aria-hidden="true"><i style="background:var(--navy)"></i><i style="background:var(--blue)"></i><i style="background:var(--coral)"></i><i style="background:var(--lime);box-shadow:inset 0 0 0 1.2px var(--navy)"></i></span>Identity systems</p>
+      <h3>Multipotentials</h3>
+      <p class="motto">Don’t choose. Design.</p>
+      <p>How to build one life out of many interests. A newsletter on Substack and a book in progress.</p>
+      <span class="go">Explore Multipotentials <span class="arr">→</span></span>
+    </a>
+    <a class="panel hcard" id="research" href="/stack/" style="background:var(--cream)" data-goatcounter-click="home-stack">
+      <p class="eyebrow" style="color:var(--navy)">Learning systems</p>
+      <h3>The Self-Learning Stack</h3>
+      <p class="motto">Design how you evolve.</p>
+      <p>Three layers of learning on one foundation, brain health. Insight reports, a self-assessment and practical formats.</p>
+      <span class="go">Explore the Stack <span class="arr">→</span></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="band sec" id="insights"><div class="wrap">
+  <div class="head">
+    <div><p class="eyebrow">Latest insights</p><h2 class="h2">The Self-Learning Stack series</h2></div>
+    <p class="lead">Three insight reports: for individuals, for institutions and for the language of skills.</p>
   </div>
   <div class="reports">
-    <a class="report live" href="stack/" style="background:var(--lav)" data-goatcounter-click="main-report1">
+    <a class="report live" href="/stack/staying-irreplaceable/" style="background:var(--lav)" data-goatcounter-click="main-report1">
       <img class="fan" src="img/fan-staying-irreplaceable.jpg?v=2" alt="Staying Irreplaceable, insight report No. 1: cover and sample pages" loading="lazy">
       <div style="min-width:0">
-        <span class="for">For everyone</span>
+        <span class="for">For individuals</span>
         <h3>Staying Irreplaceable</h3>
-        <p>How to keep learning when AI rewrites work: three layers, one foundation and a 90-day plan.</p>
-        <span class="btn" style="margin-top:22px">Read the summary <span class="arr">→</span></span>
+        <p>How to keep learning when AI changes work: three layers, one foundation and a 90-day plan.</p>
+        <p class="st"><span class="soon">Coming soon</span><span class="more">Read the summary <span class="arr">→</span></span></p>
       </div>
     </a>
     <article class="report" style="background:var(--peach)">
@@ -323,25 +335,48 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
       <div style="min-width:0">
         <span class="for">For institutions</span>
         <h3>Building Brain Capital</h3>
-        <p>A blueprint for universities, academies and corporate L&amp;D that want to grow people who keep learning, and prove it.</p>
-        <span class="soon">Coming soon</span>
+        <p>A blueprint for universities, academies and corporate L&amp;D that want to grow people who keep learning.</p>
+        <p class="st"><span class="soon">Forthcoming</span></p>
       </div>
     </article>
     <article class="report" style="background:var(--cream)">
       <img class="fan" src="img/fan-beyond-skills.jpg" alt="Beyond Skills, insight report No. 3: cover and sample pages" loading="lazy">
       <div style="min-width:0">
-        <span class="for">For everyone</span>
+        <span class="for">For educators, HR and policy</span>
         <h3>Beyond Skills</h3>
-        <p>What the language of skills misses in the age of AI, and how The Self-Learning Stack fills the gaps.</p>
-        <span class="soon">Coming soon</span>
+        <p>What the language of skills misses in the age of AI, and how the Stack fills the gaps.</p>
+        <p class="st"><span class="soon rev">In revision</span></p>
       </div>
     </article>
   </div>
 </div></section>
 
+<section class="band" id="index"><div class="wrap">
+  <div class="idxh">
+    <div>
+      <p class="eyebrow" style="color:var(--lime)">Irreplaceability Index</p>
+      <h2>How do you learn and adapt in the age of AI?</h2>
+      <p>Twenty statements across the four dimensions of the Self-Learning Stack. An exploratory self-assessment: you get your own profile, and your anonymous answers add to a live map.</p>
+    </div>
+    <div class="cta"><a class="btn lime" href="/irreplaceability-index/test/" data-goatcounter-click="home-index-test">Discover your learning profile <span class="arr">→</span></a><a class="link inv" href="/irreplaceability-index/" data-goatcounter-click="home-index-map">Explore the research <span class="arr">→</span></a></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="practice"><div class="wrap">
+  <div class="head">
+    <div><p class="eyebrow">From insight to practice</p><h2 class="h2">Put ideas into practice</h2></div>
+    <p class="lead">What is available now, and what is still in development.</p>
+  </div>
+  <div class="paths">
+    <div class="path"><p class="k">For individuals</p><h3>Start with yourself</h3><ul><li><a href="/irreplaceability-index/test/">Irreplaceability Index</a><span class="ok">Available</span></li><li><a href="/multipotentials/">Multipotentials newsletter</a><span class="ok">Available</span></li><li>Staying Irreplaceable Lab<span>In development</span></li></ul></div>
+    <div class="path"><p class="k">For institutions</p><h3>Build brain capital</h3><ul><li>Building Brain Capital report<span>Forthcoming</span></li><li>Leadership lab and institutional pilots<span>In development</span></li></ul><p class="pm"><a class="link" href="#contact">Discuss a pilot <span class="arr">→</span></a></p></div>
+    <div class="path"><p class="k">For facilitators</p><h3>Bring the Stack to others</h3><ul><li>Facilitator programme<span>Planned pilot</span></li></ul><p class="pm"><a class="link" href="#contact">Register your interest <span class="arr">→</span></a></p></div>
+  </div>
+</div></section>
+
 <section class="band sec" id="impact" style="background:var(--stone)"><div class="wrap">
   <div class="head" id="equality">
-    <div><p class="eyebrow">Impact · Community</p><h2 class="h2">Communities for diversity, equality and inclusion in tech</h2></div>
+    <div><p class="eyebrow">Impact</p><h2 class="h2">Communities for diversity, equality and inclusion in tech</h2></div>
     <p class="lead">I build communities that open technology to women and young people, starting in Uzbekistan and connecting them with the world.</p>
   </div>
   <div class="orgs three">
@@ -356,10 +391,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     <article class="org" style="background:var(--paper)"><span class="dot" style=background:var(--blue)></span><h3>Regional Attaché, Central Asia</h3><p class="r">Tech Diplomacy Global Institute</p><p>Technology, international cooperation and diplomacy for the region.</p></article>
     <article class="org" style="background:var(--paper)"><span class="dot" style=background:var(--navy)></span><h3>Alumni community lead, Uzbekistan</h3><p class="r">Cambridge Institute for Sustainability Leadership</p><p>Bringing together Cambridge sustainability leaders in Uzbekistan.</p></article>
   </div>
+  <p style="margin-top:28px"><a class="link" href="/impact/" data-goatcounter-click="home-impact-page">All impact work <span class="arr">→</span></a></p>
+</div></section>
+
+<section class="band sec" id="about"><div class="wrap">
+  <div class="about">
+    <div><p class="eyebrow">About</p><h2 class="h2">One person, more than ten roles, <em>one system</em></h2>
+      <div class="logos" style="margin-top:clamp(28px,3vw,40px)" aria-label="Previously at"><small>Previously at</small><span>PepsiCo</span><span>Alibaba Group</span><span>Philip Morris International</span><span>Otto Group</span></div>
+    </div>
+    <div class="about-text">
+      <p>My work sits where learning, community and technology meet. I look at where the world is going and design the structures people need to grow into it: ways of learning, communities and leadership that make real innovation possible.</p>
+      <p>I hold more than ten roles across technology, education, research and global communities. They are not separate careers. Each one is a piece of the same picture.</p>
+      <p>Biotechnologist by education. Alumna of the University of Cambridge (Cambridge Institute for Sustainability Leadership) and the European Business University. 15+ years in IT management at global companies. Based in Tashkent, working globally. I write more than I speak.</p>
+    </div>
+  </div>
+  
 </div></section>
 
 <section class="band sec" id="contact"><div class="wrap contact">
-  <div><p class="eyebrow">Contact</p><h2 class="h2">Write to me if our themes meet</h2><p class="lead" style="margin-top:16px">Tell me who you are and what you are working on. I read everything.</p></div>
+  <div><p class="eyebrow">Work with me</p><h2 class="h2">Write to me if our themes meet</h2><p class="lead" style="margin-top:16px">Speaking, workshops, institutional partnerships, research collaboration and facilitator enquiries. Tell me who you are and what you are working on. I read everything.</p></div>
   <div class="rows">
     <div><small>Email</small><a data-goatcounter-click="contact-email" href="mailto:annaambr@gmail.com" id="email">annaambr@gmail.com</a><button class="copy" type="button" id="copyEmail" data-goatcounter-click="contact-email-copy">Copy</button></div>
     <div><small>LinkedIn</small><a data-goatcounter-click="contact-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">Anna Ambrozevich</a></div>
@@ -368,6 +418,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   </div>
 </div></section>
 </main>
+
 
 <footer class="band"><div class="wrap">
   <div><p style="font-weight:800;color:var(--navy);line-height:.95">ANNA<br>AMBROZEVICH</p><p style="margin-top:8px">Architect of Human Systems</p></div>
