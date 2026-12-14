@@ -169,6 +169,9 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .weakbox h3{margin:6px 0 8px;font-size:26px;letter-spacing:-.02em}
 .weakbox p{color:#33364A;max-width:70ch;font-size:16px}
 .weakbox li{font-size:16px}
+.weakbox ol:empty{display:none}
+.weakbox p a{font-weight:700;color:var(--ink);white-space:nowrap}
+.xc .xsoon{margin-top:auto;font-size:14px;color:#5A5E70}
 .weakbox ol{margin:12px 0 0;padding-left:22px;display:grid;gap:8px;max-width:75ch}
 .others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
 .others div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
@@ -212,6 +215,40 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 .sharenote{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--mute)}
 @media(max-width:640px){.share{grid-template-columns:1fr}}
 @media(max-width:600px){.cr{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.cr>span:first-child{grid-column:1;grid-row:1}.cr>b{grid-column:2;grid-row:1}.cr .track,.cr .ndt{grid-column:1/-1;grid-row:2}}
+
+.xlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.xlv div{border-radius:14px;padding:14px 16px;border:2px solid transparent;opacity:.6}
+.xlv div.on{opacity:1;border-color:var(--ink)}
+.xlv b{display:block;font-size:16px}
+.xlv small{display:block;font-size:12.5px;color:#33364A;margin-bottom:4px}
+.xlv p{margin:0;font-size:14px;color:#33364A}
+.xsec{margin-top:40px}
+.xsec>h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em;margin:6px 0 6px}
+.xsec>.xi{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.xcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.xc{border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.xc.weak{outline:2px solid var(--ink)}
+.xch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.xch h4{margin:0;font-size:21px;letter-spacing:-.02em}
+.xch .xr{margin:2px 0 0;font-size:14px;color:#33364A}
+.xch .xs{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;text-align:right}
+.xband{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;background:rgba(255,255,255,.8);margin-top:6px}
+.xtag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--ink);color:#FCFBF8;margin-left:6px}
+.xc .xm{margin:0;font-size:15px}
+.xc .xy{margin:0;font-size:15px;background:rgba(255,255,255,.75);border-radius:10px;padding:10px 12px}
+.xc h5{margin:4px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#33364A}
+.xc ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.xc ol span{color:#5A5E70;font-size:13px;white-space:nowrap}
+.xc a{margin-top:auto;font-weight:700;font-size:14px;color:var(--ink)}
+.xplan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.xp{border-top:3px solid var(--ink);padding-top:12px}
+.xp b{display:block;font-size:13px;color:#3F51C4}
+.xp h4{margin:4px 0 6px;font-size:18px}
+.xp ul{margin:0;padding-left:18px;font-size:15px;color:#33364A;display:grid;gap:4px}
+.xrep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;background:#0E1222;color:#FCFBF8;border-radius:18px;padding:22px 26px;margin-top:22px}
+.xrep h4{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.xrep p{margin:0;color:#C9CDDD;font-size:15px;max-width:62ch}
+@media(max-width:860px){.xcards,.xplan,.xlv{grid-template-columns:1fr}.xrep{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/nav.css">
 </head>
@@ -248,6 +285,7 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 <section id="result" hidden>
 <p class="m" style="margin:0">Your result</p>
 <div class="rhead"><div class="numrow"><span class="big" id="rnum"></span><span class="of">/ 100</span></div><div><span class="lvl" id="rlvl"></span><p class="lead" id="rlead" style="margin-top:10px"></p></div></div>
+<div class="xlv" id="xlv"></div>
 <div class="rgrid">
 <div class="rcard"><h3>Your irreplaceability layers</h3><p class="ps">Each slice is one layer of your self-learning system: the bigger the slice, the stronger the layer. <span id="dashnote">The dashed line is the average for your generation.</span></p>
 <div class="rose"><svg id="rose" viewBox="0 0 320 320" role="img" aria-label="Your scores by layer"></svg><ul id="rleg" class="rleg"></ul></div></div>
@@ -257,6 +295,9 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.04em;margi
 </div>
 </div>
 <div class="weakbox" id="wbox"><p class="m" style="margin:0" id="wlab">Where to start</p><h3 id="wt"></h3><p id="ww"></p><ol id="wa"></ol></div>
+<div class="xsec"><p class="m" style="margin:0">Your four layers, explained</p><h3>What each score means and where to work</h3><p class="xi">Each layer learns at its own speed and in its own way. Read your score as a starting point for the next 90 days, not a grade. Page numbers refer to the Staying Irreplaceable report.</p><div class="xcards" id="xcards"></div></div>
+<div class="xsec"><p class="m" style="margin:0">Your next 90 days</p><h3 id="xpt">One layer at a time</h3><p class="xi" id="xpi"></p><div class="xplan" id="xplan"></div>
+<div class="xrep"><div><h4>The full report is coming soon</h4><p>Staying Irreplaceable explains every layer in detail, with the research behind it, a 90-day plan and four worksheets: the index, a learning sprint, your learning circle and a self-strategy canvas. Free, out in December 2026.</p></div><a class="btn" id="xrepa" style="cursor:default;background:transparent;border:1.5px solid #D4FF3A;color:#D4FF3A">Coming soon</a></div></div>
 <div class="share"><div><p class="m" style="margin:0">Share your result</p><p class="sharetxt" id="sharetxt"></p></div>
 <div class="sbtns"><a class="sbtn" id="shLi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 3V21H9z"/></svg>LinkedIn</a><button type="button" class="sbtn" id="shIg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</button></div>
 <p class="sharenote" id="sharenote">Sharing is optional. We don't know who shares.</p></div>
@@ -336,6 +377,37 @@ const ADV=[
 const LEADHI='Your index is high, but one layer is below 50. A self-learning system is only as strong as its weakest layer: fix that one first.';
 const LEAD0='Every statement is completely true for you. Your self-learning system works at full strength right now.';
 const LEAD={'No system yet':'You do not have a self-learning system yet: your learning follows the news more than a plan. That is common, and it is the easiest place to start from.','System in progress':'You have parts of a self-learning system. The fastest gain now is your weakest layer, not more of what already works.','Working system':'Your self-learning system works. Keep it running and retake the index every quarter.'};
+
+const REPORT='/stack/staying-irreplaceable/',REPORT_READY=false;
+const SHORT=['You either cannot keep up with new tools or you are drowning in them.','You take in a lot but create little.','You learn fast, but not always in your own direction.','The other layers will not work on a tired brain.'];
+const BAND=v=>v<40?'Starting point':v<70?'Developing':'Strong';
+const XL=[
+ {role:'Keeps you current',pages:'pp. 19–24',m:'How you find, filter and learn AI and digital tools. It changes fastest, so the goal is not to know every tool but to go deep on a few and have a filter for the rest.',
+  b:['New tools pass you by, or there are so many that you skim them all. One focused week changes this faster than daily scrolling.','You use tools, but without a filter or a rhythm. Depth beats breadth here: fewer tools, learned properly.','You go deep on the tools that matter and have people who filter the rest for you. Keep the rhythm; don\'t chase every launch.'],
+  a:[['Run a learning sprint: one week, one ecosystem, one real result','p. 21 · worksheet B'],['Pick 5–10 practitioners who test tools for you','p. 22 · worksheet C'],['Try a tool when three people you trust mention it','p. 20']]},
+ {role:'Makes you better',pages:'pp. 25–30',m:'How you learn: reading in depth, making sense of ideas and turning them into something you can use. Meta-skills decide how fast you learn everything else.',
+  b:['You take in more than you use: posts, videos and summaries, but little changes by the end of the week. Learning sticks when you give it back out.','You learn well, but much of it stays at the input stage. The gain is in processing and creating.','You turn what you learn into practice and connect ideas across fields. This is the layer AI amplifies most.'],
+  a:[['Use Input → Process → Create: go deep, write it in your own words, then use it','pp. 29–30'],['Finish one full book or course a month, not only summaries','p. 30'],['Explain one new idea to someone in a minute','p. 30']]},
+ {role:'Makes you irreplaceable',pages:'pp. 31–35',m:'Where you are going and why: your domain, your strengths, your direction, and what you give to AI versus what you keep. Without it, fast learning can still run in the wrong direction.',
+  b:['Your learning follows the news more than your own direction. This is the most skipped layer, and the one that gives every other layer a purpose.','You have a sense of direction, but it is not written down or tested. Making it explicit focuses everything else.','You know your domain, your strengths and where you are heading. Review it every quarter as work changes.'],
+  a:[['Write your direction in one line: I help [whom] to [do what], so that [what changes]','p. 33'],['Fill in the self-strategy canvas in one sitting','p. 52 · worksheet D'],['Decide what you give to AI and what you always check yourself','p. 32']]},
+ {role:'The foundation',pages:'pp. 36–43',m:'Sleep, movement, recovery and focus: your brain capital. Every other layer runs on it. A learning system built on an exhausted brain will not last a quarter.',
+  b:['Your foundation is running low. Start here before any sprint: the other layers will not hold on a tired brain.','Your foundation works on good days, not every day. One protected habit makes the rest of the stack steadier.','Your foundation is strong. Protect it when work gets busy: it is the first thing to go under pressure.'],
+  a:[['Check your brain battery: where are you today?','p. 41'],['Keep one foundation habit for 30 days: sleep, movement, recovery or focus','p. 38'],['Practise thinking hygiene: think first, then ask AI','p. 42']]}];
+const XLEV=[['No system yet','0–39','Learning follows the news more than a plan. The easiest place to start: one layer, one habit.','#FFDDBE'],['System in progress','40–69, or 70+ with a layer under 50','Parts of a system are in place. The fastest gain is your weakest layer, not more of what already works.','#DCE1FB'],['Working system','70–100, every layer 50+','A balanced system that keeps you learning on your own. Keep it running and retake the index every quarter.','#E9F6B5']];
+function extra(lv,L,w){
+ $('xlv').innerHTML=XLEV.map(x=>`<div class="${x[0]===L?'on':''}" style="background:${x[3]}"><small>${x[1]}</small><b>${x[0]}${x[0]===L?' · you':''}</b><p>${x[2]}</p></div>`).join('');
+ const ord=[0,1,2,3];
+ $('xcards').innerHTML=ord.map(i=>{const v=lv[i],k=v<40?0:v<70?1:2,X=XL[i];return `<div id="xc${i}" class="xc${i===w&&v<100?' weak':''}" style="background:${LAYERS[i].bg}"><div class="xch"><div><h4>${LAYERS[i].k}${i===w&&v<100?'<span class="xtag">Start here</span>':''}</h4><p class="xr">${X.role}</p><span class="xband">${BAND(v)}</span></div><span class="xs">${v}</span></div><p class="xm">${X.m}</p><p class="xy"><b>Your score:</b> ${X.b[k]}</p><h5>Where to work</h5><ol>${X.a.map(a=>`<li>${a[0]} <span>· ${a[1]}</span></li>`).join('')}</ol>${REPORT_READY?`<a href="${REPORT}">Read the chapter in the report, ${X.pages} →</a>`:`<p class="xsoon">In the report: ${X.pages}. The full report is coming soon.</p>`}</div>`}).join('');
+ const brainFirst=lv[3]<50;
+ $('xpt').textContent=brainFirst?'Foundation first, then build':'Start with '+LAYERS[w].k+', then build';
+ $('xpi').textContent=brainFirst?'Your brain health score is under 50, so the plan starts there. After 90 days you have the foundations of a system: take the index again and compare.':'The report\'s 90-day plan, adjusted to your result. After 90 days you have the foundations of a system: take the index again and compare.';
+ const m1=brainFirst?['Keep one foundation habit every day','Check your brain battery each week','Practise one thinking-hygiene habit']:[XL[w].a[0][0],XL[w].a[1][0],'Keep one foundation habit: sleep, movement, recovery or focus'];
+ const m2=w===1&&!brainFirst?['Run a learning sprint in a new ecosystem','Finish one full book or course','Join one community']:w===0&&!brainFirst?['Start an Input → Process → Create habit','Finish one full book or course','Join one community']:['Run a learning sprint in a new ecosystem','Start an Input → Process → Create habit','Join one community'];
+ const m3=['Teach or publish something you learned',w===2&&!brainFirst?'Review your self-strategy canvas':'Write your one-line direction','Retake the index and compare'];
+ $('xplan').innerHTML=[['Days 1–30','Focus',m1],['Days 31–60','Build',m2],['Days 61–90','Compound',m3]].map(p=>`<div class="xp"><b>${p[0]}</b><h4>${p[1]}</h4><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ if(REPORT_READY){const x=$('xrepa');x.href=REPORT;x.textContent='Get the report →';x.removeAttribute('style')}
+}
 function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)=>s+ans[li+'-'+qi]*25,0)/5)),idx=Math.round(lv.reduce((a,b)=>a+b,0)/4),w=lv.lastIndexOf(Math.min(...lv)),L=level(idx,lv);
  $('rnum').textContent=idx;$('rlvl').textContent=L;$('rlvl').style.background=L==='No system yet'?'#FFB877':L==='Working system'?'#D4FF3A':'#A9B6FF';$('rlvl').style.color='#0E1222';$('rlead').textContent=lv.every(v=>v===100)?LEAD0:(idx>=70&&L!=='Working system')?LEADHI:LEAD[L];
  const gk=['z','y','x','b'][ab[0]],gn=['Gen Z','Millennials','Gen X','Boomers'][ab[0]];
@@ -349,7 +421,7 @@ function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)
  lv.forEach((v,i)=>{const a0=-Math.PI/2+i*Math.PI/2,a1=a0+Math.PI/2;g+=`<path d="${arc(R(v),a0,a1)}" fill="${RC[i]}" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>`;
   const r=R(gl[i]),q=(a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];const[x0,y0]=q(a0),[x1,y1]=q(a1);if(okG)g+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" fill="none" stroke="#0E1222" stroke-width="2" stroke-dasharray="4 4"/>`});
  g+=`<circle cx="${C}" cy="${C}" r="20" fill="#0E1222"/><text x="${C}" y="${C+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#FCFBF8" font-family="Inter Tight,system-ui,sans-serif">${idx}</text>`;
- $('rose').innerHTML=g;
+ $('rose').innerHTML=g;extra(lv,L,w);
  const lm=okG?moe(GG.n):0,df=(a,b)=>{const d=a-b;return Math.abs(d)<=lm?'<span>about the same as</span>':d>0?`<span class="up">+${d} vs</span>`:`<span class="dn">${d} vs</span>`};
  $('rleg').innerHTML=lv.map((v,i)=>`<li><i style="background:${RC[i]}"></i><span>${LAYERS[i].k}${i===w?' · <b style="font-size:13px">start here</b>':''}${okG?`<small>${df(v,gl[i])} ${gn} (${gl[i]})</small>`:''}</span><b>${v}</b></li>`).join('');
  const nd=(n)=>`<span class="ndt">Not enough data yet · ${n}/${MIN}</span>`;
@@ -367,11 +439,11 @@ function showResult(){const lv=LAYERS.map((L,li)=>Math.round(L.q.reduce((s,_,qi)
   $('againt').textContent='Take the index again in three months and compare.';}
  else if(work){$('wlab').textContent='Your next edge';$('wt').textContent=LAYERS[w].k+' · '+lv[w];
   $('ww').textContent='Your self-learning system works. This is your lowest layer, though not a weak one: a little attention here keeps the whole system balanced.';
-  $('wa').innerHTML=[ADV[w].a[0],'Retake the index in three months to check that nothing has slipped.','Share what works for you: teach one of your practices to a colleague or a friend.'].map(x=>`<li>${esc(x)}</li>`).join('');
+  $('ww').innerHTML=esc($('ww').textContent)+` <a href="#xc${w}">What it means and where to work ↓</a>`;$('wa').innerHTML='';
   $('againt').textContent='Keep your system running, then take the index again in three months and compare.';}
  else{$('wlab').textContent='Where to start';$('wt').textContent=LAYERS[w].k+(w===3?': the foundation':'')+' · '+lv[w]+(okG&&gl[w]-lv[w]>lm?` (${gl[w]-lv[w]} below ${gn})`:'');
-  $('ww').textContent=lv[w]>=60?'This is your lowest layer, though not a weak one. Small, regular steps here will raise your whole index.':ADV[w].w;
-  $('wa').innerHTML=ADV[w].a.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('ww').innerHTML=(lv[w]>=60?'Your lowest layer, though not a weak one.':esc(SHORT[w]))+` <a href="#xc${w}">What it means and where to work ↓</a>`;
+  $('wa').innerHTML='';
   $('againt').textContent='Put the next 90 days into your weakest layer, then take the index again and compare.';};
  const SURL='https://annaambrozevich.com/irreplaceability-index/test/',STXT=`My Irreplaceability Index is ${idx}/100: ${L.toLowerCase()}. What's yours? A free 5-minute test on how ready your self-learning system is for the age of AI.`;
  $('sharetxt').textContent='“'+STXT+'”';
