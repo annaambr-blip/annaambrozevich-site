@@ -1,9 +1,9 @@
 /* Shared header navigation: Human OS dropdown (desktop) and grouped links (mobile). */
 .navx{align-items:center;gap:clamp(16px,2.2vw,30px);font-size:15px;font-weight:500;white-space:nowrap}
-.navx>a,.navx .dd>a{color:#0E1222;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent;transition:border-color .2s}
+.navx>a,.navx .dd>a{display:inline-flex;align-items:center;line-height:1.3;color:#0E1222;text-decoration:none;padding-top:4px;padding-bottom:4px;border-bottom:2px solid transparent;transition:border-color .2s}
 .navx>a:hover,.navx>a.cur,.navx .dd>a:hover,.navx .dd>a.cur,.navx .dd:focus-within>a{border-color:#D4FF3A}
-.navx .dd{position:relative}
-.navx .dd>a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.navx .dd{position:relative;display:flex;align-items:center}
+.navx .dd>a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .navx .ddm{position:absolute;left:-18px;top:100%;padding-top:14px;display:none;z-index:50}
 .navx .dd:hover .ddm,.navx .dd:focus-within .ddm{display:block}
 .navx .ddm div{background:#FFFFFF;border:1px solid #E4DFD3;border-radius:16px;padding:8px;min-width:230px;box-shadow:0 12px 32px rgba(14,18,34,.10);display:flex;flex-direction:column}
