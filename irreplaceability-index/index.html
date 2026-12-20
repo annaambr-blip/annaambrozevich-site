@@ -158,6 +158,24 @@ body.pre .live .pretxt{display:block}
 .fleg i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .fleg b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.donut{grid-template-columns:1fr;justify-items:center}.fleg{width:100%}}
+
+.ins{margin-top:40px}
+.inshead h2{font-size:clamp(28px,3vw,40px);margin:8px 0 6px}
+.insgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.icard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.icard .ik{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0}
+.icard .ib{font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 2px;color:var(--ink)}
+.icard .ib small{font-size:.45em;font-weight:600;color:var(--mute);letter-spacing:0}
+.icard h3{font-size:19px;line-height:1.2;letter-spacing:-.02em;margin:0}
+.icard p{margin:0;font-size:14.5px;line-height:1.45;color:#3A3D4D}
+.icard .gr{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
+.icard .gr .bar{height:8px}
+.icard .gw{font-size:12.5px;color:var(--mute);margin:-2px 0 6px}
+.insnote{font-size:13px;color:var(--mute);margin:14px 0 0}
+.mapd{margin-top:34px}
+.mapd .body{padding-top:0}
+@media (max-width:1100px){.insgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.insgrid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/nav.css">
 </head>
@@ -186,19 +204,23 @@ body.pre .live .pretxt{display:block}
 <div class="pretxt"><p style="margin:14px 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em">Not enough data yet</p><p style="margin:0;font-size:15px;line-height:1.45">The global average appears once <b>30 people</b> have taken the index. <b id="sofar">0</b> so far.</p><div style="height:8px;border-radius:99px;background:#2A3048;margin-top:12px;overflow:hidden"><i id="pbar" style="display:block;height:100%;width:0;background:var(--li)"></i></div></div>
 <div class="numrow"><span class="big" id="avg">–</span><span class="of">/ 100 <span id="pm" style="font-size:.7em"></span></span></div>
 <span class="lvl" id="lvl"></span>
-<p class="livetxt"><b id="n">–</b> people · <b id="cn">–</b> countries on the map<br>Weakest layer worldwide: <b style="color:var(--li)" id="weak">–</b></p>
+<p class="livetxt"><b id="n">–</b> people from <b id="cn">–</b> countries<br>Weakest layer so far: <b style="color:var(--li)" id="weak">–</b></p>
 </div>
 </div>
 
+<section class="ins" id="insights" hidden>
+<div class="inshead"><p class="m" style="color:var(--mute)"><span class="dot"></span>Early insights · live</p><h2>What the first answers show</h2><p class="ps" id="insn"></p></div>
+<div class="insgrid">
+<article class="icard"><p class="ik">The four layers</p><p class="ib" id="iLb">–</p><h3 id="iLh"></h3><p id="iLp"></p></article>
+<article class="icard"><p class="ik">By generation</p><div id="iG"></div><h3 id="iGh"></h3><p id="iGp"></p></article>
+<article class="icard"><p class="ik">AI in daily life</p><p class="ib" id="iAb">–</p><h3 id="iAh"></h3><p id="iAp"></p></article>
+<article class="icard"><p class="ik">Learning systems</p><p class="ib" id="iSb">–</p><h3 id="iSh"></h3><p id="iSp"></p></article>
+</div>
+<p class="insnote">These are the people who chose to take the index, not whole countries or generations. Every insight updates as new answers come in.</p>
+</section>
 <div class="chips" role="group" aria-label="Filter by generation">
 <button class="chip" aria-pressed="true" data-k="all">All generations</button><button class="chip" aria-pressed="false" data-k="z">Gen Z · 18–29</button><button class="chip" aria-pressed="false" data-k="y">Millennials · 30–45</button><button class="chip" aria-pressed="false" data-k="x">Gen X · 46–61</button><button class="chip" aria-pressed="false" data-k="b">Boomers · 62+</button>
 </div>
-<div class="mapbox">
-<p class="m" style="margin:4px 6px 0">Average index of respondents by country, 0–100</p>
-<div class="fig" id="fig"><div class="plaque" id="plaque"><b>Loading live data…</b></div><svg id="map" viewBox="0 0 960 470" role="img" aria-label="World map of the average Irreplaceability Index by country"></svg><div class="tip" id="tip" hidden></div></div>
-<div class="legend" id="legend"></div>
-</div>
-
 <div class="grid4">
 <div class="panel"><p class="m" style="margin:0">1 · The four layers, 0–100</p><h3 id="lh">The four layers</h3><p class="ps">Average score for each layer of The Self-Learning Stack.</p><div id="layers"></div></div>
 <div class="panel"><p class="m" style="margin:0">2 · Hope or fear</p><h3 id="dh">How people feel about AI</h3><div id="feelnd"></div><div id="feel" class="donut"><svg id="fbar" viewBox="0 0 200 200" role="img" aria-label="How people feel about AI"></svg><div class="fleg" id="fleg"></div></div>
@@ -206,6 +228,15 @@ body.pre .live .pretxt{display:block}
 <div class="panel"><p class="m" style="margin:0">3 · By generation</p><h3 id="gh">By generation</h3><p class="ps">Average index by generation, and the weakest layer of each.</p><div id="gens"></div></div>
 <div class="panel"><p class="m" style="margin:0"><span class="dot"></span>4 · Latest participants</p><h3>New countries appear as answers come in</h3><p class="ps">Anonymous results, live. A country joins the map from 30 answers.</p><ul class="feed" id="feed"></ul></div>
 </div>
+<details class="acc mapd" id="mapd"><summary><span class="m">World map</span><span class="sum">Countries appear one by one, from 30 answers each</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body"><div class="mapbox">
+<p class="m" style="margin:4px 6px 0">Average index of respondents by country, 0–100</p>
+<div class="fig" id="fig"><div class="plaque" id="plaque"><b>Loading live data…</b></div><svg id="map" viewBox="0 0 960 470" role="img" aria-label="World map of the average Irreplaceability Index by country"></svg><div class="tip" id="tip" hidden></div></div>
+<div class="legend" id="legend"></div>
+</div>
+
+</div></details>
+
 
 </div></div>
 
@@ -262,7 +293,7 @@ function panels(){
  const A=J.all,g=role==='all'?A:J.G[role];
  // live card
  if(A.n>=MIN){document.body.classList.remove('pre');$('avg').textContent=A.avg;$('pm').textContent='± '+moe(A.n);$('lvl').textContent=level(A.avg,A.layers);
-  $('n').textContent=A.n.toLocaleString('en-US');$('cn').textContent=Object.values(J.D).filter(v=>v[1]>=MIN).length;$('weak').textContent=LAYERS[A.layers.indexOf(Math.min(...A.layers))].k;}
+  $('n').textContent=A.n.toLocaleString('en-US');$('cn').textContent=Object.keys(J.D).length;$('weak').textContent=LAYERS[A.layers.indexOf(Math.min(...A.layers))].k;}
  else{document.body.classList.add('pre');$('sofar').textContent=A.n;$('pbar').style.width=Math.min(100,A.n/MIN*100)+'%';}
  // 1 layers
  if(g&&g.n>=MIN){$('layers').innerHTML=bars(g.layers);$('lh').textContent=LAYERS[g.layers.indexOf(Math.min(...g.layers))].k+' is the weakest layer';}
@@ -283,9 +314,35 @@ function panels(){
  const ok=GENS.filter(([k])=>J.G[k].n>=MIN);
  $('gens').innerHTML=GENS.map(([k,n])=>{const G=J.G[k];if(G.n<MIN)return `<div class="row" style="grid-template-columns:140px minmax(0,1fr) auto"><span>${n}</span><span style="font-size:13px;color:var(--mute)">Not enough data yet · ${G.n} of ${MIN}</span><span></span></div>`;
   const wk=LAYERS[G.layers.indexOf(Math.min(...G.layers))].k;return `<div class="row" style="grid-template-columns:140px minmax(0,1fr) 40px;${role===k?'font-weight:800':''}"><span>${n}</span><div class="bar"><i style="width:${G.avg}%;background:${role===k?'var(--c5)':'var(--c3)'}"></i></div><span class="v">${G.avg}</span></div><p style="margin:-2px 0 6px 0;font-size:13px;color:var(--mute)">Weakest layer: ${wk} · ± ${moe(G.n)}</p>`}).join('');
- $('gh').textContent=ok.length>=2?(()=>{const s=ok.map(([k,n])=>[J.G[k].avg,n.split(' ·')[0]]).sort((a,b)=>b[0]-a[0]);return s[0][0]-s[s.length-1][0]>moe(Math.min(...ok.map(([k])=>J.G[k].n)))?`${s[0][1]} score highest so far`:'No clear gap between generations yet'})():'Each generation appears from '+MIN+' answers';
+ $('gh').textContent=ok.length>=2?(()=>{const s=ok.map(([k,n])=>[J.G[k].avg,n.split(' ·')[0]]).sort((a,b)=>b[0]-a[0]);const ns=ok.map(([k])=>J.G[k].n),hi=ok.reduce((a,[k])=>J.G[k].avg>J.G[a].avg?k:a,ok[0][0]),lo=ok.reduce((a,[k])=>J.G[k].avg<J.G[a].avg?k:a,ok[0][0]),m=1.96*sd()*Math.sqrt(1/J.G[hi].n+1/J.G[lo].n);return s[0][0]-s[s.length-1][0]>m?`${s[0][1]} score highest so far`:'No clear gap between generations yet'})():'Each generation appears from '+MIN+' answers';
+ insights();
  // 4 feed
  $('feed').innerHTML=J.feed.length?J.feed.map(([g,c,v])=>`<li><span>${esc(g)} · ${esc(nm(c))}</span><b>${esc(v)}</b></li>`).join(''):'<li><span>No answers yet. <a href="test/" style="color:var(--ink);font-weight:700">Be the first →</a></span><b></b></li>';
+}
+
+function insights(){
+ const A=J.all;if(!A||A.n<MIN){$('insights').hidden=true;return}
+ $('insights').hidden=false;$('insn').textContent=`${A.n.toLocaleString('en-US')} people from ${Object.keys(J.D).length} countries so far.`;
+ const L=A.layers,hi=L.indexOf(Math.max(...L)),lo=L.indexOf(Math.min(...L));
+ $('iLb').innerHTML=`${L[hi]} <small>vs</small> ${L[lo]}`;
+ $('iLh').textContent=`${LAYERS[hi].k} lead, ${LAYERS[lo].k} lags`;
+ $('iLp').textContent=LAYERS[lo].k==='Brain health'?'People keep up with new tools faster than they look after the brain that runs them: sleep, movement, real breaks.':`${LAYERS[lo].k} is the layer with the most room to grow.`;
+ const ok=GENS.filter(([k])=>J.G[k]&&J.G[k].n>=MIN);
+ if(ok.length){
+  $('iG').innerHTML=ok.map(([k,n])=>{const G=J.G[k],w=G.layers.indexOf(Math.min(...G.layers));return `<div class="gr"><span>${n.split(' ·')[0]}</span><div class="bar"><i style="width:${G.avg}%;background:var(--c4)"></i></div><span class="v">${G.avg}</span></div><p class="gw">Weakest: ${LAYERS[w].k} (${G.layers[w]})</p>`}).join('');
+  const ws=ok.map(([k])=>{const G=J.G[k];return G.layers.indexOf(Math.min(...G.layers))});
+  $('iGh').textContent=ok.length>1?(new Set(ws).size>1?'Each generation has its own weak spot':`${LAYERS[ws[0]].k} is the weak spot for every generation`):`${ok[0][1].split(' ·')[0]} is the first generation with enough answers`;
+  if(ok.length>1){const s=ok.map(([k,n])=>[J.G[k].avg,J.G[k].n,n.split(' ·')[0]]).sort((a,b)=>b[0]-a[0]),f=s[0],l=s[s.length-1],m=Math.round(1.96*sd()*Math.sqrt(1/f[1]+1/l[1]));
+   $('iGp').textContent=f[0]-l[0]>m?`${f[2]} score highest so far, beyond the margin of error.`:`${f[2]} score a little higher so far, but the gap is within the margin of error (±${m}).`}
+  else $('iGp').textContent='Other generations appear from '+MIN+' answers each.';
+ }else{$('iG').innerHTML='';$('iGh').textContent='Generations appear from '+MIN+' answers each';$('iGp').textContent='';}
+ const AI=J.ai||{},an=Object.values(AI).reduce((x,v)=>x+v[0],0),d=AI['Every day']||[0,0];
+ if(an>=MIN){const rest=an-d[0],ra=rest?Math.round(Object.entries(AI).filter(([k])=>k!=='Every day').reduce((x,[,v])=>x+v[0]*v[1],0)/rest):0;
+  $('iAb').textContent=Math.round(d[0]/an*100)+'%';$('iAh').textContent='use AI every day';
+  $('iAp').textContent=rest?`Their average index is ${d[1]}. Those who use AI less often score ${ra}${rest<MIN?`, on a small sample of ${rest} people`:''}.`:`Their average index is ${d[1]}.`;}
+ const lv=A.levels||[0,0,0],ln=lv[0]+lv[1]+lv[2];
+ if(ln>=MIN){$('iSb').textContent=Math.round(lv[2]/ln*100)+'%';$('iSh').textContent='already have a working system';
+  $('iSp').textContent=`${Math.round(lv[1]/ln*100)}% have a system in progress, ${Math.round(lv[0]/ln*100)}% have no system yet. Many came after my talks on learning, so this group learns more than most.`;}
 }
 document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.k;document.querySelectorAll('.chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();panels()}));
 const fig=$('fig'),tip=$('tip');
