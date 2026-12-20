@@ -161,7 +161,7 @@ body.pre .live .pretxt{display:block}
 
 .ins{margin-top:40px}
 .inshead h2{font-size:clamp(28px,3vw,40px);margin:8px 0 6px}
-.insgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.insgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
 .icard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .icard .ik{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0}
 .icard .ib{font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 2px;color:var(--ink)}
@@ -171,11 +171,40 @@ body.pre .live .pretxt{display:block}
 .icard .gr{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
 .icard .gr .bar{height:8px}
 .icard .gw{font-size:12.5px;color:var(--mute);margin:-2px 0 6px}
+.icard{padding:22px 24px 22px;gap:12px}
+.icard h3{font-size:clamp(20px,1.8vw,23px)}
+.ifoot{font-size:13.5px!important;color:var(--mute)!important}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 12px;align-items:end;margin:0 0 10px}
+.lr .nm{font-size:15px;font-weight:700;color:var(--ink)}
+.lr .nm span{font-weight:400;color:var(--mute);font-size:13.5px}
+.lr .v{font-weight:800;text-align:right;font-size:15px}
+.lr .bar{grid-column:1/-1;height:10px;border-radius:99px;background:#ECE8DF;overflow:hidden}
+.lr .bar i{display:block;height:100%;border-radius:99px}
+.lr.hi .nm::after{content:"  strongest";font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--c5)}
+.lr.lo .nm::after{content:"  weakest";font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#C2410C}
+.gk{display:flex;gap:16px;font-size:13px;color:var(--mute);margin:-2px 0 10px}
+.gk i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.g2{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center;margin:0 0 10px}
+.g2 .nm{font-size:14px;font-weight:700;line-height:1.2}
+.g2 .nm span{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.g2 .bb{display:flex;flex-direction:column;gap:4px}
+.g2 .bb div{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:12.5px;font-weight:700}
+.g2 .bb i{display:block;height:8px;border-radius:99px}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin:4px 0 6px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#E4DFD3}
+.dots i.on{background:var(--c4)}
+.seg{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:4px 0 12px}
+.seg div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;min-width:0}
+.lvk{display:flex;flex-direction:column;gap:8px}
+.lvk div{display:grid;grid-template-columns:14px minmax(0,1fr) 44px;gap:10px;align-items:start;font-size:14px;line-height:1.35}
+.lvk i{width:14px;height:14px;border-radius:4px;margin-top:2px}
+.lvk b{text-align:right}
+.lvk span small{display:block;color:var(--mute);font-size:12.5px}
+@media (max-width:480px){.g2{grid-template-columns:1fr}.dots{gap:3px}}
 .insnote{font-size:13px;color:var(--mute);margin:14px 0 0}
 .mapd{margin-top:34px}
 .mapd .body{padding-top:0}
-@media (max-width:1100px){.insgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.insgrid{grid-template-columns:1fr}}
+@media (max-width:800px){.insgrid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/nav.css">
 </head>
@@ -209,14 +238,14 @@ body.pre .live .pretxt{display:block}
 </div>
 
 <section class="ins" id="insights" hidden>
-<div class="inshead"><p class="m" style="color:var(--mute)"><span class="dot"></span>Early insights · live</p><h2>What the first answers show</h2><p class="ps" id="insn"></p></div>
+<div class="inshead"><p class="m" style="color:var(--mute)"><span class="dot"></span>Live</p><h2>Insights</h2><p class="ps" id="insn"></p></div>
 <div class="insgrid">
-<article class="icard"><p class="ik">The four layers</p><p class="ib" id="iLb">–</p><h3 id="iLh"></h3><p id="iLp"></p></article>
-<article class="icard"><p class="ik">By generation</p><div id="iG"></div><h3 id="iGh"></h3><p id="iGp"></p></article>
-<article class="icard"><p class="ik">AI in daily life</p><p class="ib" id="iAb">–</p><h3 id="iAh"></h3><p id="iAp"></p></article>
-<article class="icard"><p class="ik">Learning systems</p><p class="ib" id="iSb">–</p><h3 id="iSh"></h3><p id="iSp"></p></article>
+<article class="icard"><p class="ik">01 · Four layers of learning</p><h3 id="iLh"></h3><div id="iL"></div><p class="ifoot" id="iLp"></p></article>
+<article class="icard"><p class="ik">02 · Gen Z and Millennials</p><h3 id="iGh"></h3><div id="iG"></div><p class="ifoot" id="iGp"></p></article>
+<article class="icard"><p class="ik">03 · AI in daily life</p><h3 id="iAh"></h3><div id="iA"></div><p class="ifoot" id="iAp"></p></article>
+<article class="icard"><p class="ik">04 · Learning systems</p><h3 id="iSh"></h3><div id="iS"></div><p class="ifoot" id="iSp"></p></article>
 </div>
-<p class="insnote">These are the people who chose to take the index, not whole countries or generations. Every insight updates as new answers come in.</p>
+<p class="insnote">These are the people who chose to take the index, not whole countries or generations. The insights update as new answers come in.</p>
 </section>
 <div class="chips" role="group" aria-label="Filter by generation">
 <button class="chip" aria-pressed="true" data-k="all">All generations</button><button class="chip" aria-pressed="false" data-k="z">Gen Z · 18–29</button><button class="chip" aria-pressed="false" data-k="y">Millennials · 30–45</button><button class="chip" aria-pressed="false" data-k="x">Gen X · 46–61</button><button class="chip" aria-pressed="false" data-k="b">Boomers · 62+</button>
@@ -322,27 +351,34 @@ function panels(){
 
 function insights(){
  const A=J.all;if(!A||A.n<MIN){$('insights').hidden=true;return}
- $('insights').hidden=false;$('insn').textContent=`${A.n.toLocaleString('en-US')} people from ${Object.keys(J.D).length} countries so far.`;
+ $('insights').hidden=false;$('insn').textContent=`Based on ${A.n.toLocaleString('en-US')} people from ${Object.keys(J.D).length} countries so far.`;
+ const PL=[['Tools','keeping up with AI tools'],['Meta-skills','learning how to learn'],['Self-strategy','knowing where you are going'],['Brain health','sleep, movement, rest and focus']];
  const L=A.layers,hi=L.indexOf(Math.max(...L)),lo=L.indexOf(Math.min(...L));
- $('iLb').innerHTML=`${L[hi]} <small>vs</small> ${L[lo]}`;
- $('iLh').textContent=`${LAYERS[hi].k} lead, ${LAYERS[lo].k} lags`;
- $('iLp').textContent=LAYERS[lo].k==='Brain health'?'People keep up with new tools faster than they look after the brain that runs them: sleep, movement, real breaks.':`${LAYERS[lo].k} is the layer with the most room to grow.`;
- const ok=GENS.filter(([k])=>J.G[k]&&J.G[k].n>=MIN);
- if(ok.length){
-  $('iG').innerHTML=ok.map(([k,n])=>{const G=J.G[k],w=G.layers.indexOf(Math.min(...G.layers));return `<div class="gr"><span>${n.split(' ·')[0]}</span><div class="bar"><i style="width:${G.avg}%;background:var(--c4)"></i></div><span class="v">${G.avg}</span></div><p class="gw">Weakest: ${LAYERS[w].k} (${G.layers[w]})</p>`}).join('');
-  const ws=ok.map(([k])=>{const G=J.G[k];return G.layers.indexOf(Math.min(...G.layers))});
-  $('iGh').textContent=ok.length>1?(new Set(ws).size>1?'Each generation has its own weak spot':`${LAYERS[ws[0]].k} is the weak spot for every generation`):`${ok[0][1].split(' ·')[0]} is the first generation with enough answers`;
-  if(ok.length>1){const s=ok.map(([k,n])=>[J.G[k].avg,J.G[k].n,n.split(' ·')[0]]).sort((a,b)=>b[0]-a[0]),f=s[0],l=s[s.length-1],m=Math.round(1.96*sd()*Math.sqrt(1/f[1]+1/l[1]));
-   $('iGp').textContent=f[0]-l[0]>m?`${f[2]} score highest so far, beyond the margin of error.`:`${f[2]} score a little higher so far, but the gap is within the margin of error (±${m}).`}
-  else $('iGp').textContent='Other generations appear from '+MIN+' answers each.';
+ $('iLh').textContent=lo===3?'People keep up with AI tools better than they look after their brain':`${PL[hi][1][0].toUpperCase()+PL[hi][1].slice(1)} is strongest, ${PL[lo][1]} weakest`;
+ $('iL').innerHTML=L.map((v,i)=>`<div class="lr${i===hi?' hi':i===lo?' lo':''}"><span class="nm">${PL[i][0]} <span>· ${PL[i][1]}</span></span><span class="v">${v}</span><div class="bar"><i style="width:${v}%;background:${LAYERS[i].bar}"></i></div></div>`).join('');
+ $('iLp').textContent='Average score out of 100 for each layer of The Self-Learning Stack.';
+ const ok=GENS.filter(([k])=>J.G[k]&&J.G[k].n>=MIN).slice(0,2);
+ if(ok.length===2){
+  const [ga,gb]=ok.map(([k,n])=>[J.G[k],n.split(' ·')[0]]),C2=['var(--c4)','#FFB877'];
+  $('iG').innerHTML=`<div class="gk"><span><i style="background:${C2[0]}"></i>${ga[1]}</span><span><i style="background:${C2[1]}"></i>${gb[1]}</span></div>`+PL.map((p,i)=>`<div class="g2"><span class="nm">${p[0]}<span>${p[1]}</span></span><div class="bb">${[ga,gb].map((g,j)=>`<div><i style="width:${g[0].layers[i]}%;background:${C2[j]}"></i><span>${g[0].layers[i]}</span></div>`).join('')}</div></div>`).join('');
+  const wa=ga[0].layers.indexOf(Math.min(...ga[0].layers)),wb=gb[0].layers.indexOf(Math.min(...gb[0].layers));
+  $('iGh').textContent=wa!==wb?`${ga[1]} struggle most with ${PL[wa][0].toLowerCase()==='brain health'?'brain health':PL[wa][1]}. ${gb[1]}, with ${PL[wb][0].toLowerCase()==='brain health'?'brain health':PL[wb][1]}`:`Both generations struggle most with ${PL[wa][1]}`;
+  const m=Math.round(1.96*sd()*Math.sqrt(1/ga[0].n+1/gb[0].n)),dif=Math.abs(ga[0].avg-gb[0].avg);
+  $('iGp').textContent=`Overall: ${ga[1]} ${ga[0].avg}, ${gb[1]} ${gb[0].avg} out of 100. ${dif>m?'A clear gap.':'The overall gap is within the margin of error (±'+m+'), so read it with care.'}`;
  }else{$('iG').innerHTML='';$('iGh').textContent='Generations appear from '+MIN+' answers each';$('iGp').textContent='';}
  const AI=J.ai||{},an=Object.values(AI).reduce((x,v)=>x+v[0],0),d=AI['Every day']||[0,0];
- if(an>=MIN){const rest=an-d[0],ra=rest?Math.round(Object.entries(AI).filter(([k])=>k!=='Every day').reduce((x,[,v])=>x+v[0]*v[1],0)/rest):0;
-  $('iAb').textContent=Math.round(d[0]/an*100)+'%';$('iAh').textContent='use AI every day';
-  $('iAp').textContent=rest?`Their average index is ${d[1]}. Those who use AI less often score ${ra}${rest<MIN?`, on a small sample of ${rest} people`:''}.`:`Their average index is ${d[1]}.`;}
+ if(an>=MIN){const pct=Math.round(d[0]/an*100),rest=an-d[0],ra=rest?Math.round(Object.entries(AI).filter(([k])=>k!=='Every day').reduce((x,[,v])=>x+v[0]*v[1],0)/rest):0;
+  $('iAh').textContent=`${pct} in every 100 people use AI every day`;
+  $('iA').innerHTML='<div class="dots" aria-hidden="true">'+Array.from({length:100},(_,i)=>`<i${i<pct?' class="on"':''}></i>`).join('')+'</div>';
+  $('iAp').textContent=`Daily users score ${d[1]} out of 100 on average.`+(rest?` Those who use AI less often score ${ra}${rest<MIN?`, but there are only ${rest} of them so far`:''}.`:'');}
  const lv=A.levels||[0,0,0],ln=lv[0]+lv[1]+lv[2];
- if(ln>=MIN){$('iSb').textContent=Math.round(lv[2]/ln*100)+'%';$('iSh').textContent='already have a working system';
-  $('iSp').textContent=`${Math.round(lv[1]/ln*100)}% have a system in progress, ${Math.round(lv[0]/ln*100)}% have no system yet. Many came after my talks on learning, so this group learns more than most.`;}
+ if(ln>=MIN){const P=lv.map(x=>Math.round(x/ln*100)),SC=['#FFD9C7','#C3CCFF','#D4FF3A'];
+  $('iSh').textContent=`${P[2]}% already learn with a working system`;
+  $('iS').innerHTML='<div class="seg">'+[0,1,2].map(i=>P[i]?`<div style="flex:${Math.max(P[i],1)};background:${SC[i]}">${P[i]>=8?P[i]+'%':''}</div>`:'').join('')+'</div><div class="lvk">'+[
+   [2,'Working system','A score of 70 or more, with no weak layer'],
+   [1,'System in progress','A score of 40–69, or a high score with one weak layer'],
+   [0,'No system yet','A score under 40: learning follows the news']].map(([i,n,s])=>`<div><i style="background:${SC[i]}"></i><span><b style="text-align:left">${n}</b><small>${s}</small></span><b>${P[i]}%</b></div>`).join('')+'</div>';
+  $('iSp').textContent='Many people came after my talks on learning, so this group learns more than most.';}
 }
 document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.k;document.querySelectorAll('.chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();panels()}));
 const fig=$('fig'),tip=$('tip');
