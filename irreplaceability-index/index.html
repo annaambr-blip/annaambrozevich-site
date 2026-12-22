@@ -237,6 +237,16 @@ body.pre .live .pretxt{display:block}
 .trk .dt em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font:700 11px "Inter Tight",sans-serif;font-style:normal;color:var(--ink)}
 .sc{display:grid;grid-template-columns:104px minmax(0,1fr) 34px;gap:12px;font:500 10.5px "IBM Plex Mono",monospace;color:var(--mute);padding-top:6px}
 .scl{position:relative;height:14px}.scl span{position:absolute;transform:translateX(-50%)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);margin-top:6px}
+.col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0}
+.ct{width:100%;height:230px;background:#F4F1EA;border-radius:12px;display:flex;align-items:flex-end;overflow:hidden}
+.ct i{display:block;width:100%;border-radius:12px;font-style:normal}
+.ct b{display:block;padding-top:10px;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.03em}
+.cn{font-size:15px;font-weight:700;margin-top:8px;line-height:1.15}
+.cs{font-size:12.5px;color:var(--mute);line-height:1.25}
+.cm{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;min-height:14px;margin-top:2px}
+.col.hi .cm{color:#3F51C4}.col.lo .cm{color:#C2410C}
+@media (max-width:480px){.ct{height:170px}.cs{display:none}}
 </style>
 <link rel="stylesheet" href="/assets/nav.css">
 </head>
@@ -401,8 +411,9 @@ function insights(){
  const L=A.layers,hi=L.indexOf(Math.max(...L)),lo=L.indexOf(Math.min(...L));
  $('iLh').textContent=lo===3?'People keep up with AI tools better than they look after their brain':`${PL[hi][1][0].toUpperCase()+PL[hi][1].slice(1)} is strongest, ${PL[lo][1]} weakest`;
  const ST=[['#C3CCFF','#E3E7FB'],['#FFB09C','#FFE6DD'],['#D4FF3A','#F1F6D8']];
- $('iL').innerHTML='<div class="stk">'+[0,1,2].map(i=>`<div class="sl${i===hi?' hi':i===lo?' lo':''}" style="background:${ST[i][1]}"><span class="sn" style="background:${ST[i][0]}">${String(i+1).padStart(2,'0')}</span><span class="st"><b>${PL[i][0]}</b><small>${PL[i][1]}</small></span><span class="sv">${L[i]}</span></div>`).join('')+`<div class="sl fd${lo===3?' lo':hi===3?' hi':''}"><span class="st"><b>Brain health</b><small>${PL[3][1]} · the foundation</small></span><span class="sv">${L[3]}</span></div></div>`;
- $('iLp').textContent='Average score out of 100 for each layer of The Self-Learning Stack: three layers on one foundation.';
+ const CC=['#A9B6FF','#FFB09C','#D4FF3A','#0E1222'];
+ $('iL').innerHTML='<div class="cols">'+L.map((v,i)=>`<div class="col${i===hi?' hi':i===lo?' lo':''}"><div class="ct"><i style="height:${v}%;background:${CC[i]};color:${i===3?'#FCFBF8':'#0E1222'}"><b>${v}</b></i></div><span class="cn">${PL[i][0]}</span><span class="cs">${PL[i][1]}</span><span class="cm">${i===hi?'strongest':i===lo?'weakest':''}</span></div>`).join('')+'</div>';
+ $('iLp').textContent='Average score out of 100 for each layer of The Self-Learning Stack: three layers on one foundation, brain health.';
  const ok=GENS.filter(([k])=>J.G[k]&&J.G[k].n>=MIN).slice(0,2);
  if(ok.length===2){
   const [ga,gb]=ok.map(([k,n])=>[J.G[k],n.split(' ·')[0]]),C2=['var(--c4)','#FFB877'];
