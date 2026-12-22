@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Human OS · Anna Ambrozevich</title>
-<meta name="description" content="Human OS: an author ecosystem of original frameworks, research and practical tools for human development. Multipotentials and The Self-Learning Stack.">
+<meta name="description" content="Human OS: frameworks and tools for how people grow. Multipotentials, The Self-Learning Stack, the Irreplaceability Index and a free toolkit.">
 <meta property="og:title" content="Human OS · Anna Ambrozevich">
-<meta property="og:description" content="Human OS: an author ecosystem of original frameworks, research and practical tools for human development. Multipotentials and The Self-Learning Stack.">
+<meta property="og:description" content="Human OS: frameworks and tools for how people grow. Multipotentials, The Self-Learning Stack, the Irreplaceability Index and a free toolkit.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anna Ambrozevich">
 <meta property="og:url" content="https://annaambrozevich.com/human-os/">
@@ -274,6 +274,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .btn.lime{background:var(--lime);color:var(--navy)}
 .paths{margin-top:clamp(32px,4vw,48px)}
 #about{padding-top:clamp(64px,8vw,112px)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hc{display:flex;flex-direction:column;gap:10px;padding:clamp(24px,3vw,36px);border-radius:24px;text-decoration:none;color:inherit;min-height:230px;transition:transform .2s}
+.hc:hover{transform:translateY(-3px)}
+.hc .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.hc h3{font-size:clamp(26px,2.8vw,36px);font-weight:800;letter-spacing:-.035em;margin:0}
+.hc p{margin:0;font-size:17px;line-height:1.5;max-width:44ch}
+.hc .go{font-weight:600;margin-top:auto;padding-top:12px}
+@media (max-width:760px){.hgrid{grid-template-columns:1fr}}
 </style>
 <script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -286,11 +294,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <header class="band" id="hdr"><div class="wrap" style="position:relative">
   <a class="logo" href="#top">ANNA<br>AMBROZEVICH</a>
-  <nav class="main navx" aria-label="Main"><a href="/#about">About</a><div class="dd"><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="ddm"><div><a href="/multipotentials/">Multipotentials<small>Identity and life design</small></a><a href="/stack/">The Self-Learning Stack<small>Learning and human development</small></a><a href="/irreplaceability-index/">Irreplaceability Index<small>Self-assessment and live map</small></a><a href="/toolkit/digital-office-audit/">Toolkit<small>Free checklists to run yourself</small></a></div></div></div><a href="/stack/#reports">Insights</a><a href="/impact/">Impact</a><a href="/#contact">Work with me</a></nav>
+  <nav class="main navx" aria-label="Main"><a href="/#about">About</a><div class="dd"><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="ddm"><div><a href="/multipotentials/">Multipotentials<small>Identity and life design</small></a><a href="/stack/">The Self-Learning Stack<small>Learning and human development</small></a><a href="/irreplaceability-index/">Irreplaceability Index<small>Test and live results</small></a><a href="/toolkit/digital-office-audit/">Toolkit<small>Practical checklists, free</small></a></div></div></div><a href="/research/">Research</a><a href="/impact/">Impact</a><a href="/#contact">Work with me</a></nav>
   <div class="social"><a data-goatcounter-click="header-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="header-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav class="menu" id="menu" aria-label="Mobile">
-    <a href="/#about">About</a><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="msub"><a href="/multipotentials/">Multipotentials</a><a href="/stack/">The Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="/toolkit/digital-office-audit/">Toolkit</a></div><a href="/stack/#reports">Insights</a><a href="/impact/">Impact</a><a href="/#contact">Work with me</a>
+    <a href="/#about">About</a><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="msub"><a href="/multipotentials/">Multipotentials</a><a href="/stack/">The Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="/toolkit/digital-office-audit/">Toolkit</a></div><a href="/research/">Research</a><a href="/impact/">Impact</a><a href="/#contact">Work with me</a>
     <div class="msocial"><a data-goatcounter-click="menu-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="menu-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   </nav>
 </div></header>
@@ -298,52 +306,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <main id="top">
 <section class="band"><div class="wrap pagehero">
   <p class="eyebrow">Human OS</p>
-  <h1>Human development <span>by design</span></h1>
-  <p class="lead">Human OS is my author ecosystem: original frameworks, research and practical tools for how people grow, learn and adapt. It is not software and not an organisation. It is one way of thinking, applied in two directions.</p>
+  <h1>Frameworks and tools for <span>how people grow</span></h1>
+  <p class="lead">Human OS is everything I build around one question: how do people keep growing when the world changes faster than we can adapt?</p>
 </div></section>
 
 <section class="band sec" style="background:var(--paper)"><div class="wrap">
-  <div class="head">
-    <div><p class="eyebrow">Two directions</p><h2 class="h2">Two questions, one system</h2></div>
-    <p class="lead">Each direction starts with a question people ask themselves when the world changes faster than they can learn.</p>
-  </div>
-  <div class="duo hos">
-    <a class="panel hcard" href="/multipotentials/" style="background:var(--lav)" data-goatcounter-click="hos-mp">
-      <p class="eyebrow" style="color:var(--navy)"><span class="mark" aria-hidden="true"><i style="background:var(--navy)"></i><i style="background:var(--blue)"></i><i style="background:var(--coral)"></i><i style="background:var(--lime);box-shadow:inset 0 0 0 1.2px var(--navy)"></i></span>Identity systems</p>
-      <h3>Multipotentials</h3>
-      <p class="motto">Who am I becoming?</p>
-      <p>How to build one life out of many interests, roles and identities. A newsletter on Substack and a book in progress.</p>
-      <span class="go">Explore Multipotentials <span class="arr">→</span></span>
-    </a>
-    <a class="panel hcard" href="/stack/" style="background:var(--cream)" data-goatcounter-click="hos-stack">
-      <p class="eyebrow" style="color:var(--navy)">Learning systems</p>
-      <h3>The Self-Learning Stack</h3>
-      <p class="motto">How do I evolve?</p>
-      <p>Three layers of learning on one foundation, brain health. Applied to individuals, to institutions and to the language of skills.</p>
-      <span class="go">Explore the Stack <span class="arr">→</span></span>
-    </a>
-  </div>
-</div></section>
-
-<section class="band sec"><div class="wrap">
-  <div class="head">
-    <div><p class="eyebrow">Ways to apply it</p><h2 class="h2">From ideas to practice</h2></div>
-    <p class="lead">The same frameworks, in different formats. Statuses are honest: some are live, some are still being built.</p>
-  </div>
-  <div class="paths five">
-    <div class="path"><p class="k">Research</p><h3>Insight reports</h3><p>The Self-Learning Stack series: for individuals, for institutions and for skills policy.</p><p class="pm"><a class="link" href="/stack/#reports">See the reports <span class="arr">→</span></a></p></div>
-    <div class="path"><p class="k">Diagnostics</p><h3>Irreplaceability Index</h3><p>A five-minute self-assessment and a live map of anonymous results.</p><p class="pm"><a class="link" href="/irreplaceability-index/test/">Take the assessment <span class="arr">→</span></a></p></div>
-    <div class="path"><p class="k">Toolkit</p><h3>Digital office audit</h3><p>A free nine-step checklist to put your phone and laptop in order, with a PDF to download.</p><p class="pm"><a class="link" href="/toolkit/digital-office-audit/" data-goatcounter-click="hos-toolkit">Open the checklist <span class="arr">→</span></a></p></div>
-    <div class="path"><p class="k">Labs</p><h3>Hands-on formats</h3><p>Sessions where people and teams build their own system and a 90-day plan.</p><p class="st"><span class="soon rev">In development</span></p></div>
-    <div class="path"><p class="k">Licensing</p><h3>For facilitators</h3><p>Training and materials for people who want to bring the frameworks to their own groups.</p><p class="st"><span class="soon rev">Planned pilot</span></p></div>
-  </div>
-  <div class="cta" style="margin-top:28px"><a class="link" href="/#contact" data-goatcounter-click="hos-contact">Get in touch <span class="arr">→</span></a></div>
-</div></section>
-
-<section class="band sec" style="background:var(--stone)"><div class="wrap">
-  <div class="head" style="margin-bottom:0">
-    <div><p class="eyebrow">Separate from Human OS</p><h2 class="h2">Impact</h2></div>
-    <div><p class="lead">My leadership in global non-profit organisations and projects stays independent from Human OS and is not commercial.</p><p style="margin-top:20px"><a class="link" href="/impact/">See impact work <span class="arr">→</span></a></p></div>
+  <div class="hgrid">
+    <a class="hc" href="/multipotentials/" style="background:var(--lav)" data-goatcounter-click="hos-mp"><p class="k">Newsletter and book</p><h3>Multipotentials</h3><p>For people with many interests: how to build one life out of them.</p><span class="go">Explore <span class="arr">→</span></span></a>
+    <a class="hc" href="/stack/" style="background:var(--cream)" data-goatcounter-click="hos-stack"><p class="k">Framework and reports</p><h3>The Self-Learning Stack</h3><p>How to keep learning in the age of AI: three layers on one foundation, brain health.</p><span class="go">Explore <span class="arr">→</span></span></a>
+    <a class="hc" href="/irreplaceability-index/" style="background:var(--peach)" data-goatcounter-click="hos-index"><p class="k">Test and live results</p><h3>Irreplaceability Index</h3><p>A five-minute test of how you learn and adapt, and what everyone's answers show so far.</p><span class="go">See the results <span class="arr">→</span></span></a>
+    <a class="hc" href="/toolkit/digital-office-audit/" style="background:var(--stone)" data-goatcounter-click="hos-toolkit"><p class="k">Toolkit · Free</p><h3>Digital office audit</h3><p>A step-by-step checklist to get your phone and laptop in order, with a PDF to download.</p><span class="go">Open the checklist <span class="arr">→</span></span></a>
   </div>
 </div></section>
 </main>

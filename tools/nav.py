@@ -2,7 +2,7 @@
 
 Usage: python3 tools/nav.py
 Each page gets the same menu: About | Human OS (Multipotentials, Self-Learning Stack,
-Irreplaceability Index, Toolkit) | Insights | Impact | Work with me. Desktop and mobile menus
+Irreplaceability Index, Toolkit) | Research | Impact | Work with me. Desktop and mobile menus
 are rewritten in place; everything else on the page is left untouched.
 """
 import re
@@ -21,13 +21,14 @@ PAGES = {
     "irreplaceability-index/index.html": ("index", "smain", "smenu"),
     "irreplaceability-index/test/index.html": ("index", "smain", "smenu"),
     "toolkit/digital-office-audit/index.html": ("toolkit", "main", "menu"),
+    "research/index.html": ("research", "main", "menu"),
 }
 
 SUB = [
     ("mp", "/multipotentials/", "Multipotentials", "Identity and life design"),
     ("stack", "/stack/", "The Self-Learning Stack", "Learning and human development"),
-    ("index", "/irreplaceability-index/", "Irreplaceability Index", "Self-assessment and live map"),
-    ("toolkit", "/toolkit/digital-office-audit/", "Toolkit", "Free checklists to run yourself"),
+    ("index", "/irreplaceability-index/", "Irreplaceability Index", "Test and live results"),
+    ("toolkit", "/toolkit/digital-office-audit/", "Toolkit", "Practical checklists, free"),
 ]
 
 
@@ -53,7 +54,7 @@ def desktop(key, cls):
         f'<div class="dd"><a href="/human-os/"{" class=\"cur\"" if hos_cur else ""}'
         f'{" aria-current=\"page\"" if key == "hos" else ""}>Human OS</a>'
         f'<div class="ddm"><div>{sub}</div></div></div>'
-        f'<a href="/stack/#reports">Insights</a>'
+        f'<a href="/research/"{cur(key, "research")}>Research</a>'
         f'<a href="/impact/"{cur(key, "impact")}>Impact</a>'
         f'<a href="{contact}">Work with me</a>'
         f"</nav>"
@@ -67,7 +68,7 @@ def mobile_links(key):
         f'<a href="{about}">About</a>'
         f'<a href="/human-os/"{cur(key, "hos")}>Human OS</a>'
         f'<div class="msub">{sub}</div>'
-        f'<a href="/stack/#reports">Insights</a>'
+        f'<a href="/research/"{cur(key, "research")}>Research</a>'
         f'<a href="/impact/"{cur(key, "impact")}>Impact</a>'
         f'<a href="{contact}">Work with me</a>'
     )
