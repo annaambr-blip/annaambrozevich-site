@@ -232,7 +232,7 @@ body.pre .live .pretxt{display:block}
 .dr.gtop{background:#F1F6D8;border-radius:10px;padding-left:8px;padding-right:8px;margin:0 -8px}.dr.gtop .gp{color:#0E1222;font-weight:700}
 .trk{position:relative;height:22px;background:linear-gradient(90deg,transparent calc(50% - 1px),#E4DFD3 calc(50% - 1px),#E4DFD3 calc(50% + 1px),transparent calc(50% + 1px))}
 .trk .ln{position:absolute;top:10px;height:3px;background:#9CA0B3;border-radius:2px}
-.trk .dt{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid #0E1222;box-sizing:border-box}
+.trk .dt{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;margin-left:-8px}
 .trk .dt+.dt em{top:18px}
 .trk .dt em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font:700 11px "Inter Tight",sans-serif;font-style:normal;color:var(--ink)}
 .sc{display:grid;grid-template-columns:104px minmax(0,1fr) 34px;gap:12px;font:500 10.5px "IBM Plex Mono",monospace;color:var(--mute);padding-top:6px}
@@ -285,7 +285,7 @@ body.pre .live .pretxt{display:block}
 <article class="icard"><p class="ik">01 · Four layers of learning</p><h3 id="iLh"></h3><div id="iL"></div><p class="ifoot" id="iLp"></p></article>
 <article class="icard"><p class="ik">02 · Gen Z and Millennials</p><h3 id="iGh"></h3><div id="iG"></div><p class="ifoot" id="iGp"></p></article>
 <article class="icard"><p class="ik">03 · AI in daily life</p><h3 id="iAh"></h3><div id="iA"></div><p class="ifoot" id="iAp"></p></article>
-<article class="icard"><p class="ik">04 · Overall result</p><h3 id="iSh"></h3><div id="iS"></div><p class="ifoot" id="iSp"></p></article>
+<article class="icard"><p class="ik">04 · Overall score</p><h3 id="iSh"></h3><div id="iS"></div><p class="ifoot" id="iSp"></p></article>
 </div>
 <p class="insnote">These are the people who chose to take the index, not whole countries or generations. The insights update as new answers come in.</p>
 </section>
@@ -432,12 +432,12 @@ function insights(){
   $('iAp').textContent=`Daily users score ${d[1]} out of 100 on average.`+(rest?` Those who use AI less often score ${ra}${rest<MIN?`, but there are only ${rest} of them so far`:''}.`:'');}
  const lv=A.levels||[0,0,0],ln=lv[0]+lv[1]+lv[2];
  if(ln>=MIN){const P=lv.map(x=>Math.round(x/ln*100)),SC=['#FFD9C7','#C3CCFF','#D4FF3A'];
-  $('iSh').textContent=`${P[2]}% are strong across all four layers`;
+  $('iSh').textContent=`${P[2]}% score high on all four layers`;
   $('iS').innerHTML='<div class="seg">'+[0,1,2].map(i=>P[i]?`<div style="flex:${Math.max(P[i],1)};background:${SC[i]}">${P[i]>=8?P[i]+'%':''}</div>`:'').join('')+'</div><div class="lvk">'+[
-   [2,'Working system','70 or more overall, and no layer below 50'],
-   [1,'System in progress','Some layers are strong, at least one needs work'],
-   [0,'No system yet','Under 40: learning happens by chance']].map(([i,n,s])=>`<div><i style="background:${SC[i]}"></i><span><b style="text-align:left">${n}</b><small>${s}</small></span><b>${P[i]}%</b></div>`).join('')+'</div>';
-  $('iSp').textContent='Many people came after my talks on learning, so this group learns more than most.';}
+   [2,'High on all four layers','70 or more out of 100 overall, and no layer below 50'],
+   [1,'Uneven','Some layers are strong, at least one needs work'],
+   [0,'Just starting','Under 40 out of 100 overall']].map(([i,n,s])=>`<div><i style="background:${SC[i]}"></i><span><b style="text-align:left">${n}</b><small>${s}</small></span><b>${P[i]}%</b></div>`).join('')+'</div>';
+  $('iSp').textContent='Share of people by their overall index.';}
 }
 document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.k;document.querySelectorAll('.chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();panels()}));
 const fig=$('fig'),tip=$('tip');
