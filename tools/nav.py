@@ -21,14 +21,13 @@ PAGES = {
     "irreplaceability-index/index.html": ("index", "smain", "smenu"),
     "irreplaceability-index/test/index.html": ("index", "smain", "smenu"),
     "toolkit/digital-office-audit/index.html": ("toolkit", "main", "menu"),
-    "research/index.html": ("research", "main", "menu"),
 }
 
 SUB = [
     ("mp", "/multipotentials/", "Multipotentials", "Identity and life design"),
     ("stack", "/stack/", "The Self-Learning Stack", "Learning and human development"),
     ("index", "/irreplaceability-index/", "Irreplaceability Index", "Test and live results"),
-    ("research", "/research/", "Research", "Insight reports"),
+    ("research", "/stack/#reports", "Research", "Insight reports"),
     ("toolkit", "/toolkit/digital-office-audit/", "Toolkit", "Practical checklists, free"),
 ]
 

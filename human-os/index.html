@@ -278,7 +278,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .hc{display:flex;flex-direction:column;gap:10px;padding:clamp(24px,3vw,36px);border-radius:24px;text-decoration:none;color:inherit;min-height:230px;transition:transform .2s}
 .hc:hover{transform:translateY(-3px)}
 .hc .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
-.hc h3{font-size:clamp(26px,2.8vw,36px);font-weight:800;letter-spacing:-.035em;margin:0}
+.hc h3{font-size:clamp(26px,2.8vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0}
 .hc p{margin:0;font-size:17px;line-height:1.5;max-width:44ch}
 .hc .go{font-weight:600;margin-top:auto;padding-top:12px}
 @media (max-width:1000px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.hgrid{grid-template-columns:1fr}}
@@ -286,6 +286,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .hos-h1 .dots{display:inline-flex;gap:clamp(6px,.9vw,12px);margin-top:.12em}
 .hos-h1 .dots b{display:block;width:clamp(12px,1.6vw,22px);height:clamp(12px,1.6vw,22px);border-radius:50%}
 .soonc{border:1.5px dashed var(--line);background:transparent}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.why>div{border-top:2px solid var(--navy);padding-top:18px}
+.why .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.why h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-.03em;margin:0 0 10px}
+.why p{margin:0;font-size:16.5px;line-height:1.55}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
 </style>
 <script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -298,11 +304,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <header class="band" id="hdr"><div class="wrap" style="position:relative">
   <a class="logo" href="#top">ANNA<br>AMBROZEVICH</a>
-  <nav class="main navx" aria-label="Main"><a href="/#about">About</a><div class="dd"><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="ddm"><div><a href="/multipotentials/">Multipotentials<small>Identity and life design</small></a><a href="/stack/">The Self-Learning Stack<small>Learning and human development</small></a><a href="/irreplaceability-index/">Irreplaceability Index<small>Test and live results</small></a><a href="/research/">Research<small>Insight reports</small></a><a href="/toolkit/digital-office-audit/">Toolkit<small>Practical checklists, free</small></a></div></div></div><a href="/impact/">Impact</a><a href="/#contact">Work with me</a></nav>
+  <nav class="main navx" aria-label="Main"><a href="/#about">About</a><div class="dd"><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="ddm"><div><a href="/multipotentials/">Multipotentials<small>Identity and life design</small></a><a href="/stack/">The Self-Learning Stack<small>Learning and human development</small></a><a href="/irreplaceability-index/">Irreplaceability Index<small>Test and live results</small></a><a href="/stack/#reports">Research<small>Insight reports</small></a><a href="/toolkit/digital-office-audit/">Toolkit<small>Practical checklists, free</small></a></div></div></div><a href="/impact/">Impact</a><a href="/#contact">Work with me</a></nav>
   <div class="social"><a data-goatcounter-click="header-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="header-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav class="menu" id="menu" aria-label="Mobile">
-    <a href="/#about">About</a><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="msub"><a href="/multipotentials/">Multipotentials</a><a href="/stack/">The Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="/research/">Research</a><a href="/toolkit/digital-office-audit/">Toolkit</a></div><a href="/impact/">Impact</a><a href="/#contact">Work with me</a>
+    <a href="/#about">About</a><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="msub"><a href="/multipotentials/">Multipotentials</a><a href="/stack/">The Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="/stack/#reports">Research</a><a href="/toolkit/digital-office-audit/">Toolkit</a></div><a href="/impact/">Impact</a><a href="/#contact">Work with me</a>
     <div class="msocial"><a data-goatcounter-click="menu-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="menu-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   </nav>
 </div></header>
@@ -310,16 +316,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <main id="top">
 <section class="band"><div class="wrap pagehero">
   <h1 class="hos-h1">Human <span>OS</span><i class="dots" aria-hidden="true"><b style="background:var(--navy)"></b><b style="background:var(--blue)"></b><b style="background:var(--coral)"></b><b style="background:var(--lime);box-shadow:inset 0 0 0 1.5px var(--navy)"></b></i></h1>
-  <p class="lead">My ecosystem of ideas and tools for staying irreplaceable in the age of AI. Inside: a newsletter and a book, an original framework with research reports, a live test and free checklists.</p>
+  <p class="lead">My ecosystem of ideas and tools for staying irreplaceable in the age of AI.</p>
+</div></section>
+
+<section class="band sec" id="what"><div class="wrap">
+  <div class="why">
+    <div><p class="k">Why “OS”</p><h3>How a person runs</h3><p>An operating system decides how a computer runs. Human OS is about how a person runs: how you think, learn, make decisions and grow.</p></div>
+    <div><p class="k">One question</p><h3>Staying irreplaceable</h3><p>Everything here starts from the same question: how do people stay irreplaceable when the world changes faster than we can adapt?</p></div>
+    <div><p class="k">How the parts fit</p><h3>From idea to practice</h3><p>Multipotentials helps you see who you are. The Self-Learning Stack shows how to keep growing. The Index shows where you stand today, the reports bring the evidence, and the toolkit turns it into practice.</p></div>
+  </div>
 </div></section>
 
 <section class="band sec" style="background:var(--paper)"><div class="wrap">
-  <div class="hgrid">
+  <p class="eyebrow">What’s inside</p>
+  <div class="hgrid" style="margin-top:18px">
     <a class="hc" href="/multipotentials/" style="background:var(--lav)" data-goatcounter-click="hos-mp"><p class="k">Newsletter and book</p><h3>Multipotentials</h3><p>How to build one life out of many interests. Twice a month on Substack, and a book in progress.</p><span class="go">Explore <span class="arr">→</span></span></a>
-    <a class="hc" href="/stack/" style="background:var(--cream)" data-goatcounter-click="hos-stack"><p class="k">Framework</p><h3>The Self-Learning Stack</h3><p>Three layers, tools, meta-skills and self-strategy, on one foundation: brain health.</p><span class="go">Explore <span class="arr">→</span></span></a>
-    <a class="hc" href="/research/" style="background:var(--peach)" data-goatcounter-click="hos-research"><p class="k">Research</p><h3>Insight reports</h3><p>Staying Irreplaceable is out as a free PDF. Building Brain Capital and Beyond Skills are on the way.</p><span class="go">See the reports <span class="arr">→</span></span></a>
-    <a class="hc" href="/irreplaceability-index/" style="background:var(--stone)" data-goatcounter-click="hos-index"><p class="k">Test and live results</p><h3>Irreplaceability Index</h3><p>A five-minute test of your four layers, and what everyone’s answers show so far.</p><span class="go">See the results <span class="arr">→</span></span></a>
-    <a class="hc" href="/toolkit/digital-office-audit/" style="background:var(--paper);border:1px solid var(--line)" data-goatcounter-click="hos-toolkit"><p class="k">Toolkit · Free</p><h3>Checklists</h3><p>Practical checklists to run on your own. Inside now: the digital office audit, nine steps with a PDF.</p><span class="go">Open the toolkit <span class="arr">→</span></span></a>
+    <a class="hc" href="/stack/" style="background:var(--cream)" data-goatcounter-click="hos-stack"><p class="k">Framework</p><h3>The Self-Learning Stack</h3><p>An original framework: three layers (tools, meta-skills and self-strategy) built on one foundation, brain health.</p><span class="go">Explore <span class="arr">→</span></span></a>
+    <a class="hc" href="/stack/#reports" style="background:var(--peach)" data-goatcounter-click="hos-research"><p class="k">Research</p><h3>Insight reports</h3><p>Staying Irreplaceable is out as a free PDF. Building Brain Capital and Beyond Skills are on the way.</p><span class="go">See the reports <span class="arr">→</span></span></a>
+    <a class="hc" href="/irreplaceability-index/" style="background:var(--stone)" data-goatcounter-click="hos-index"><p class="k">Test and live results</p><h3>Irreplaceability Index</h3><p>A five-minute test across the four layers, with live results from everyone who has taken it.</p><span class="go">See the results <span class="arr">→</span></span></a>
+    <a class="hc" href="/toolkit/digital-office-audit/" style="background:var(--paper);border:1px solid var(--line)" data-goatcounter-click="hos-toolkit"><p class="k">Toolkit · Free</p><h3>Checklists</h3><p>Practical checklists you can work through on your own. Available now: the digital office audit, nine steps with a PDF.</p><span class="go">Open the toolkit <span class="arr">→</span></span></a>
     <div class="hc soonc"><p class="k">Coming next</p><h3>Labs and facilitator programme</h3><p>Hands-on sessions for teams, and materials for people who want to run them. In development.</p></div>
   </div>
 </div></section>
