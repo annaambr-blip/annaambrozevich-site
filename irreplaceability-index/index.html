@@ -288,7 +288,7 @@ body.pre .live .pretxt{display:block}
 <article class="icard"><p class="ik">01 · Four layers of learning</p><h3 id="iLh"></h3><div id="iL"></div><p class="ifoot" id="iLp"></p></article>
 <article class="icard"><p class="ik">02 · Gen Z and Millennials</p><h3 id="iGh"></h3><div id="iG"></div><p class="ifoot" id="iGp"></p></article>
 <article class="icard"><p class="ik">03 · AI in daily life</p><h3 id="iAh"></h3><div id="iA"></div><p class="ifoot" id="iAp"></p></article>
-<article class="icard"><p class="ik">04 · The index itself</p><h3 id="iSh"></h3><div id="iS"></div><p class="ifoot" id="iSp"></p></article>
+<article class="icard"><p class="ik">04 · Irreplaceability Index</p><h3 id="iSh"></h3><div id="iS"></div><p class="ifoot" id="iSp"></p></article>
 </div>
 <p class="insnote">These are the people who chose to take the index, not whole countries or generations. The insights update as new answers come in.</p>
 </section>
@@ -435,12 +435,12 @@ function insights(){
   $('iAp').textContent=`Daily users score ${d[1]} out of 100 on average.`+(rest?` Those who use AI less often score ${ra}${rest<MIN?`, but there are only ${rest} of them so far`:''}.`:'');}
  const hs=A.hist||[],hn=hs.reduce((x,v)=>x+v,0);
  if(hn>=MIN){const sum=(a,b)=>hs.slice(a,b).reduce((x,v)=>x+v,0),P=[sum(0,8),sum(8,14),sum(14,20)].map(x=>Math.round(x/hn*100)),SC=['#FFD9C7','#C3CCFF','#D4FF3A'];
-  $('iSh').textContent=P[2]>=50?`More than half score 70 or higher out of 100`:`${P[2]}% score 70 or higher out of 100`;
+  $('iSh').textContent=P[2]>50?`More than half have an index of 70 or higher`:`${P[2]}% have an index of 70 or higher`;
   $('iS').innerHTML='<div class="seg">'+[0,1,2].map(i=>P[i]?`<div style="flex:${Math.max(P[i],1)};background:${SC[i]}">${P[i]>=8?P[i]+'%':''}</div>`:'').join('')+'</div><div class="lvk">'+[
    [2,'70 to 100','A strong result'],
    [1,'40 to 69','In the middle'],
    [0,'Under 40','A low result']].map(([i,n,s])=>`<div><i style="background:${SC[i]}"></i><span><b style="text-align:left">${n}</b><small>${s}</small></span><b>${P[i]}%</b></div>`).join('')+'</div>';
-  $('iSp').textContent=`The index is one number from 0 to 100: the average of a person's four layers. The average so far is ${A.avg}.`;}
+  $('iSp').textContent=`Your index is one number from 0 to 100: the average of your four layers. The average so far is ${A.avg}.`;}
 }
 document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.k;document.querySelectorAll('.chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();panels()}));
 const fig=$('fig'),tip=$('tip');
