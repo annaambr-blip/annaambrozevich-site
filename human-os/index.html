@@ -264,6 +264,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .pagehero h1{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.045em;line-height:.98;margin:10px 0 22px}
 .pagehero h1 span{font-style:italic}
 .paths.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.paths.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.paths.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.paths.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.paths.five{grid-template-columns:1fr}}
 @media (max-width:1100px){.paths.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.paths.four{grid-template-columns:1fr}}
 .path .st .soon{margin-top:4px}
@@ -282,7 +286,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <header class="band" id="hdr"><div class="wrap" style="position:relative">
   <a class="logo" href="#top">ANNA<br>AMBROZEVICH</a>
-  <nav class="main navx" aria-label="Main"><a href="/#about">About</a><div class="dd"><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="ddm"><div><a href="/multipotentials/">Multipotentials<small>Identity and life design</small></a><a href="/stack/">The Self-Learning Stack<small>Learning and human development</small></a><a href="/irreplaceability-index/">Irreplaceability Index<small>Self-assessment and live map</small></a><a href="/toolkit/digital-office-audit/">Toolkit<small>Practical systems to run yourself</small></a></div></div></div><a href="/stack/#reports">Insights</a><a href="/impact/">Impact</a><a href="/#contact">Work with me</a></nav>
+  <nav class="main navx" aria-label="Main"><a href="/#about">About</a><div class="dd"><a href="/human-os/" class="cur" aria-current="page">Human OS</a><div class="ddm"><div><a href="/multipotentials/">Multipotentials<small>Identity and life design</small></a><a href="/stack/">The Self-Learning Stack<small>Learning and human development</small></a><a href="/irreplaceability-index/">Irreplaceability Index<small>Self-assessment and live map</small></a><a href="/toolkit/digital-office-audit/">Toolkit<small>Free checklists to run yourself</small></a></div></div></div><a href="/stack/#reports">Insights</a><a href="/impact/">Impact</a><a href="/#contact">Work with me</a></nav>
   <div class="social"><a data-goatcounter-click="header-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="header-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
   <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav class="menu" id="menu" aria-label="Mobile">
@@ -326,9 +330,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     <div><p class="eyebrow">Ways to apply it</p><h2 class="h2">From ideas to practice</h2></div>
     <p class="lead">The same frameworks, in different formats. Statuses are honest: some are live, some are still being built.</p>
   </div>
-  <div class="paths four">
+  <div class="paths five">
     <div class="path"><p class="k">Research</p><h3>Insight reports</h3><p>The Self-Learning Stack series: for individuals, for institutions and for skills policy.</p><p class="pm"><a class="link" href="/stack/#reports">See the reports <span class="arr">→</span></a></p></div>
     <div class="path"><p class="k">Diagnostics</p><h3>Irreplaceability Index</h3><p>A five-minute self-assessment and a live map of anonymous results.</p><p class="pm"><a class="link" href="/irreplaceability-index/test/">Take the assessment <span class="arr">→</span></a></p></div>
+    <div class="path"><p class="k">Toolkit</p><h3>Digital office audit</h3><p>A free nine-step checklist to put your phone and laptop in order, with a PDF to download.</p><p class="pm"><a class="link" href="/toolkit/digital-office-audit/" data-goatcounter-click="hos-toolkit">Open the checklist <span class="arr">→</span></a></p></div>
     <div class="path"><p class="k">Labs</p><h3>Hands-on formats</h3><p>Sessions where people and teams build their own system and a 90-day plan.</p><p class="st"><span class="soon rev">In development</span></p></div>
     <div class="path"><p class="k">Licensing</p><h3>For facilitators</h3><p>Training and materials for people who want to bring the frameworks to their own groups.</p><p class="st"><span class="soon rev">Planned pilot</span></p></div>
   </div>
