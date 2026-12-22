@@ -382,7 +382,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     document.getElementById('ptext').textContent=d+' of '+total+' done';
     document.getElementById('pbar').style.width=(d/total*100)+'%';
   }
-  boxes.forEach(function(b){b.addEventListener('change',function(){done[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}paint();});});
+  function ev(p,once){try{if(once){if(localStorage.getItem('doa-ev-'+p))return;localStorage.setItem('doa-ev-'+p,'1')}}catch(e){}if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:'Digital office audit · '+p,event:true});}
+  boxes.forEach(function(b){b.addEventListener('change',function(){done[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}paint();if(b.checked){ev('doa-started',true);var d=boxes.filter(function(x){return x.checked&&x.dataset.k.indexOf('9-')!==0}).length;if(d===total)ev('doa-complete',true);}});});
   document.getElementById('reset').addEventListener('click',function(){done={};try{localStorage.removeItem(K)}catch(e){}paint();window.scrollTo({top:document.getElementById('steps').offsetTop-160});});
   paint();
 })();
