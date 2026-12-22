@@ -2,7 +2,7 @@
 
 Usage: python3 tools/nav.py
 Each page gets the same menu: About | Human OS (Multipotentials, Self-Learning Stack,
-Irreplaceability Index) | Insights | Impact | Work with me. Desktop and mobile menus
+Irreplaceability Index, Toolkit) | Insights | Impact | Work with me. Desktop and mobile menus
 are rewritten in place; everything else on the page is left untouched.
 """
 import re
@@ -20,12 +20,14 @@ PAGES = {
     "impact/index.html": ("impact", "main", "menu"),
     "irreplaceability-index/index.html": ("index", "smain", "smenu"),
     "irreplaceability-index/test/index.html": ("index", "smain", "smenu"),
+    "toolkit/digital-office-audit/index.html": ("toolkit", "main", "menu"),
 }
 
 SUB = [
     ("mp", "/multipotentials/", "Multipotentials", "Identity and life design"),
     ("stack", "/stack/", "The Self-Learning Stack", "Learning and human development"),
     ("index", "/irreplaceability-index/", "Irreplaceability Index", "Self-assessment and live map"),
+    ("toolkit", "/toolkit/digital-office-audit/", "Toolkit", "Practical systems to run yourself"),
 ]
 
 
@@ -41,7 +43,7 @@ def cur(key, k):
 
 def desktop(key, cls):
     about, contact = items(key == "home")
-    hos_cur = key in ("hos", "mp", "stack", "index")
+    hos_cur = key in ("hos", "mp", "stack", "index", "toolkit")
     sub = "".join(
         f'<a href="{href}"{cur(key, k)}>{name}<small>{note}</small></a>' for k, href, name, note in SUB
     )

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Digital office audit · Toolkit · Anna Ambrozevich</title>
+
+<meta name="description" content="A free nine-step checklist to put your phone and computer in order: subscriptions, account access, email, Telegram, social media, files, calendar, notes and knowledge base.">
+<meta property="og:title" content="Digital office audit · Anna Ambrozevich">
+<meta property="og:description" content="A free nine-step checklist to put your phone and computer in order: subscriptions, account access, email, Telegram, social media, files, calendar, notes and knowledge base.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anna Ambrozevich">
+<meta property="og:url" content="https://annaambrozevich.com/toolkit/digital-office-audit/">
+<meta property="og:image" content="https://annaambrozevich.com/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+
+@font-face{font-family:'Inter Tight';font-weight:400;font-display:swap;src:url(/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:500;font-display:swap;src:url(/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:600;font-display:swap;src:url(/fonts/inter-tight-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:700;font-display:swap;src:url(/fonts/inter-tight-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:800;font-display:swap;src:url(/fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/inter-tight-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:700;font-display:swap;src:url(/fonts/inter-tight-latin-700-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:italic;font-weight:800;font-display:swap;src:url(/fonts/inter-tight-latin-800-italic.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+:root{
+  --ivory:#FCFBF8; --paper:#FFFFFF; --navy:#0E1222; --lime:#D4FF3A; --blue:#6F86FF; --coral:#FF7A59;
+  --lav:#E3E7FB; --cream:#F1F6D8; --peach:#FFEEDC; --stone:#EFECE4;
+  --ink2:#3E414C; --muted:#5C606C; --line:#D9D3C6; --textblue:#3F51C4;
+  --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--navy);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+img{max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+section[id]{scroll-margin-top:84px}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(0px,3vw,24px)}
+.sec{padding-block:clamp(56px,8vw,104px)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-top:14px}
+.lead{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--muted);max-width:54ch}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.dot.l{background:var(--lime);box-shadow:inset 0 0 0 1.3px var(--navy)}
+.mark{display:inline-flex;gap:4px}
+.mark i{width:9px;height:9px;border-radius:50%;display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--ivory);border:0;border-radius:999px;padding:15px 24px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer}
+.link{font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+.ss{width:15px;height:15px;flex:none}
+.soon{display:inline-block;background:var(--lime);color:var(--navy);border-radius:999px;padding:6px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* quiet hovers (no motion on report cards) */
+.btn{transition:transform .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.arr{display:inline-block;transition:transform .25s ease}
+.btn:hover .arr,.link:hover .arr,.proj:hover .arr{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.btn,.arr{transition:none}.btn:hover,.btn:hover .arr,.link:hover .arr,.proj:hover .arr{transform:none}}
+
+/* report fans: same hover as Multipotentials issues */
+.report img.fan{transition:transform .2s,box-shadow .2s}
+.report:hover img.fan{transform:translateY(-3px);box-shadow:0 1px 2px rgba(14,18,34,.06),0 16px 34px rgba(14,18,34,.18)}
+@media (prefers-reduced-motion:reduce){.report img.fan{transition:none}.report:hover img.fan{transform:none}}
+
+/* header + burger */
+header{position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid transparent}
+header.scrolled{border-bottom-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}
+.logo{font-weight:800;font-size:17px;line-height:.95;letter-spacing:-.03em;text-decoration:none}
+nav.main{display:flex;gap:clamp(16px,2.2vw,30px);font-size:15px;font-weight:500;white-space:nowrap}
+#about{padding-top:0;padding-bottom:clamp(48px,6vw,72px)}
+#multipotentials{padding-top:clamp(48px,6vw,72px)}
+.about-text p:first-child{margin-top:0}
+nav.main a{text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent;transition:border-color .2s}
+nav.main a:nth-child(1):hover,nav.main a:nth-child(1).cur{border-color:var(--blue)}
+nav.main a:nth-child(2):hover,nav.main a:nth-child(2).cur{border-color:var(--coral)}
+nav.main a:nth-child(3):hover,nav.main a:nth-child(3).cur{border-color:var(--lime)}
+nav.main a:nth-child(4):hover,nav.main a:nth-child(4).cur{border-color:var(--blue)}
+nav.main a:nth-child(5):hover,nav.main a:nth-child(5).cur{border-color:var(--coral)}
+.social{display:flex;gap:20px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.social a{text-decoration:none}
+.burger{display:none;width:44px;height:44px;border:1.5px solid var(--navy);border-radius:999px;background:transparent;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px;transition:transform .2s}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu{display:none}
+@media (max-width:960px){
+  nav.main,.social{display:none}
+  .burger{display:inline-flex}
+  .menu{position:absolute;left:0;right:0;top:100%;background:var(--ivory);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+  .menu.open{display:block}
+  .menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:20px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+  .menu>a{display:flex;align-items:center;gap:12px}
+  .menu>a::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;background:var(--blue)}
+  .menu>a:nth-of-type(2)::before{background:var(--coral)}
+  .menu>a:nth-of-type(3)::before{background:var(--lime);box-shadow:inset 0 0 0 1.5px var(--navy)}
+  .menu>a:nth-of-type(4)::before{background:var(--blue)}
+  .menu>a:nth-of-type(5)::before{background:var(--coral)}
+  .menu .msocial{display:flex;gap:22px;margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .menu .msocial a{display:inline;border:0;padding:0;font-size:12px;font-weight:500}
+}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(28px,5vw,64px);align-items:center;padding-block:28px 46px}
+.hero h1{font-size:clamp(44px,6.2vw,78px);font-weight:800;letter-spacing:-.05em;line-height:.93}
+.hero h1 span{background:linear-gradient(transparent 68%,var(--lime) 68%,var(--lime) 92%,transparent 92%)}
+.hero .lead{color:var(--ink2);margin-top:26px;max-width:34ch;font-size:clamp(18px,1.8vw,21px)}
+.cta{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;margin-top:32px}
+.photo img{width:100%;height:min(600px,calc(100vh - 150px));min-height:380px;object-fit:cover;object-position:50% 28%;border-radius:6px;display:block}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.photo img{height:auto;min-height:0;aspect-ratio:4/5}}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--navy);border-bottom:1px solid var(--line);margin-top:22px}
+.proj{padding:24px 24px 26px;border-left:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column}
+.proj:first-child{border-left:0;padding-left:0}
+.proj h3{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-top:12px}
+.proj p{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.5;flex:1}
+.proj .go{font-size:14px;font-weight:600;margin-top:14px}
+.logos{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 26px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.logos small{width:100%;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.logos span{font-size:clamp(17px,1.7vw,21px);font-weight:800;letter-spacing:-.03em;color:#6A6E7C}
+.vision .proj:hover h3{text-decoration:none}
+.proj:hover h3{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+@media (max-width:900px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.proj{padding-left:20px}.proj:nth-child(3){border-left:0;padding-left:0}.proj:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.projects{grid-template-columns:1fr}.proj{border-left:0;padding-left:0}.proj+.proj{border-top:1px solid var(--line)}}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,72px)}
+.about .h2{font-size:clamp(26px,3vw,38px)}
+.about-text{align-content:start;padding-top:30px;font-size:18px;line-height:1.65;color:#2E313C;display:grid;gap:16px;max-width:60ch}
+.about-text b{color:var(--navy)}
+@media (max-width:900px){.about{grid-template-columns:1fr}.about-text{padding-top:0}}
+
+/* multipotentials */
+.mp h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.055em;line-height:.92;margin-top:18px}
+.mp .motto{font-size:clamp(19px,2vw,24px);font-weight:700;font-style:italic;letter-spacing:-.03em;margin-top:12px}
+.issues{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
+.issue img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:10px;display:block;box-shadow:0 1px 2px rgba(14,18,34,.06),0 10px 26px rgba(14,18,34,.08)}
+.issue small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.issue{text-decoration:none;display:block}
+.issue p{font-size:15px;font-weight:700;margin-top:3px}
+.issue img{transition:transform .2s,box-shadow .2s}
+.issue:hover img{transform:translateY(-3px);box-shadow:0 1px 2px rgba(14,18,34,.06),0 16px 34px rgba(14,18,34,.14)}
+.issue:hover p{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.issue img{transition:none}.issue:hover img{transform:none}}
+@media (max-width:900px){.issues{grid-template-columns:repeat(3,minmax(0,1fr))}.issues .issue:nth-child(n+4){display:none}}
+@media (max-width:520px){.issues{grid-template-columns:repeat(2,minmax(0,1fr))}.issues .issue:nth-child(3){display:none}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.panel{border-radius:16px;padding:clamp(22px,3vw,32px);min-width:0}
+.panel h3{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-top:10px}
+.panel p{color:#33364A;margin-top:10px;font-size:16px}
+.book{display:flex;gap:26px;align-items:center}
+.cover{width:132px;height:188px;flex:none;background:var(--paper);border-left:12px solid var(--lime);border-radius:3px 10px 10px 3px;box-shadow:0 22px 46px rgba(14,18,34,.2);padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.cover small{font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cover b{font-size:22px;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.cover i{font-size:10px;font-weight:700;letter-spacing:-.01em}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+@media (max-width:420px){.book{flex-direction:column;align-items:flex-start}}
+
+/* research */
+.reports .report{padding:18px}
+.reports .fan{max-height:180px;object-fit:cover}
+.reports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.report{border-radius:18px;padding:clamp(14px,1.6vw,18px) clamp(14px,1.6vw,18px) clamp(22px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;align-content:start}
+.report>div{padding-inline:clamp(8px,1.6vw,16px)}
+.report img.fan{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:12px;display:block}
+.report h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin-top:10px}
+.report .for{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--paper);border-radius:999px;padding:5px 12px}
+.report p{color:#33364A;margin-top:12px;font-size:16px}
+.report ul{list-style:none;padding:0;margin:14px 0 0}
+.report li{font-size:14.5px;padding:7px 0;border-bottom:1px solid rgba(14,18,34,.12)}
+.report .soon{margin-top:22px}
+a.report.live{text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease}
+a.report.live:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(14,18,34,.06),0 18px 40px rgba(14,18,34,.14)}
+a.report.live:hover h3{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){a.report.live,a.report.live:hover{transition:none;transform:none}}
+/* multipotentials M mark */
+.mphead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.mmark{position:relative;width:clamp(180px,22vw,260px);aspect-ratio:1/1;background:var(--ivory);border-radius:28px;box-shadow:0 1px 2px rgba(14,18,34,.05),0 18px 44px rgba(14,18,34,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-decoration:none;color:var(--navy);transition:transform .25s ease}
+.mmark:hover{transform:translateY(-4px)}
+.mmark .orbit{position:absolute;inset:0;width:100%;height:100%;animation:none}
+.mmark .m{position:relative;font-size:clamp(84px,10vw,124px);font-weight:800;font-style:italic;letter-spacing:-.06em;line-height:.85}
+.mmark .dots{position:relative;display:flex;gap:10px;margin-top:14px}
+.mmark .dots i{width:14px;height:14px;border-radius:50%;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mmark .orbit{animation:none}.mmark{transition:none}}
+@media (max-width:640px){.mphead{grid-template-columns:1fr}.mmark{width:180px}}
+@media (max-width:1100px){.reports{grid-template-columns:1fr}}
+
+
+/* impact */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.role{background:var(--paper);border-radius:16px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.role img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.role div{padding:20px 22px 24px}
+.role h3{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-top:8px}
+.role p{font-size:15px;color:var(--muted);margin-top:8px}
+.roles2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.roles2 .role div{padding:22px 24px 24px}
+.note{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1.5px solid var(--navy);padding-top:22px}
+.note p{font-size:18px;max-width:60ch}
+@media (max-width:900px){.roles,.roles2{grid-template-columns:1fr}}
+
+
+/* impact orgs */
+.orgs{display:grid;gap:18px;margin-top:40px}
+.orgs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.orgs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.org{border-radius:16px;padding:clamp(24px,3vw,34px);min-width:0;display:flex;flex-direction:column}
+.org .dot{width:14px;height:14px}
+.org h3{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-top:22px}
+.orgs.three .org h3{font-size:clamp(22px,2vw,26px)}
+.org .r{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--textblue);margin-top:14px}
+.org p:last-child{font-size:15.5px;color:#33364A;margin-top:12px;line-height:1.5}
+@media (max-width:900px){.orgs.two,.orgs.three{grid-template-columns:1fr}}
+.lead{text-wrap:pretty}
+.head .lead{max-width:44ch}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,60px);align-items:center}
+.rows div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows small{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rows span,.rows a{font-size:clamp(17px,1.8vw,20px);font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+.copy{background:transparent;border:1.5px solid var(--navy);border-radius:999px;padding:6px 12px;font:600 13px var(--sans);color:var(--navy);cursor:pointer}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-block:28px 36px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+.hos .hcard{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .2s}
+.hos .hcard:hover{transform:translateY(-3px)}
+.hos .hcard h3{font-size:clamp(28px,3vw,40px)}
+.hos .motto{font-weight:700;font-style:italic;font-size:18px}
+.hos .go,.report .more{font-weight:600;font-size:15px;margin-top:auto;padding-top:14px}
+.report .st{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.report .st .soon{margin-top:0}
+.report .more{padding-top:0}
+.soon.rev{background:transparent;border:1.5px solid var(--navy)}
+#index .idxh{background:var(--navy);color:#FCFBF8;border-radius:24px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px;align-items:end}
+#index h2{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:8px 0 12px;color:#FCFBF8}
+#index p{color:#D8DAE3;max-width:58ch;font-size:17px;line-height:1.5;margin:0}
+#index .link.inv{color:#FCFBF8}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.path{border-top:2px solid var(--navy);padding-top:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.path .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.path h3{font-size:clamp(22px,2.2vw,26px);font-weight:800;letter-spacing:-.03em}
+.path ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.path li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.path li span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:3px}
+.path li span.ok{color:var(--textblue)}
+.path .pm{margin-top:6px}
+@media (max-width:900px){.paths{grid-template-columns:1fr}#index .idxh{grid-template-columns:1fr}}
+
+.pagehero{padding-block:clamp(48px,7vw,96px) clamp(32px,4vw,56px)}
+.pagehero>*{max-width:820px}
+.pagehero h1{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.045em;line-height:.98;margin:10px 0 22px}
+.pagehero h1 span{font-style:italic}
+.paths.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.paths.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.paths.four{grid-template-columns:1fr}}
+.path .st .soon{margin-top:4px}
+.btn.lime{background:var(--lime);color:var(--navy)}
+.paths{margin-top:clamp(32px,4vw,48px)}
+#about{padding-top:clamp(64px,8vw,112px)}
+
+/* toolkit: digital office audit */
+.pagehero .cta .btn{font-size:15px}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tips .panel p.eyebrow{color:var(--navy)}
+.tips .panel p+p{margin-top:10px;font-size:16px;color:#33364A}
+.prog{position:sticky;top:80px;z-index:5;background:var(--ivory);padding-block:14px;border-bottom:1px solid var(--line)}
+.prog .wrap{display:flex;align-items:center;gap:18px}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--stone);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
+.prog b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--muted);white-space:nowrap}
+.steps{display:grid;gap:18px;max-width:900px}
+.step{background:var(--paper);border-radius:20px;padding:clamp(20px,3vw,30px);scroll-margin-top:150px}
+.step h3{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.num{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:500 14px var(--mono)}
+.t{margin-left:auto;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.c0 .num{background:#A9B6FF}.c0 .t{background:var(--lav)}
+.c1 .num{background:#FFB09C}.c1 .t{background:#FFE6DD}
+.c2 .num{background:var(--lime)}.c2 .t{background:var(--cream)}
+.step ul{list-style:none;margin:16px 0 0;padding:0}
+.step li{border-top:1px solid var(--line)}
+.step label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;cursor:pointer;font-size:16.5px;line-height:1.45}
+.step input{position:absolute;opacity:0}
+.box{flex:none;width:20px;height:20px;border:1.5px solid var(--navy);border-radius:6px;margin-top:2px;display:grid;place-items:center}
+.step input:checked+.box{background:var(--navy)}
+.step input:checked+.box::after{content:"";width:5px;height:10px;border:solid var(--lime);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.step input:checked~.s{color:var(--muted);text-decoration:line-through}
+.step input:focus-visible+.box{outline:2px solid var(--blue);outline-offset:3px}
+.step.done .t{background:var(--navy);color:var(--lime)}
+.quick{background:var(--cream)}
+.quick .num{background:var(--navy);color:var(--lime)}
+.qt{font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.05;max-width:22ch}
+.qt+.eyebrow{margin-top:14px}
+.endband{background:var(--navy);color:var(--ivory);border-radius:24px;padding:clamp(26px,4vw,44px);display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;margin-top:clamp(40px,5vw,64px)}
+.endband p{font-size:clamp(18px,1.8vw,21px);max-width:44ch;color:#D8DAE3}
+.endband p span{color:var(--ivory);background:linear-gradient(transparent 68%,rgba(212,255,58,.9) 68%,rgba(212,255,58,.9) 92%,transparent 92%);color:var(--ivory)}
+.endband .acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn.ghost{background:transparent;border:1.5px solid var(--ivory);color:var(--ivory)}
+@media (max-width:860px){.tips{grid-template-columns:1fr}.prog{top:76px}.step h3{gap:10px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+</style>
+
+<script data-goatcounter="https://annaambrozevich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/nav.css">
+</head>
+<body>
+
+<header class="band" id="hdr"><div class="wrap" style="position:relative">
+  <a class="logo" href="/">ANNA<br>AMBROZEVICH</a>
+  <nav class="main navx" aria-label="Main"><a href="/#about">About</a><div class="dd"><a href="/human-os/" class="cur">Human OS</a><div class="ddm"><div><a href="/multipotentials/">Multipotentials<small>Identity and life design</small></a><a href="/stack/">The Self-Learning Stack<small>Learning and human development</small></a><a href="/irreplaceability-index/">Irreplaceability Index<small>Self-assessment and live map</small></a><a href="/toolkit/digital-office-audit/" class="cur" aria-current="page">Toolkit<small>Practical systems to run yourself</small></a></div></div></div><a href="/stack/#reports">Insights</a><a href="/impact/">Impact</a><a href="/#contact">Work with me</a></nav>
+  <div class="social"><a data-goatcounter-click="header-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="header-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
+  <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav class="menu" id="menu" aria-label="Mobile">
+    <a href="/#about">About</a><a href="/human-os/">Human OS</a><div class="msub"><a href="/multipotentials/">Multipotentials</a><a href="/stack/">The Self-Learning Stack</a><a href="/irreplaceability-index/">Irreplaceability Index</a><a href="/toolkit/digital-office-audit/" class="cur" aria-current="page">Toolkit</a></div><a href="/stack/#reports">Insights</a><a href="/impact/">Impact</a><a href="/#contact">Work with me</a>
+    <div class="msocial"><a data-goatcounter-click="menu-linkedin" href="https://www.linkedin.com/in/anna-ambrozevich" target="_blank" rel="noopener">LinkedIn</a><a data-goatcounter-click="menu-substack" href="https://substack.com/@multipotentials" target="_blank" rel="noopener">Substack</a></div>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap pagehero">
+  <p class="eyebrow">Human OS · Toolkit</p>
+  <h1>Digital office <span>audit</span></h1>
+  <p class="lead">Nine steps to get your phone and laptop in order. Quick wins come first, the longer ones at the end.</p>
+  <div class="cta"><a class="btn" href="/toolkit/digital-office-audit.pdf" download data-goatcounter-click="doa-pdf-top">Download the PDF <span class="arr">↓</span></a><a class="link" href="#step-01">Start with step 01 <span class="arr">→</span></a></div>
+</div></section>
+
+<section class="band" style="padding-bottom:clamp(32px,4vw,48px)"><div class="wrap"><div class="tips"><div class="panel" style="background:var(--lav)"><p class="eyebrow">One step at a time</p><p>No need to do it all in one day. Even one step frees up headspace.</p></div><div class="panel" style="background:var(--cream)"><p class="eyebrow">Set a timer</p><p>The times are rough estimates. Set a timer and stop when it goes off.</p></div><div class="panel" style="background:var(--peach)"><p class="eyebrow">Where to start</p><p>Subscriptions. It takes 15 minutes, and you&#x27;ll start saving straight away.</p></div></div></div></section>
+
+<div class="band prog" aria-live="polite"><div class="wrap"><div class="bar"><i id="pbar"></i></div><b id="ptext">0 of 49 done</b></div></div>
+
+<section class="band sec" style="padding-top:clamp(28px,4vw,44px)"><div class="wrap">
+  <div class="steps" id="steps"><article class="step c0" id="step-01"><h3><span class="num" aria-hidden="true">01</span>Subscriptions<span class="t">15–20 min</span></h3><ul><li><label><input type="checkbox" data-k="0-0"><span class="box" aria-hidden="true"></span><span class="s">Find every subscription: App Store, Google Play and the ones you signed up for on websites</span></label></li><li><label><input type="checkbox" data-k="0-1"><span class="box" aria-hidden="true"></span><span class="s">For each one, decide: keep it, downgrade, pause, swap it for something else or cancel</span></label></li><li><label><input type="checkbox" data-k="0-2"><span class="box" aria-hidden="true"></span><span class="s">Check for free trials that are about to start charging you</span></label></li><li><label><input type="checkbox" data-k="0-3"><span class="box" aria-hidden="true"></span><span class="s">Set a budget for tools: a fixed part, plus a little for experiments</span></label></li></ul></article><article class="step c1" id="step-02"><h3><span class="num" aria-hidden="true">02</span>Account access<span class="t">10–15 min</span></h3><ul><li><label><input type="checkbox" data-k="1-0"><span class="box" aria-hidden="true"></span><span class="s">Open the list of apps connected to your Google account: myaccount.google.com/connections</span></label></li><li><label><input type="checkbox" data-k="1-1"><span class="box" aria-hidden="true"></span><span class="s">Revoke access for anything you no longer use</span></label></li><li><label><input type="checkbox" data-k="1-2"><span class="box" aria-hidden="true"></span><span class="s">Do the same for Sign in with Apple and your other accounts</span></label></li><li><label><input type="checkbox" data-k="1-3"><span class="box" aria-hidden="true"></span><span class="s">Turn on two-factor authentication for the services that matter</span></label></li><li><label><input type="checkbox" data-k="1-4"><span class="box" aria-hidden="true"></span><span class="s">Set a reminder to do this again in six months</span></label></li></ul></article><article class="step c2" id="step-03"><h3><span class="num" aria-hidden="true">03</span>Email<span class="t">30–60 min</span></h3><ul><li><label><input type="checkbox" data-k="2-0"><span class="box" aria-hidden="true"></span><span class="s">Get your inbox to zero with the Inbox Zero method</span></label></li><li><label><input type="checkbox" data-k="2-1"><span class="box" aria-hidden="true"></span><span class="s">Review your folders and filters: do you still need them, and do any overlap?</span></label></li><li><label><input type="checkbox" data-k="2-2"><span class="box" aria-hidden="true"></span><span class="s">Unsubscribe from newsletters you haven&#x27;t read in a month or two, even the ones that land in Promotions</span></label></li><li><label><input type="checkbox" data-k="2-3"><span class="box" aria-hidden="true"></span><span class="s">Turn off emails from social networks and apps, except the ones you actually need</span></label></li><li><label><input type="checkbox" data-k="2-4"><span class="box" aria-hidden="true"></span><span class="s">Find old threads still waiting on you, and either close them out or archive them</span></label></li><li><label><input type="checkbox" data-k="2-5"><span class="box" aria-hidden="true"></span><span class="s">Check your spam folder for anything from people who matter</span></label></li></ul></article><article class="step c0" id="step-04"><h3><span class="num" aria-hidden="true">04</span>Telegram<span class="t">20–40 min</span></h3><ul><li><label><input type="checkbox" data-k="3-0"><span class="box" aria-hidden="true"></span><span class="s">Leave channels that are just noise</span></label></li><li><label><input type="checkbox" data-k="3-1"><span class="box" aria-hidden="true"></span><span class="s">Exit chats you&#x27;re no longer needed in, and delete bots you don&#x27;t use</span></label></li><li><label><input type="checkbox" data-k="3-2"><span class="box" aria-hidden="true"></span><span class="s">Clear out Saved Messages: move anything useful to your knowledge base, delete the rest</span></label></li><li><label><input type="checkbox" data-k="3-3"><span class="box" aria-hidden="true"></span><span class="s">Rebuild your chat folders and pin the conversations that matter</span></label></li><li><label><input type="checkbox" data-k="3-4"><span class="box" aria-hidden="true"></span><span class="s">Keep notifications on only for key chats and people, and mute all channels</span></label></li><li><label><input type="checkbox" data-k="3-5"><span class="box" aria-hidden="true"></span><span class="s">Hide stories from people you&#x27;re not interested in</span></label></li></ul></article><article class="step c1" id="step-05"><h3><span class="num" aria-hidden="true">05</span>Social media and news<span class="t">30–60 min</span></h3><ul><li><label><input type="checkbox" data-k="4-0"><span class="box" aria-hidden="true"></span><span class="s">Unfollow accounts that give you nothing useful or bring you down</span></label></li><li><label><input type="checkbox" data-k="4-1"><span class="box" aria-hidden="true"></span><span class="s">Be honest about how much news you actually need</span></label></li><li><label><input type="checkbox" data-k="4-2"><span class="box" aria-hidden="true"></span><span class="s">Like and comment on the authors you value, so the algorithm shows you more of them</span></label></li><li><label><input type="checkbox" data-k="4-3"><span class="box" aria-hidden="true"></span><span class="s">Over the first few weeks of the year, keep unsubscribing from newsletters you don&#x27;t need</span></label></li></ul></article><article class="step c2" id="step-06"><h3><span class="num" aria-hidden="true">06</span>Files<span class="t">30–60 min per device</span></h3><ul><li><label><input type="checkbox" data-k="5-0"><span class="box" aria-hidden="true"></span><span class="s">List your devices: desktop, laptop, phone, cloud</span></label></li><li><label><input type="checkbox" data-k="5-1"><span class="box" aria-hidden="true"></span><span class="s">Clear out Downloads and Screenshots: temporary files, duplicates, old PDFs</span></label></li><li><label><input type="checkbox" data-k="5-2"><span class="box" aria-hidden="true"></span><span class="s">Tidy up your desktop</span></label></li><li><label><input type="checkbox" data-k="5-3"><span class="box" aria-hidden="true"></span><span class="s">Find large files and videos in Storage settings or with Hazel (Mac)</span></label></li><li><label><input type="checkbox" data-k="5-4"><span class="box" aria-hidden="true"></span><span class="s">Set up automatic sorting for your downloads, for example with Hazel</span></label></li><li><label><input type="checkbox" data-k="5-5"><span class="box" aria-hidden="true"></span><span class="s">In the cloud, check your folders and delete duplicates and anything you haven&#x27;t opened in over a year</span></label></li></ul></article><article class="step c0" id="step-07"><h3><span class="num" aria-hidden="true">07</span>Calendar<span class="t">20–30 min</span></h3><ul><li><label><input type="checkbox" data-k="6-0"><span class="box" aria-hidden="true"></span><span class="s">Go through recurring meetings: cut the ones you don&#x27;t need and rethink how often the rest happen</span></label></li><li><label><input type="checkbox" data-k="6-1"><span class="box" aria-hidden="true"></span><span class="s">Check your colour coding: does the logic still make sense, and does it actually help?</span></label></li><li><label><input type="checkbox" data-k="6-2"><span class="box" aria-hidden="true"></span><span class="s">Hide calendars and duplicate event sources you don&#x27;t need</span></label></li><li><label><input type="checkbox" data-k="6-3"><span class="box" aria-hidden="true"></span><span class="s">Keep only the reminders you need, and check how early they go off</span></label></li><li><label><input type="checkbox" data-k="6-4"><span class="box" aria-hidden="true"></span><span class="s">Double-check time zones for meetings with teams abroad</span></label></li><li><label><input type="checkbox" data-k="6-5"><span class="box" aria-hidden="true"></span><span class="s">Add the big dates for the year ahead: holidays, deadlines, birthdays</span></label></li></ul></article><article class="step c1" id="step-08"><h3><span class="num" aria-hidden="true">08</span>Notes<span class="t">1–2 hours</span></h3><ul><li><label><input type="checkbox" data-k="7-0"><span class="box" aria-hidden="true"></span><span class="s">Read through all your notes in one go. Perfect for a flight: no internet needed</span></label></li><li><label><input type="checkbox" data-k="7-1"><span class="box" aria-hidden="true"></span><span class="s">Reread old notes with ideas and predictions, and see which ones came true</span></label></li><li><label><input type="checkbox" data-k="7-2"><span class="box" aria-hidden="true"></span><span class="s">Merge scattered notes into proper documents</span></label></li><li><label><input type="checkbox" data-k="7-3"><span class="box" aria-hidden="true"></span><span class="s">Add tags and build smart folders from them</span></label></li><li><label><input type="checkbox" data-k="7-4"><span class="box" aria-hidden="true"></span><span class="s">Organise everything by project</span></label></li><li><label><input type="checkbox" data-k="7-5"><span class="box" aria-hidden="true"></span><span class="s">Move checklists into your to-do app</span></label></li></ul></article><article class="step c2" id="step-09"><h3><span class="num" aria-hidden="true">09</span>Knowledge base<span class="t">30–60 min</span></h3><ul><li><label><input type="checkbox" data-k="8-0"><span class="box" aria-hidden="true"></span><span class="s">Pick one main tool for your knowledge base</span></label></li><li><label><input type="checkbox" data-k="8-1"><span class="box" aria-hidden="true"></span><span class="s">Check the structure: does it make sense today, and will it work for the year ahead?</span></label></li><li><label><input type="checkbox" data-k="8-2"><span class="box" aria-hidden="true"></span><span class="s">Don&#x27;t delete anything: move whatever is out of date to an archive</span></label></li><li><label><input type="checkbox" data-k="8-3"><span class="box" aria-hidden="true"></span><span class="s">Go through each section: what do you actually use, and what did you set up and forget?</span></label></li><li><label><input type="checkbox" data-k="8-4"><span class="box" aria-hidden="true"></span><span class="s">Check your cloud files: everything in the right folder, no duplicates</span></label></li><li><label><input type="checkbox" data-k="8-5"><span class="box" aria-hidden="true"></span><span class="s">Put files from past years into folders by year</span></label></li></ul></article><article class="step quick" id="step-5"><h3><span class="num" aria-hidden="true">5</span>Short on time? 5 steps for one evening</h3><ul><li><label><input type="checkbox" data-k="9-0"><span class="box" aria-hidden="true"></span><span class="s">Clear out Downloads and Screenshots</span></label></li><li><label><input type="checkbox" data-k="9-1"><span class="box" aria-hidden="true"></span><span class="s">Review paid subscriptions and cancel the ones you can live without</span></label></li><li><label><input type="checkbox" data-k="9-2"><span class="box" aria-hidden="true"></span><span class="s">Turn off notifications you don&#x27;t need, on your phone and in email</span></label></li><li><label><input type="checkbox" data-k="9-3"><span class="box" aria-hidden="true"></span><span class="s">Leave Telegram channels you haven&#x27;t read in a month or two</span></label></li><li><label><input type="checkbox" data-k="9-4"><span class="box" aria-hidden="true"></span><span class="s">End the year with an empty inbox</span></label></li></ul></article></div>
+  <div style="margin-top:clamp(48px,6vw,80px)"><p class="qt">“A system should fit where you are in life and work right now, not just exist.”</p><p class="eyebrow">Anna Ambrozevich</p></div>
+  <div class="endband"><p>Tick off each step as you go, and run the audit again in <span>mid-summer</span>. Twice a year is all it takes to keep things in order.</p><div class="acts"><a class="btn lime" href="/toolkit/digital-office-audit.pdf" download data-goatcounter-click="doa-pdf-bottom">Download the PDF <span class="arr">↓</span></a><button class="btn ghost" type="button" id="reset">Start a new round</button></div></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><p style="font-weight:800;color:var(--navy);line-height:.95">ANNA<br>AMBROZEVICH</p><p style="margin-top:8px">Architect of Human Systems</p></div>
+  <p>Multipotentials · The Self-Learning Stack</p>
+  <p>Tashkent, Uzbekistan · Working globally</p>
+</div></footer>
+
+<script>
+(function(){
+  var b=document.getElementById('burger'),m=document.getElementById('menu'),h=document.getElementById('hdr');
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  b.addEventListener('click',function(){set(!m.classList.contains('open'));});
+  m.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>8);},{passive:true});
+  var c=document.getElementById('copyEmail');
+  if(c)c.addEventListener('click',function(){
+    navigator.clipboard.writeText(document.getElementById('email').textContent).then(function(){c.textContent='Copied';},function(){c.textContent='Select and copy';});
+  });
+})();
+</script>
+<script>
+(function(){
+  var K='doa-v1',done={};try{done=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  var boxes=[].slice.call(document.querySelectorAll('.step input')),total=49;
+  function paint(){
+    var d=0;boxes.forEach(function(b){b.checked=!!done[b.dataset.k];if(b.checked&&b.dataset.k.indexOf('9-')!==0)d++;});
+    document.querySelectorAll('.step').forEach(function(s){var bs=s.querySelectorAll('input');s.classList.toggle('done',[].every.call(bs,function(b){return b.checked}));});
+    document.getElementById('ptext').textContent=d+' of '+total+' done';
+    document.getElementById('pbar').style.width=(d/total*100)+'%';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){done[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}paint();});});
+  document.getElementById('reset').addEventListener('click',function(){done={};try{localStorage.removeItem(K)}catch(e){}paint();window.scrollTo({top:document.getElementById('steps').offsetTop-160});});
+  paint();
+})();
+</script>
+</body>
+</html>
